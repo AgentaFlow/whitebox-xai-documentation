@@ -215,6 +215,9 @@ How the link is protected:
 - **Also e-mail the report as a secure link** → **Send the report to**: recipients who get the report
   itself, through the same verified share link as above, never as an attachment
 
+A schedule whose delivery settings are incomplete is refused when you save it, rather than failing at its
+first run. If no address is set for notices about a run, they go to the person who created the schedule.
+
 Each schedule shows **Next run**, **Last run**, **Runs** and **Failures**. Failed runs are retried,
 and each schedule runs once per period.
 

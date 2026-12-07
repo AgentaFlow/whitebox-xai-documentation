@@ -1183,6 +1183,36 @@ Male approval: 65%
 DI = 52/65 = 0.80 (PASS - exactly at threshold)
 ```
 
+**5. Predictive Parity**
+
+**Definition:** When the model says "yes", it should be right about equally often for each group.
+
+**Formula:**
+P(Y=1 | Ŷ=1, A=a) = P(Y=1 | Ŷ=1, A=b)
+
+The value is the largest difference in precision between groups. It passes at 0.1 or less unless you set
+another limit with `fairness_thresholds={"predictive_parity": 0.05}`.
+
+### Is the gap more than chance?
+
+A gap in a small sample can appear by luck. Each audit runs a **permutation test**: it shuffles group labels,
+recomputes the metric, and reports the share of shuffles that give a gap at least as large as yours. That
+share is the p-value.
+
+- Each metric in `fairness_metrics` carries `sensitive_attribute`, `p_value`, `is_statistically_significant`
+  (below 0.05) and `significance_test`.
+- Labels are shuffled among all records for demographic parity and disparate impact, among records with the
+  same true outcome for equal opportunity and equalized odds, and among records with the same prediction for
+  predictive parity.
+- Small samples are counted exactly; larger ones use 500 to 2,000 random shuffles with a fixed seed, so the
+  same data gives the same p-value.
+- Each p-value is for its own metric. **No correction** is made for testing several at once.
+- Calibration isn't tested, and neither are audits submitted as group totals or recorded before this was
+  added. These read **not tested**.
+
+A large p-value does not show the model is fair. It means this data can't tell the gap from chance. Pass or
+fail is still decided by the threshold.
+
 ### Running Fairness Audits
 
 **From the dashboard:**

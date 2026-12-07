@@ -65,7 +65,7 @@ it didn't compute the values and doesn't check them, and verdicts and evidence p
 - **What this explanation shows**: a plain-language reading of the result
 
 **Counterfactuals (DiCE)** answer the question an applicant or customer actually asks: *what would
-have needed to be different?* Each counterfactual is an alternative input, close to the original,
+have needed to be different?* They are shown as a table. Each counterfactual is an alternative input, close to the original,
 that the model scores differently. From the SDK you can choose how many to generate (`total_cfs`,
 default 3), the target outcome (`desired_class`, default `"opposite"`) and which features may change
 (`features_to_vary`, default `"all"`). Restrict `features_to_vary` to features a person could
@@ -96,6 +96,13 @@ then read the sub-tabs:
 | **Group Comparison** | Outcomes and error rates per group, side by side |
 | **Audit Results** | Each recorded audit, its severity, and whether it passed |
 | **Recommendations** | The mitigations the audit recorded for this result |
+
+Each metric also says whether its gap is [more than chance would explain](features.md#is-the-gap-more-than-chance):
+**Larger than chance would explain (p = …)**, **Within what chance could produce (p = …)** or **Significance
+not tested**. Bias audit reports carry the same answer in a column headed **Is the gap more than chance?**
+
+Charts here have **View as table**, which shows the same figures as rows, and **What do these terms mean?**
+explains the statistics on the tab.
 
 ### Where audit data comes from
 

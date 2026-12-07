@@ -8,6 +8,16 @@ Changes since the previous documentation update (27 August 2026), newest areas f
 
 ## December 2026
 
+### Fairness, classification and verdicts
+
+- Fairness audits say [whether a gap is more than chance](../user-guide/features.md#is-the-gap-more-than-chance),
+  and compute predictive parity against a threshold
+- The EU AI Act tier is [decided by category](../account/ai-regulations.md#how-the-risk-tier-is-decided), with
+  the provision cited and no score. The NIST AI RMF assessment gives counts, not scores
+- Dossiers have up to six [verdicts](../user-guide/model-register.md#governance-verdict), adding performance and
+  feature attribution, each linked to its evidence
+- Register LLM applications, RAG pipelines, agents and vendor models from the dashboard
+
 ### Alerts, gateways and explanations
 
 - A fired alert rule now [tells the channels chosen on it](../user-guide/needs-attention.md#who-a-fired-rule-tells),
