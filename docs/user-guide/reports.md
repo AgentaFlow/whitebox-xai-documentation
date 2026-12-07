@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Reports — 12 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix), branded templates, sign-off, verified auditor share links and schedules.
+description: WhiteBoxXAI Reports — 12 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix), branded templates, sign-off, secure external share links for auditors, and schedules.
 ---
 
 # Reports
@@ -141,7 +141,9 @@ the file was altered after it was issued, it won't match.
 ## Share a report with an auditor
 
 Sharing a report with someone outside your organization, such as an external auditor or a
-customer's security team, doesn't mean emailing a PDF or creating them an account.
+customer's security team, doesn't mean emailing a PDF or creating them an account. Secure external
+share links send one completed report to one email address, with an expiry date and a verification
+step.
 
 1. In **History**, choose **Share with an auditor** on a report.
 2. Pick a preset:
@@ -155,13 +157,20 @@ customer's security team, doesn't mean emailing a PDF or creating them an accoun
 
 The recipient opens a page titled **Evidence report shared with you**, chooses **Email me a
 verification code**, enters the 6-digit code sent to that same address, and then **Download
-report**. The share list shows each share's state, such as **Waiting for them to verify**,
-**Expired** or revoked, and **Revoke** stops a share immediately.
+report**. The share list shows each share's state (**Waiting for them to verify**, **Opened** with
+a view count, **Revoked** or **Expired**), and **Revoke** stops a share immediately.
+
+The two presets cover the dashboard. From the API you can instead set `expires_in_days` (1 to 90,
+7 if you leave it out) and a watermark on `POST /api/v1/export/exports/{export_id}/share`.
+
+!!! note "Only HTML files are watermarked"
+    A shared PDF, Word or CSV file is delivered as generated, with no DRAFT or CONFIDENTIAL stamp.
 
 How the link is protected:
 
 - The link is a **locator, not a credential**. Opening it reveals nothing until the recipient proves
   they control the email address.
+- The code is valid for **10 minutes**, and **5** wrong entries lock it.
 - The download token issued after verification is scoped to that one report and expires after
   **15 minutes**.
 - Revoking a share blocks any further code request or verification immediately.

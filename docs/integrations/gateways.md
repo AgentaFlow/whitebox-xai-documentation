@@ -1,12 +1,12 @@
 ---
-description: Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management and Microsoft Foundry in WhiteBoxXAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
+description: Enterprise LLM gateways in WhiteBoxXAI. Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management and Microsoft Foundry in WhiteBoxXAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
 ---
 
 # LLM gateways
 
 Your teams' LLM calls already pass through a gateway, or through code that emits OpenTelemetry traces.
 Connecting it to WhiteBoxXAI records each call where it passes through, so no team has to add logging to its
-own code. WhiteBoxXAI accepts calls from six sources:
+own code. WhiteBoxXAI supports enterprise LLM gateways and accepts calls from six sources:
 
 | Gateway | What it sends | Where it goes |
 | --- | --- | --- |

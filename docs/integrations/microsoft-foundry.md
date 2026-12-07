@@ -1,11 +1,11 @@
 ---
-description: Record the calls your Microsoft Foundry projects and agents make in WhiteBoxXAI. Three ways in (OpenTelemetry tracing, forwarded Azure Monitor logs, and a Python SDK wrapper), what each one carries and does not, how calls are filed by Foundry project and agent, and what is shown of Azure AI Content Safety.
+description: The Microsoft Foundry integration records the calls your Foundry projects and agents make in WhiteBoxXAI. Three ways in (OpenTelemetry tracing, forwarded Azure Monitor logs, and a Python SDK wrapper), what each one carries and does not, how calls are filed by Foundry project and agent, and what is shown of Azure AI Content Safety.
 ---
 
 # Microsoft Foundry
 
 Calls to models and agents in Microsoft Foundry (formerly Azure AI Foundry) happen in your applications and
-in Foundry itself. Connecting Foundry to WhiteBoxXAI records each call where it passes through, so no team has
+in Foundry itself. The Microsoft Foundry integration records each call where it passes through, so no team has
 to add logging to its own code, and files it under the AI system it belongs to.
 
 There are three ways in. They carry different things, so pick by what you need to see:
