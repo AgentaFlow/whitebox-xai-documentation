@@ -1,12 +1,12 @@
 ---
-description: Enterprise LLM gateways in WhiteBoxXAI. Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management and Microsoft Foundry in WhiteBoxXAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
+description: Enterprise LLM gateways in WhiteBoxXAI. Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management, AWS Bedrock and Microsoft Foundry in WhiteBoxXAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
 ---
 
 # LLM gateways
 
 Your teams' LLM calls already pass through a gateway, or through code that emits OpenTelemetry traces.
 Connecting it to WhiteBoxXAI records each call where it passes through, so no team has to add logging to its
-own code. WhiteBoxXAI supports enterprise LLM gateways and accepts calls from six sources:
+own code. WhiteBoxXAI supports enterprise LLM gateways and accepts calls from seven sources:
 
 | Gateway | What it sends | Where it goes |
 | --- | --- | --- |
@@ -15,12 +15,13 @@ own code. WhiteBoxXAI supports enterprise LLM gateways and accepts calls from si
 | [Portkey](#portkey) | Portkey's OpenTelemetry log export | `/api/v1/llm/gateways/otlp/v1/traces` |
 | [Kong AI Gateway](#kong-ai-gateway) | The `http-log` plugin's record, with the `ai-proxy` fields | `/api/v1/llm/gateways/kong/ingest` |
 | [Azure API Management](#azure-api-management) | A JSON record from a `send-one-way-request` policy | `/api/v1/llm/gateways/azure_apim/ingest` |
+| [AWS Bedrock](#aws-bedrock) | Model invocation log records, forwarded by a Lambda in your AWS account | `/api/v1/llm/gateways/aws_bedrock/ingest` |
 | [Microsoft Foundry](microsoft-foundry.md) | OpenTelemetry traces from the Foundry client libraries, or forwarded Azure Monitor logs | `/api/v1/llm/gateways/otlp/v1/traces`, `/api/v1/llm/gateways/microsoft_foundry/ingest` |
 
 All addresses are on `https://api.whiteboxxai.com`; a Business Cloud tenant has its own address, which the
 setup pane shows.
 
-LiteLLM has its own guide: [LiteLLM gateway](litellm.md). [Microsoft Foundry](microsoft-foundry.md) has its own guide too. This page covers the other four, and what all six
+LiteLLM has its own guide: [LiteLLM gateway](litellm.md). [Microsoft Foundry](microsoft-foundry.md) has its own guide too. This page covers the other five, and what all seven
 connections share.
 
 ## What every connection shares
@@ -30,7 +31,7 @@ connections share.
 You need to be an administrator of your organisation.
 
 1. In **Settings → LLM gateway**, open the gateway's tab: **OpenTelemetry (OTLP)**, **Portkey AI**,
-   **Kong AI Gateway** or **Azure APIM**.
+   **Kong AI Gateway**, **Azure APIM** or **AWS Bedrock**.
 2. The tab says what that gateway sends. Name the connection, choose what is stored from each call, and
    select **Connect**. Azure APIM sends no prompt or response, so its tab shows a note in place of that
    choice. WhiteBoxXAI shows a token starting `wbx_lgw_` **once**, as `Bearer wbx_lgw_...`. Copy it before
@@ -45,11 +46,12 @@ You need to be an administrator of your organisation.
     | Portkey | Inside `EXPERIMENTAL_GEN_AI_OTEL_EXPORTER_OTLP_HEADERS` on your Portkey gateway, as `Authorization=Bearer wbx_lgw_...` |
     | Kong AI Gateway | `DECK_WHITEBOXXAI_AUTHORIZATION`, where you run decK |
     | Azure APIM | A secret named value called `WHITEBOXXAI_AUTHORIZATION` |
+    | AWS Bedrock | `WHITEBOXXAI_AUTHORIZATION` on the forwarder Lambda, or read from AWS Secrets Manager |
     | Microsoft Foundry | Inside `OTEL_EXPORTER_OTLP_TRACES_HEADERS` where your app runs, as `Authorization=Bearer%20wbx_lgw_...`; a forwarder takes it as `WHITEBOXXAI_AUTHORIZATION` |
 
 4. Send a call through the gateway. The tab changes from **Waiting for the first call** to **Receiving**.
 
-An organisation has one connection per gateway type, so up to six at once. Each has its own token, rules,
+An organisation has one connection per gateway type, so up to seven at once. Each has its own token, rules,
 health and rate limit. A token only works for its own gateway type: a Kong token sent to the OTLP address is
 refused with `401`. The exceptions are Portkey and Microsoft Foundry, whose tokens are accepted on the OTLP address because that
 is where they send.
@@ -92,7 +94,8 @@ through two gateways is also stored once.
 | Retention | As for [LiteLLM calls](litellm.md#limits): your organisation's data retention policy. |
 
 A refused request is counted under **Calls are being lost**. Whether the gateway sends it again depends on
-the gateway. LiteLLM and Portkey do not, and the pane says so. For OpenTelemetry, Kong and Azure API
+the gateway. LiteLLM and Portkey do not, and the pane says so. For AWS Bedrock, the forwarder raises and Lambda retries according to your function's settings. For
+OpenTelemetry, Kong and Azure API
 Management, their retry behaviour has not been confirmed, so the pane tells you to check whether your
 gateway sends the calls again. Until it does, treat the count as calls missing from your record.
 
@@ -401,6 +404,136 @@ callers. A streamed call is still recorded, with its model, timing and outcome.
 The **Model** label holds the API's id, not the model name, so **Unregistered traffic** lists one row per
 API. To file calls by team, put each team's subscriptions under its own product.
 
+## AWS Bedrock
+
+Bedrock can already log every model call. A small Lambda in **your** AWS account forwards those log records
+to WhiteBoxXAI, which holds no AWS credentials and makes no call into your account.
+
+### Set it up
+
+1. In the Bedrock console, under **Settings → Model invocation logging**, turn logging on and deliver it to
+   CloudWatch Logs. Tick **Text** data delivery only if you want prompts and responses recorded; the content
+   policy you chose still applies when they arrive.
+2. Create a Lambda function (Python 3.12) with the code below and two environment variables:
+
+    | Variable | Value |
+    | --- | --- |
+    | `WHITEBOXXAI_INGEST_URL` | `https://api.whiteboxxai.com/api/v1/llm/gateways/aws_bedrock/ingest` |
+    | `WHITEBOXXAI_AUTHORIZATION` | `Bearer wbx_lgw_...`. Encrypt it, or read it from AWS Secrets Manager inside the function. |
+
+3. On the Bedrock log group, add a CloudWatch Logs subscription filter with an **empty filter pattern** that
+   invokes the function.
+
+The **AWS Bedrock** tab shows the same code:
+
+??? example "Lambda function"
+
+    ```python
+    # AWS Bedrock model invocation logs -> WhiteBoxXAI
+    # Runs in YOUR AWS account. WhiteBoxXAI is never given AWS credentials and never calls AWS.
+    #
+    # 1. Bedrock console > Settings > Model invocation logging: turn it on, deliver to
+    #    CloudWatch Logs. Tick "Text" data delivery only if you want prompts and responses
+    #    recorded (the content policy you chose in WhiteBoxXAI still applies on arrival).
+    # 2. Create a Lambda (Python 3.12) with this code and the two environment variables below.
+    #    Keep the token in Secrets Manager or an encrypted environment variable.
+    # 3. On the Bedrock log group, add a CloudWatch Logs subscription filter (empty filter
+    #    pattern) that invokes the Lambda.
+    import base64
+    import gzip
+    import json
+    import os
+    import urllib.request
+
+    URL = os.environ["WHITEBOXXAI_INGEST_URL"]
+    AUTHORIZATION = os.environ["WHITEBOXXAI_AUTHORIZATION"]
+    MAX_RECORDS = 1000          # WhiteBoxXAI's per-request record limit
+    MAX_BYTES = 4 * 1024 * 1024  # stay well under the request size limit
+
+
+    def handler(event, context):
+        document = json.loads(gzip.decompress(base64.b64decode(event["awslogs"]["data"])))
+        if document.get("messageType") != "DATA_MESSAGE":
+            return  # CloudWatch's reachability check carries no records
+        records = []
+        for log_event in document["logEvents"]:
+            try:
+                records.append(json.loads(log_event["message"]))
+            except ValueError:
+                # Sent as is, so WhiteBoxXAI counts it as rejected instead of it vanishing here.
+                records.append(log_event["message"])
+        batch, size = [], 0
+        for record in records:
+            length = len(json.dumps(record))
+            if batch and (len(batch) >= MAX_RECORDS or size + length > MAX_BYTES):
+                post(batch)
+                batch, size = [], 0
+            batch.append(record)
+            size += length
+        if batch:
+            post(batch)
+
+
+    def post(batch):
+        request = urllib.request.Request(
+            URL,
+            data=json.dumps(batch).encode(),
+            headers={"Authorization": AUTHORIZATION, "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:  # raises on 4xx/5xx
+            response.read()
+    ```
+
+The function sends at most 1,000 records or 4 MB per request. A refused or failed request raises, so Lambda
+retries the batch according to your function's settings. A batch that arrives twice is stored once.
+
+The ingest address also accepts a list of records, a single record, `{"records": [...]}` or a decoded
+CloudWatch Logs subscription document. It does not decompress `awslogs.data`; the function does that.
+
+### What Bedrock records
+
+| Stored as | From |
+| --- | --- |
+| Model | `modelId`. For an ARN, the part after the last `/` |
+| Provider | `aws_bedrock` |
+| Operation and region | `operation`, `region` and `inferenceRegion` |
+| Tokens | The record's input and output token counts, else the response's `usage` |
+| Temperature, top-p, max tokens and stop reason | The request and response bodies, where the log carries them |
+| Latency | `metrics.latencyMs` from the response. Without it, `0`, marked as not reported |
+| Cost | The log has no price, so recorded as unavailable |
+| Outcome | No `errorCode` is a success; a throttling code is rate-limited, a timeout code a timeout, any other a failure |
+| Prompt and response | Text from Converse or Anthropic Messages bodies, through your content policy |
+| Request id | `requestId` |
+
+Your AWS account id, the caller's ARN, the raw request and response bodies, and the text a guardrail matched
+are never stored. A record without a timestamp is rejected, not stamped with the time it arrived.
+
+### Labels for filing
+
+| Label | From |
+| --- | --- |
+| Team | `requestMetadata.team` |
+| Tag | Other `requestMetadata` keys, as `key:value` |
+| Model | The model |
+
+`requestMetadata.environment` is stored as the call's environment. Bedrock fills neither **Team ID** nor
+**API key**, so send `team` in `requestMetadata` to file calls by team.
+
+### Guardrails results
+
+A [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) result is
+recorded when the log record carries one, in the response's guardrail trace. WhiteBoxXAI stores whether the
+call was blocked and which checks fired: denied topics, content categories with their strength, word filters,
+sensitive information and regex matches, and grounding checks.
+
+A response stopped with `guardrail_intervened` but carrying no trace is recorded as blocked, with no reason.
+A call with no result at all is **not screened**. It is never counted as passed.
+
+**Observability → LLM & RAG** has an **AWS Bedrock content safety** card with how many calls carried a
+result, and how many were flagged or blocked. Evidence packs count them in their **AI Content Safety**
+section, apart from other providers' results.
+
 ## Troubleshooting
 
 | You see | Cause |
@@ -413,6 +546,8 @@ API. To file calls by team, put each team's subscriptions under its own product.
 | Kong calls with no tokens, or no prompt and response | `log_statistics` or `log_payloads` is not on in `ai-proxy`. |
 | Kong records rejected with "started_at is not a number" | The record was not produced by `http-log`. |
 | Azure calls with zero tokens | The calls are streamed. See [What is recorded](#what-azure-api-management-records). |
+| Bedrock records rejected as "still compressed" | The forwarder posted `awslogs.data` as it came. Decode it (base64, then gzip) first, as the code above does. |
+| Bedrock calls with no prompt or response | **Text** data delivery is off for the invocation log, or the connection stores metadata only. |
 | `413` | A request was over 32 MB, or carried more than 1,000 records or GenAI spans. Lower the gateway's batch size. |
 | `429` | A quota or rate-limit refusal. See [When calls are lost](litellm.md#when-calls-are-lost). |
 | Calls arrive with no AI system | No rule matches. Assign the label under **Unregistered traffic**. |

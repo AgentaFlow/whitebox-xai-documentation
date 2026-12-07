@@ -204,7 +204,8 @@ explanation = client.explanations.generate(
 )
 ```
 
-Explanations run the model itself, so they need the model file stored with WhiteBoxXAI: register
+Explanations run the model itself, so they need the model file stored with WhiteBoxXAI:
+[upload it](../user-guide/assurance.md#give-explanations-the-model-file) from the model's page, or register
 the model through [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`.
 With metadata-only registration, as in step 4, drift and fairness work but explanation requests
 are recorded as failed.

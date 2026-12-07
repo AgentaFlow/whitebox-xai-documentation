@@ -618,7 +618,8 @@ client.metrics.summary(model_id="model-uuid", days=30)
 
 ### Alerts on Metrics
 
-Set thresholds to get notified:
+Set thresholds to get notified. Name the [channels to tell](needs-attention.md#who-a-fired-rule-tells), or the
+rule raises its alert on the dashboard only:
 
 ```python
 client.alerts.create(
@@ -629,6 +630,7 @@ client.alerts.create(
     conditions=[
         {"metric_name": "accuracy", "operator": "lt", "threshold": 0.85, "window_minutes": 60}
     ],
+    notification_channels=[{"type": "slack", "enabled": True, "config": {"channel_id": 3}}],
 )
 ```
 
@@ -893,10 +895,12 @@ Understand why your models make specific predictions.
 
 !!! note "Explanations run your model"
     SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
-    the model file. Register the model through [GitHub](../integrations/github.md#configuration-file)
-    with `storage_mode: full`; scikit-learn-style pickle and joblib files are supported. For a model
+    the model file. [Upload it](assurance.md#give-explanations-the-model-file), or register the model through
+    [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
-    stored model artifact is available. Drift, fairness audits and reports don't need the model file.
+    stored model artifact is available. Drift, fairness audits and reports don't need the model file. If the
+    file can't leave your environment,
+    [record attributions you computed](assurance.md#no-model-file-record-your-own-attributions).
 
 !!! note "Full method reference lives with the SDK"
     This section is the concepts and use cases. For the complete, verified method list —

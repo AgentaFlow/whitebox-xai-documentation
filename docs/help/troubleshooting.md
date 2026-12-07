@@ -135,7 +135,8 @@ in `Retry-After`. The SDK does this for waits of 60 seconds or less. Use batch e
 2. **Check sampling.** With `ModelMonitor(sampling_rate=...)` below 1.0, some predictions are skipped
    on purpose.
 3. **Flush buffers.** With `buffer_size` set, call `monitor.flush()` or use the monitor as a context
-   manager.
+   manager. With `background=True`, call `monitor.close()` and read `monitor.background_stats()`, which
+   counts dropped and failed records and gives the last error.
 4. **Check offline mode.** With `enable_offline=True`, records may be queued locally:
    `client.get_offline_status()`.
 5. **Check for a `429`.** On the Free plan, the monthly allowance may be used up.
@@ -149,8 +150,10 @@ one of `xgboost`, `random_forest`, `neural_network`, `linear_model`, `llm` or `c
 ### An explanation is `failed`
 
 Explanations run the model itself, so WhiteBoxXAI needs the model file. If the message says no stored
-model artifact is available, the model was registered with metadata only. Register it through
-[GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`.
+model artifact is available, the model was registered with metadata only.
+[Upload the model file](../user-guide/assurance.md#give-explanations-the-model-file) from the model's page, or
+register it through [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`, then
+request the explanation again.
 
 ### A drift report or fairness audit says "not enough data"
 
@@ -168,6 +171,14 @@ Rules are evaluated when metrics are logged, drift reports are created and bias 
 the rule's `metric_name` matches the name the value arrives under, the rule is active and for the right
 model, and that it isn't throttled. Test it with `client.alerts.evaluate_rule(rule_id, metric_values={...})`.
 See [When rules are evaluated](../user-guide/needs-attention.md#when-rules-are-evaluated).
+
+### An alert fired but nobody was told
+
+1. **Check the rule's Notifies column.** **Dashboard only** means no channel is chosen. Edit the rule and
+   choose one. A rule saved earlier with an address written into it also reads this way.
+2. **Check the delivery record:** `GET /api/v1/notifications/deliveries?alert_id={id}` gives the status and
+   error of each attempt. A channel is tried once per alert.
+3. **Check the channel** with **Send test** in **Settings → Integrations**, and that it is enabled.
 
 ## Governance
 

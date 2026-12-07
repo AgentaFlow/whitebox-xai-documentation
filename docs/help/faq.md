@@ -168,8 +168,11 @@ never vote on a person's behalf.
 ### Which explanation methods are there?
 
 SHAP (kernel and tree), LIME (tabular) and DiCE counterfactuals. Explanations run the model itself, so
-the model file must be stored with WhiteBoxXAI through
-[GitHub registration](../integrations/github.md#configuration-file) with `storage_mode: full`. See
+the model file must be stored with WhiteBoxXAI:
+[upload it](../user-guide/assurance.md#give-explanations-the-model-file), or use
+[GitHub registration](../integrations/github.md#configuration-file) with `storage_mode: full`. If the file
+can't leave your environment,
+[record explanations you computed](../user-guide/assurance.md#no-model-file-record-your-own-attributions). See
 [Assurance](../user-guide/assurance.md#explainability).
 
 ### How is drift detected?
@@ -202,7 +205,9 @@ are evaluated, and any rule whose conditions are met opens an alert in
 
 ### Which notification channels are there?
 
-Slack, email, webhook, SMS and PagerDuty, set up by an administrator in **Settings → Integrations**.
+Slack, email, webhook, SMS and PagerDuty, set up by an administrator in **Settings → Integrations**. A fired
+rule tells only the channels chosen on it; with none, the alert is on the dashboard only. See
+[Who a fired rule tells](../user-guide/needs-attention.md#who-a-fired-rule-tells).
 
 ## Reports and evidence
 
