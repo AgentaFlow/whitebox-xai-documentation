@@ -957,6 +957,23 @@ The assumptions behind the ROI and value figures on the
 | `GET` | `/api/v1/executive-dashboard/value-config` | Get Value Assumptions |
 | `PUT` | `/api/v1/executive-dashboard/value-config` | Update Value Assumptions |
 
+### Executive dashboard figures
+
+Each route returns your organization's figures and takes no query parameters.
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| `GET` | `/api/v1/executive-dashboard/summary` | The headline numbers, plus the full result of each route below |
+| `GET` | `/api/v1/executive-dashboard/roi-value` | AI spend (LLM, agent and infrastructure), value figures and per-project totals |
+| `GET` | `/api/v1/executive-dashboard/trust-scores` | The organization average and each model's score and components, with the models that lack data |
+| `GET` | `/api/v1/executive-dashboard/risk-register` | Entries placed by likelihood and impact, with the matrix and open alerts |
+| `GET` | `/api/v1/executive-dashboard/drift-impact` | Active drift events, models drifting out of those monitored, and dollar impact where it can be computed |
+| `GET` | `/api/v1/executive-dashboard/agentic-governance` | Agent, workflow and task counts, completion rate, cost and tokens |
+| `GET` | `/api/v1/executive-dashboard/compliance-readiness` | Readiness by framework, high-risk system count and pending approvals |
+
+A figure that depends on data WhiteBoxXAI doesn't have comes back marked
+`"not_instrumented": true` with a `reason`. Show the reason; don't treat the figure as zero.
+
 ### Dashboard data
 
 | Method | Path | Summary |
