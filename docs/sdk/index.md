@@ -300,7 +300,8 @@ audit = client.fairness.audit(
 ```
 
 A fairness audit needs true labels, predicted labels and group membership that you supply; WhiteBoxXAI
-doesn't infer protected attributes. There's no endpoint for attaching an actual outcome to an earlier
+doesn't infer protected attributes. In the next SDK release, `audit()` also takes a
+[fairness floor](../user-guide/assurance.md#fairness-floor). There's no endpoint for attaching an actual outcome to an earlier
 prediction, so join outcomes from your own records.
 
 ## Prompt versions

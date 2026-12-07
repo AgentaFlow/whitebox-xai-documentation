@@ -1,5 +1,5 @@
 ---
-description: Policy-as-Code and GitOps with WhiteBoxXAI — define drift and bias policy in a whitebox.yaml file, sync it from CI, and evaluate a model against it to warn or block a deployment, with the violations recorded.
+description: Policy-as-Code and GitOps with WhiteBoxXAI — define drift, bias and AI security rules in a whitebox.yaml file, sync it from CI, and evaluate a model against it to warn or block a deployment, with the violations recorded.
 ---
 
 # Policy-as-Code & GitOps
@@ -34,9 +34,44 @@ auto_approve_minor: false     # whether a clean evaluation is eligible for autom
 - The whole file is stored with the policy, other keys included, so you can see exactly what was
   synced.
 
+## Security rules
+
+Three further rules turn an AI security policy's promises into checks against recorded data. Each is
+off unless it is in the file, and a rule with no action warns.
+
+```yaml
+max_monitoring_staleness_days: 7                  # 1 to 3650
+monitoring_staleness_action: block
+require_content_safety_for_llm: true
+content_safety_action: warn
+require_robustness_evidence_for_high_risk: true
+robustness_evidence_action: block
+```
+
+| Rule | Violated when | Checked for |
+| --- | --- | --- |
+| `max_monitoring_staleness_days` | No drift report, metric or LLM log has arrived within that many days | Models in the deploy or monitor stage |
+| `require_content_safety_for_llm` | No safety score has been recorded for the model | Models registered as LLMs |
+| `require_robustness_evidence_for_high_risk` | There is no robustness test on file, or the latest one failed | Systems classified high-risk |
+
+A rule that doesn't apply to a model is listed in `rules_not_applicable`. It is never reported as a pass.
+
+## Release gate in the policy file
+
+The [release gate](../user-guide/release-readiness.md#release-gate) can live in the same file:
+
+```yaml
+release_gate:
+  mode: block                  # block, warn or off
+  allow_admin_override: false
+```
+
+A synced file without this key keeps the setting made in the dashboard.
+
 ## Sync the policy
 
-Send the file's contents to WhiteBoxXAI. Run this on every merge to your main branch:
+Send the file's contents to WhiteBoxXAI. Run this on every merge to your main branch. Only an
+administrator can sync, so use an API key with the **Full** scope that an administrator created:
 
 ```bash
 curl -X POST https://api.whiteboxxai.com/api/v1/policy/sync \

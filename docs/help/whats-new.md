@@ -1,5 +1,5 @@
 ---
-description: What's new in WhiteBoxXAI since August 2026 — unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+description: What's new in WhiteBoxXAI since August 2026 — Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 ---
 
 # What's new
@@ -7,6 +7,21 @@ description: What's new in WhiteBoxXAI since August 2026 — unregistered AI dis
 Changes since the previous documentation update (27 August 2026), newest areas first.
 
 ## December 2026
+
+### Responsible AI release controls
+
+- An **impact assessment** per system and a **release gate** set to block, warn or off. See
+  [Release readiness](../user-guide/release-readiness.md)
+- **Partial** evidence, remediation plans with an owner and due date, and a five-column Statement of
+  Applicability. See [Controls](../user-guide/compliance-evidence.md#partial-evidence)
+- An [AI security policy studio](../user-guide/compliance-evidence.md#ai-security-policy-studio), and new
+  [security rules](../integrations/policy-as-code.md#security-rules) in `whitebox.yaml`
+- A [standing RACI playbook](../user-guide/governance.md#standing-raci-playbook) and
+  [concern intake](../user-guide/governance.md#concerns)
+- A [Stakeholder Transparency Note](../user-guide/reports.md#stakeholder-transparency-note), the
+  thirteenth report type
+- A [fairness floor](../user-guide/assurance.md#fairness-floor) and
+  [starter test sets](../user-guide/evaluations.md#starter-test-sets)
 
 ### Unregistered AI systems
 

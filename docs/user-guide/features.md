@@ -1231,6 +1231,9 @@ Pass more than one attribute in `sensitive_attributes` — and a matching key in
 each — to audit several protected attributes in one call, rather than needing separate calls
 per attribute.
 
+To require a minimum accuracy for every group, add a [fairness floor](assurance.md#fairness-floor) to the
+audit.
+
 ### Understanding Audit Results
 
 **`overall_fairness_score`:** 0.0–1.0 (the dashboard shows it as a percentage)
@@ -1446,7 +1449,7 @@ features.
 
 ## Reporting
 
-Covered in full in [Reports](reports.md): 12 report types, templates, branding, sign-off,
+Covered in full in [Reports](reports.md): 13 report types, templates, branding, sign-off,
 auditor share links and schedules. Ids and data requirements are in the
 [Report types reference](report-engine.md).
 
