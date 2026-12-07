@@ -8,6 +8,17 @@ Changes since the previous documentation update (27 August 2026), newest areas f
 
 ## December 2026
 
+### Alerts, gateways and explanations
+
+- A fired alert rule now [tells the channels chosen on it](../user-guide/needs-attention.md#who-a-fired-rule-tells),
+  and escalation policies run on their own. Rules that wrote an address into the rule notify nobody until you
+  choose a channel
+- Rules can watch `trust_score` and `trust_score_drop`
+- [AWS Bedrock](../integrations/gateways.md#aws-bedrock) is an LLM gateway connection, with Guardrails results
+- [Upload a model file](../user-guide/assurance.md#give-explanations-the-model-file) for explanations, or
+  [record attributions you computed](../user-guide/assurance.md#no-model-file-record-your-own-attributions)
+- In the next SDK release: [background sending](../sdk/index.md#send-in-the-background) for `ModelMonitor`
+
 ### Evidence integrity and audit
 
 - Evidence packs are [signed and timestamped](../user-guide/compliance-evidence.md#signatures-and-timestamps),

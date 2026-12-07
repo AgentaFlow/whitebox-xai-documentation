@@ -163,6 +163,47 @@ def predict(features):
 With `buffer_size` set, call `monitor.flush()` before the process exits, or use the monitor as a
 context manager (`with ModelMonitor(...) as monitor:`), which flushes for you.
 
+### Send in the background
+
+!!! note "In the next SDK release"
+    `background=True` and `monitor.create_alert_rule()` aren't in the published 1.4.0 package.
+
+In a serving path, a slow network shouldn't slow a prediction:
+
+```python
+monitor = ModelMonitor(client, model_id=model_id, background=True)
+monitor.log_prediction(inputs={"income": 52000}, output=0.12)   # queues, returns None
+monitor.close()                                                  # send what's left
+```
+
+Records go on a bounded queue and a background thread sends them in batches. Nothing is raised into your
+code, so check the counts: a full queue **drops** the new record (`dropped_count`), and a batch the API
+rejects is counted in `failed_count`. `background_stats()` also gives `pending`, `sent` and `last_error`.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `max_queue_size` | `10000` | Records held before new ones are dropped |
+| `batch_size` | `100` | Most records in one request, up to 1,000 |
+| `flush_interval` | `2.0` | Seconds a partial batch waits |
+| `shutdown_timeout` | `5.0` | Most seconds `close()`, or interpreter exit, spends sending |
+
+`log_batch()` returns `{"queued": n, "dropped": n, "background": True}`. `close()` returns `False` if records
+were still unsent when the time ran out. Background mode can't be combined with `buffer_size` or
+`auto_explain`.
+
+### Alert on a metric
+
+```python
+monitor.create_alert_rule(
+    "accuracy", threshold=0.85, condition="below", severity="high",
+    notification_channels=[{"type": "slack", "enabled": True, "config": {"channel_id": 3}}],
+)
+```
+
+`condition` is `below`, `above` or `gt`, `gte`, `lt`, `lte`, `eq`, `ne`. Creating a rule needs an API key
+with the **Full** [scope](../account/api-keys.md#what-a-key-can-do). See
+[Who a fired rule tells](../user-guide/needs-attention.md#who-a-fired-rule-tells).
+
 `monitor_prediction` takes custom extractors when your function's arguments or return value don't map
 directly onto inputs and outputs:
 
@@ -268,8 +309,8 @@ explanation = client.explanations.generate(
 
 !!! note "Explanations run your model"
     SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
-    the model file. Register the model through [GitHub](../integrations/github.md#configuration-file)
-    with `storage_mode: full`; scikit-learn-style pickle and joblib files are supported. For a model
+    the model file. [Upload it](#upload-the-model-file), or register the model through
+    [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
     stored model artifact is available. Drift, fairness audits and reports don't need the model file.
 
@@ -283,6 +324,49 @@ its status isn't `pending`. Set per-model defaults with
 `set_config(model_id, enabled=True, default_method="shap", auto_explain=False)`.
 
 See [Explainability Engine](../user-guide/features.md#explainability-engine) for how values are computed.
+
+### Upload the model file
+
+!!! note "In the next SDK release"
+    These calls aren't in the published 1.4.0 package. You can upload from the model's page in the
+    dashboard today.
+
+```python
+client.models.upload_artifact(model_id, "model.joblib")
+client.models.get_artifact(model_id)      # 404 if the model has none
+```
+
+Accepted: `.pkl`, `.pickle` or `.joblib` holding a fitted scikit-learn, XGBoost or LightGBM model, up to
+100 MB. The file is loaded through a restricted loader before it is stored; one that needs anything outside
+those libraries is refused with the reason. The newest upload is the one used. With an API key, uploading
+needs the **Full** scope.
+
+### Record explanations you computed
+
+If the model can't leave your environment, compute the attributions where it runs and send the result.
+
+!!! note "In the next SDK release"
+    These methods aren't in the published 1.4.0 package. The
+    [API routes](api-reference.md) work today.
+
+```python
+client.explanations.compute_and_log_local(model_id, model, X.head(20))   # needs shap; up to 100 rows
+
+client.explanations.log_precomputed(
+    model_id,
+    method="shap_tree",
+    feature_weights={"income": 0.21, "utilisation": -0.34},
+    feature_values={"income": 52000, "utilisation": 0.31},
+    computed_with="shap 0.46.0",
+)
+```
+
+`compute_and_log_local` takes `shap_tree` (the default), `shap_linear` or `shap_kernel`; the last two need
+`background` rows. `log_precomputed` also takes `lime_tabular`, `lime_text`, `lime_image` and `shap_deep`,
+and `log_precomputed_batch` sends up to 100 at once, all or none.
+
+These are stored as **computed by you**. WhiteBoxXAI didn't compute them and doesn't check them, and verdicts
+and evidence packs built from them say so. Each is one Governance Event.
 
 ## Drift and fairness
 

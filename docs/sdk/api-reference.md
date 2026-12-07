@@ -180,6 +180,8 @@ from the [Feature reference](../user-guide/features.md#where-each-feature-lives)
 | `PATCH` | `/api/v1/models/{model_id}` | Update Model |
 | `DELETE` | `/api/v1/models/{model_id}` | Delete Model |
 | `POST` | `/api/v1/models/{model_id}/archive` | Archive Model |
+| `POST` | `/api/v1/models/{model_id}/artifact` | Upload Model File |
+| `GET` | `/api/v1/models/{model_id}/artifact` | Get Model File Details |
 | `PATCH` | `/api/v1/models/{model_id}/baseline` | Update Baseline |
 | `GET` | `/api/v1/models/{model_id}/dossier` | Get Model Dossier |
 | `POST` | `/api/v1/models/{model_id}/restore` | Restore Model |
@@ -226,6 +228,8 @@ from the [Feature reference](../user-guide/features.md#where-each-feature-lives)
 | `POST` | `/api/v1/explanations/generate` | Generate Explanation |
 | `POST` | `/api/v1/explanations/generate/async` | Generate Explanation Async |
 | `POST` | `/api/v1/explanations/generate/bulk` | Generate Bulk Explanations |
+| `POST` | `/api/v1/explanations/ingest` | Record An Explanation You Computed |
+| `POST` | `/api/v1/explanations/ingest/batch` | Record Up To 100 You Computed (All Or None) |
 | `GET` | `/api/v1/explanations/model/{model_id}` | Get Model Explanations |
 | `GET` | `/api/v1/explanations/model/{model_id}/stats` | Get Explanation Stats |
 | `GET` | `/api/v1/explanations/prediction/{prediction_id}` | Get Prediction Explanation |

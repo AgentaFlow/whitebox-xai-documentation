@@ -20,10 +20,27 @@ Use **Choose a system** (or **All systems**) at the top. The tabs are **Explaina
 
 !!! note "Explanations run your model"
     SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
-    the model file. Register the model through [GitHub](../integrations/github.md#configuration-file)
-    with `storage_mode: full`; scikit-learn-style pickle and joblib files are supported. For a model
+    the model file. [Upload it](#give-explanations-the-model-file), or register the model through
+    [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
     stored model artifact is available. Drift, fairness audits and reports don't need the model file.
+
+### Give explanations the model file
+
+The model's page has an **Explanations** card marked **Available** or **Unavailable**. Select **Upload model
+file** (or **Replace model file**) and choose a `.pkl`, `.pickle` or `.joblib` file holding a fitted
+scikit-learn, XGBoost or LightGBM model, up to 100 MB. The card then shows the file, the model type and a
+fingerprint of the file.
+
+The file is loaded through a restricted loader before it is stored, and is refused, with the reason, if it
+needs anything outside those libraries. The newest file is the one used, and each upload is recorded in the
+audit trail. You need to be an analyst or an administrator.
+
+### No model file? Record your own attributions
+
+If the model can't leave your environment, compute SHAP or LIME there and
+[send the result](../sdk/index.md#record-explanations-you-computed). WhiteBoxXAI stores it as computed by you:
+it didn't compute the values and doesn't check them, and verdicts and evidence packs built from them say so.
 
 ### Request an explanation
 

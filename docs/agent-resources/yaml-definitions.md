@@ -69,7 +69,8 @@ installing anything. Every request needs an `Authorization` header.
 A starting point for an n8n workflow that receives WhiteBoxXAI alert notifications on a webhook.
 This is a single n8n **Webhook node** definition shown in YAML for readability; n8n imports
 workflows as JSON, so convert it (or build the node in the n8n editor with the same settings).
-Point a WhiteBoxXAI webhook notification channel at the URL n8n gives you. See
+Point a WhiteBoxXAI webhook notification channel at the URL n8n gives you; the body it receives is shown
+under [Who a fired rule tells](../user-guide/needs-attention.md#who-a-fired-rule-tells). See
 [n8n Webhooks](../integrations/n8n-webhooks.md) for sending n8n execution data *to* WhiteBoxXAI.
 
 ```yaml
