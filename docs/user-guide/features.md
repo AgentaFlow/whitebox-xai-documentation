@@ -1219,8 +1219,9 @@ audit = client.fairness.audit(
 print(f"Fairness score: {audit['overall_fairness_score']:.2f}")
 print(f"Bias detected: {audit['bias_detected']}")
 
-for metric_name, result in audit["results"].items():
-    print(f"{metric_name}: {result['score']:.3f} ({'PASS' if result['passed'] else 'FAIL'})")
+for result in audit["fairness_metrics"]:
+    verdict = "PASS" if result["is_fair"] else "FAIL"
+    print(f"{result['metric_type']}: {result['value']:.3f} ({verdict})")
 
 for rec in audit["recommendations"]:
     print(f"- {rec}")
@@ -1347,7 +1348,14 @@ client.fairness.get_latest_audit(model_id="model-uuid")
 
 **Alert when fairness drops:**
 
+A bias rule is checked each time an audit is submitted. Notifications go to channels your
+organization has already set up under **Settings → Integrations**; the rule refers to each one by
+its id, and an address or webhook URL written into the rule is refused.
+
 ```python
+channels = client.request("GET", "/api/v1/notifications/channels")
+email_channel = next(c for c in channels if c["channel_type"] == "email")
+
 client.alerts.create(
     name="Fairness Score Alert",
     alert_type="bias",
@@ -1356,9 +1364,22 @@ client.alerts.create(
     conditions=[
         {"metric_name": "disparate_impact_ratio", "operator": "lt", "threshold": 0.8, "window_minutes": 10080}
     ],
-    notification_channels=[{"type": "email", "target": "compliance@example.com"}],
+    notification_channels=[
+        {"type": "email", "enabled": True, "config": {"channel_id": email_channel["id"]}}
+    ],
 )
 ```
+
+A condition on an audit can name:
+
+| `metric_name` | Value compared |
+| --- | --- |
+| `overall_fairness_score` | The audit's overall score, 0 to 1 |
+| `bias_detected` | `1` if the audit found bias, otherwise `0` |
+| `disparate_impact_ratio` | The disparate impact value; only when the audit computed `disparate_impact` |
+| `demographic_parity_diff` | The demographic parity value; only when the audit computed `demographic_parity` |
+
+Give each condition a `threshold`. A bias rule doesn't read `threshold_value`.
 
 There's no built-in scheduler for re-running an audit itself on a cadence — `audit()` needs
 ground truth and group data you supply, so "run this weekly" means your own scheduled job

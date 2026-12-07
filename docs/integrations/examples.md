@@ -181,8 +181,6 @@ feature_names = [f"feature_{i}" for i in range(X.shape[1])]
 model_id = monitor.register_from_model(
     name="random_forest_classifier",
     model_type="random_forest",
-    X_train=X_train,
-    y_train=y_train,
     baseline_metrics=baseline_metrics,
     version="1.0.0",
     features=feature_names,
@@ -231,22 +229,25 @@ pipeline = Pipeline([
 print("Training pipeline...")
 pipeline.fit(X_train, y_train)
 
-# Setup monitoring
 client = WhiteBoxXAI(api_key=os.environ["WHITEBOX_API_KEY"])
-monitor = SklearnMonitor(client, model=pipeline)
 
-# Register - monitor automatically handles pipeline
-model_id = monitor.register_from_model(
+# Register a pipeline with models.register. register_from_model sends the
+# estimator's parameters, and a Pipeline's parameters include the step objects,
+# which can't be sent as JSON.
+registered = client.models.register(
     name="logistic_regression_pipeline",
     model_type="linear_model",
-    X_train=X_train,
-    y_train=y_train,
-    features=data.feature_names.tolist(),
+    framework="sklearn",
     version="1.0.0",
+    features=data.feature_names.tolist(),
     baseline_metrics={},
 )
+model_id = registered["id"]
 
 print(f"✓ Pipeline registered: {model_id}")
+
+# Setup monitoring
+monitor = SklearnMonitor(client, model=pipeline, model_id=model_id)
 
 # Monitor predictions
 monitored_pipeline = monitor.wrap_model(pipeline)
@@ -329,8 +330,6 @@ monitor = TorchMonitor(client, model=model, device="cpu")
 model_id = monitor.register_from_model(
     name="pytorch_classifier",
     model_type="neural_network",
-    input_shape=(20,),
-    output_classes=2,
     version="1.0.0",
     features=feature_names,
     baseline_metrics={},
@@ -402,13 +401,8 @@ monitor = TorchMonitor(client, model=model, device="cpu")
 model_id = monitor.register_from_model(
     name="mnist_cnn",
     model_type="neural_network",
-    input_shape=(1, 28, 28),
-    output_classes=10,
-    metadata={
-        "dataset": "MNIST",
-        "architecture": "CNN",
-        "layers": 4
-    },
+    description="CNN trained on MNIST: two convolutional and two linear layers",
+    tags=["mnist", "cnn"],
     version="1.0.0",
     features=feature_names,
     baseline_metrics={},
@@ -458,7 +452,7 @@ model_id = monitor.register_model(
     version="2.1.0",
     model_type="xgboost",
     framework="xgboost",
-    description="Detects fraudulent credit card transactions",
+    description="Detects fraudulent credit card transactions. Latency target 100 ms.",
     features=[
         "transaction_amount",
         "merchant_category",
@@ -475,13 +469,7 @@ model_id = monitor.register_model(
         "recall": 0.89,
         "f1_score": 0.90
     },
-    tags=["production", "fraud", "real-time", "high-stakes"],
-    metadata={
-        "business_impact": "high",
-        "sla_latency_ms": 100,
-        "owner": "fraud-team@example.com",
-        "model_path": "s3://models/fraud-v2.1.0.pkl"
-    }
+    tags=["production", "fraud", "real-time", "high-stakes", "owner:fraud-team"]
 )
 
 # Production prediction function
@@ -586,12 +574,7 @@ model_id = monitor.register_model(
         "precision": 0.84,
         "recall": 0.81
     },
-    tags=["production", "credit", "regulated"],
-    metadata={
-        "regulatory_compliance": ["ECOA", "FCRA"],
-        "fairness_audited": True,
-        "last_audit_date": "2026-09-15"
-    }
+    tags=["production", "credit", "regulated", "ECOA", "FCRA"]
 )
 
 # Prediction with explanation generation
@@ -825,8 +808,16 @@ def compare_variants():
     print("Variant A:", summary_a)
     print("Variant B:", summary_b)
 
+    # latest_metrics holds the newest value of each metric type. The summary call
+    # raises an error (404) for a model with no metrics in the window.
+    accuracy_a = summary_a["latest_metrics"].get("accuracy")
+    accuracy_b = summary_b["latest_metrics"].get("accuracy")
+    if accuracy_a is None or accuracy_b is None:
+        print("Log an accuracy metric for both variants first")
+        return
+
     # Determine winner
-    if summary_b['accuracy'] > summary_a['accuracy'] * 1.02:  # 2% lift
+    if accuracy_b > accuracy_a * 1.02:  # 2% lift
         print("✓ Variant B wins!")
     else:
         print("✓ Variant A wins (control)")
