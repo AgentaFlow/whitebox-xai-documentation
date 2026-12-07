@@ -244,6 +244,27 @@ cover the period you chose.
   drafts screened, with a table of records. Where nothing is connected the section says why. See
   [AI content safety](security.md#ai-content-safety).
 
+### Signatures and timestamps
+
+A hash only shows a file matches our record of it. Packs generated on this tab are also **signed**, so an
+auditor can check one without trusting us:
+
+- A detached **ES256** signature over the file's SHA-256, made by a key held in Azure Key Vault. A Business
+  Cloud tenant signs with its own key.
+- An **RFC 3161 timestamp** on the signature from Microsoft's timestamp authority, showing it existed by
+  then.
+- PDF packs also carry an **embedded signature** that a PDF viewer shows. Its certificate is self-signed,
+  so the viewer reports the signer as unknown.
+
+Download the `.sig.json` from [Verify a file](reports.md#verify-a-file) or the share page, keep it beside
+the pack, and [verify offline](../learn/verify-evidence-offline.md). If the signing service can't be
+reached, the pack is still produced, unsigned, and says nothing it can't back up.
+
+!!! note "The Evidence Pack report type is not signed"
+    **Evidence Pack** under Reports → Report types (`report_type_id="evidence_pack"`) is a report, with
+    sign-off and a verifiable hash but no signature. Generate on the **Evidence packs** tab when you need
+    one.
+
 ## Reports
 
 The **Reports** tab is the Report Studio: 13 report types, templates, branding, history with
@@ -269,9 +290,17 @@ window also appear in [Needs Attention](needs-attention.md).
 
 Every recorded action, by whom and when, for a period from **24 hours** to **90 days**:
 
-- **Integrity check**: *N of M events verified*. Each event is chained to the previous one, so an
-  altered or deleted event shows up as unverified.
+- **Integrity check**: *N of M events verified*. Each event's hash covers its fields and the previous
+  event's hash, so a changed event, or a break in the chain, shows as a mismatch. The check can't show
+  that nothing was removed from the end; the signed chain head covers that. Events written before the
+  hash was extended to every field still verify under the original scheme, and an event that uses the old
+  scheme where it shouldn't is flagged as **Downgraded hash scheme**.
+- **Signed chain head**: a signature over the newest event, made by a key held in Azure Key Vault, with
+  an independent timestamp where one was obtained. It is signed daily, with every export, and when an
+  administrator asks (`POST /api/v1/audit-trail/chain-heads`). **Download the signed head** and check it
+  [offline](../learn/verify-evidence-offline.md#check-the-audit-trail).
 - **Compliance report**: download the period's audit trail as **PDF** or **CSV**
+- To feed a SIEM, [stream the audit trail](../integrations/siem.md)
 - Panels: **Events in this period**; events **by category**, **severity** and **outcome**; **Most
   active**; **Events over time**; and the **Events list** with filters, search and paging
 - **Retention**: how long audit events are kept

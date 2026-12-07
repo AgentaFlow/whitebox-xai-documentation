@@ -152,7 +152,18 @@ prepared a report can't also approve it. Sign-offs are recorded against that exa
 ### Verify a file
 
 **Verify a file** checks a document you've been handed against the reports WhiteBoxXAI generated. If
-the file was altered after it was issued, it won't match.
+the file was altered after it was issued, it won't match. It also says whether the file was signed:
+
+| Result | Meaning |
+| --- | --- |
+| **Digitally signed** | A signature is on file for exactly this content. **Download signature (.sig.json)** saves it, with the signing time and where the public keys are |
+| **No signature file** | A PDF with an embedded signature only |
+| **No digital signature** | Nothing was signed |
+
+The screen reports that a signature exists; it does not check that it is valid. Check validity
+[offline](../learn/verify-evidence-offline.md), which doesn't rely on us. From the API,
+`POST /api/v1/export/exports/verify` takes the file (up to 50 MB) with a session, an API key or a share
+link's token, and `GET /api/v1/export/exports/{export_id}/signature` returns the signature file.
 
 ## Share a report with an auditor
 

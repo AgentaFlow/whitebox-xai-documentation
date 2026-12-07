@@ -1,5 +1,5 @@
 ---
-description: What's new in WhiteBoxXAI since August 2026 — API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+description: What's new in WhiteBoxXAI since August 2026 — signed evidence packs, SIEM export, API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 ---
 
 # What's new
@@ -7,6 +7,13 @@ description: What's new in WhiteBoxXAI since August 2026 — API key scopes, the
 Changes since the previous documentation update (27 August 2026), newest areas first.
 
 ## December 2026
+
+### Evidence integrity and audit
+
+- Evidence packs are [signed and timestamped](../user-guide/compliance-evidence.md#signatures-and-timestamps),
+  and can be [verified offline](../learn/verify-evidence-offline.md)
+- The audit trail has a signed chain head, and its hashes now cover every field of an event
+- [Stream the audit trail to your SIEM](../integrations/siem.md)
 
 ### Security and access
 

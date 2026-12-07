@@ -11,7 +11,7 @@ Agents: load the `whitebox-governance-rules` skill before acting on WhiteBoxXAI 
 - [Getting Started](https://docs.whiteboxxai.com/get-started/getting-started/): Go from a new WhiteBoxXAI account to a monitored model with drift, explainability and an exportable evidence report — sign up, set up readiness, connect the SDK, log predictions, and generate your first report.
 - [Plans & Limits](https://docs.whiteboxxai.com/get-started/plans/): WhiteBoxXAI plans — Free, Business Cloud and Enterprise Edition — priced in Governed AI Systems and Governance Events, with the same governance features on every tier.
 - [Governance Events](https://docs.whiteboxxai.com/get-started/governance-events/): Exactly what counts as a WhiteBoxXAI Governance Event and a Governed AI System, how batches, agent workflows and run grouping are counted, what is free, and what the 429 and 403 limit responses mean.
-- [What's New](https://docs.whiteboxxai.com/help/whats-new/): What's new in WhiteBoxXAI since August 2026 — API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+- [What's New](https://docs.whiteboxxai.com/help/whats-new/): What's new in WhiteBoxXAI since August 2026 — signed evidence packs, SIEM export, API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 
 ## Enhanced Dashboard
 
@@ -73,6 +73,7 @@ Agents: load the `whitebox-governance-rules` skill before acting on WhiteBoxXAI 
 - [Microsoft Foundry](https://docs.whiteboxxai.com/integrations/microsoft-foundry/): The Microsoft Foundry integration records the calls your Foundry projects and agents make in WhiteBoxXAI. Three ways in (OpenTelemetry tracing, forwarded Azure Monitor logs, and a Python SDK wrapper), what each one carries and does not, how calls are filed by Foundry project and agent, and what is shown of Azure AI Content Safety.
 - [LiteLLM Gateway](https://docs.whiteboxxai.com/integrations/litellm/): Record every LLM call that goes through your LiteLLM gateway in WhiteBoxXAI — connect it once, paste one block into LiteLLM's configuration, and see calls filed under the AI system they belong to, with the prompt and response redacted or left out as you choose, what redaction misses, and what happens when calls are refused.
 - [n8n Webhooks](https://docs.whiteboxxai.com/integrations/n8n-webhooks/): Send n8n workflow executions to WhiteBoxXAI with a webhook node, so AI automation runs are recorded as monitored workflows with node-level detail.
+- [SIEM Export](https://docs.whiteboxxai.com/integrations/siem/): Send the WhiteBoxXAI audit trail to your SIEM — a cursor-paged NDJSON stream your SIEM polls, with the fields on each line, how to check the hash chain, and starting recipes for Microsoft Sentinel and Splunk.
 
 ## Tutorials
 
@@ -82,6 +83,7 @@ Agents: load the `whitebox-governance-rules` skill before acting on WhiteBoxXAI 
 - [Govern an LLM Application](https://docs.whiteboxxai.com/learn/tutorial-llm-app/): Hands-on tutorial — govern an LLM application with WhiteBoxXAI: log calls from any provider, scan answers for safety, version the prompt, score it against a golden dataset, and check a prompt change for regressions.
 - [Govern Your Agents in 5 Minutes](https://docs.whiteboxxai.com/learn/tutorial-agents-5-minutes/): Five-minute quickstart — install whiteboxxai-mcp with pip, connect your AI assistant to WhiteBoxXAI, load the governance rules, and get a first answer and a first drift record that came from real data.
 - [Connect an AI Assistant over MCP](https://docs.whiteboxxai.com/learn/tutorial-agent-mcp/): Hands-on tutorial — connect Claude Desktop, Claude Code, Cursor or VS Code to WhiteBoxXAI over MCP, load the agent skills, ask compliance questions, and have the assistant prepare a governance review for a person to decide.
+- [Verify Evidence Offline](https://docs.whiteboxxai.com/learn/verify-evidence-offline/): How an auditor verifies WhiteBoxXAI evidence offline — checking an evidence pack's ES256 signature and RFC 3161 timestamp from its .sig.json file with openssl, and checking an audit trail export against its signed chain head.
 
 ## Account & Security
 
