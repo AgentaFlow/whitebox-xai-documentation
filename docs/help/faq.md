@@ -102,7 +102,8 @@ See [Settings](../user-guide/settings.md#users--roles).
 ### How do API keys work?
 
 Administrators create them in **Settings → API keys**. A key is shown once, can be given an expiry,
-and acts with the permissions of the administrator who created it. See [API Keys](../account/api-keys.md).
+and has a scope (Ingest, Read only or Full) that limits what it can change. See
+[API Keys](../account/api-keys.md#what-a-key-can-do).
 
 ### How do I delete my account or export my data?
 
@@ -186,7 +187,9 @@ WhiteBoxXAI doesn't infer protected attributes. See [Assurance → Fairness](../
 ### Are LLM answers checked for safety?
 
 Yes, if you send them to `client.safety.analyze`: toxicity categories, 12 types of personal data, and
-harmful content. Jailbreak and prompt-injection detection aren't part of WhiteBoxXAI.
+harmful content. Jailbreak detection isn't part of that scan. It comes from Azure AI Content Safety: a
+sample of LLM gateway traffic is screened, and results your provider returns are recorded. See
+[AI content safety](../user-guide/security.md#ai-content-safety).
 
 ## Alerts
 

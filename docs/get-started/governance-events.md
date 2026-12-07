@@ -179,6 +179,20 @@ A batch larger than what's left is **refused whole**, so nothing is half-recorde
 Everything already recorded stays available, and free activity keeps working. Recording resumes at
 the start of the next month.
 
+You get warning before that:
+
+- From **80%** of the allowance, the dashboard shows a banner with what you've used and the date it
+  resets. You can dismiss it for the month.
+- At **100%**, a banner that can't be dismissed says new records from your API keys are refused until the
+  reset. **Upgrade to Business Cloud** is offered there. Business Cloud is a new dedicated environment:
+  your free-tier records stay where they are and are not moved.
+- Metered API responses, including the `429`, carry `X-WhiteBox-Quota-Limit` and
+  `X-WhiteBox-Quota-Remaining`.
+- `GET /api/v1/organizations/me/subscription` returns `usage.state` (`ok`, `approaching` or `exhausted`)
+  and `usage.resets_on`.
+
+In the next SDK release, the client also logs a warning when 20% or less remains.
+
 ### Business Cloud: billed as overage
 
 Business Cloud is never blocked for usage. Events past the 100,000 included each month are recorded

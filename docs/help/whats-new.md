@@ -1,5 +1,5 @@
 ---
-description: What's new in WhiteBoxXAI since August 2026 — Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+description: What's new in WhiteBoxXAI since August 2026 — API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 ---
 
 # What's new
@@ -7,6 +7,20 @@ description: What's new in WhiteBoxXAI since August 2026 — Responsible AI rele
 Changes since the previous documentation update (27 August 2026), newest areas first.
 
 ## December 2026
+
+### Security and access
+
+- **API keys have scopes**: Ingest (default), Read only or Full. Keys created earlier are now Ingest. See
+  [what a key can do](../account/api-keys.md#what-a-key-can-do)
+- **Every change needs the analyst role or above**, with a few exceptions for your own account and review
+  boards. You can no longer approve your own evidence or policy unless nobody else can
+- [Sign-in policy](../account/sign-in-policy.md): require two-factor authentication and end idle sessions
+- A [Security page](../user-guide/security.md), with AI content safety, redaction and audit integrity
+- [AI drafting](../user-guide/governance.md#ai-drafting) runs on Azure OpenAI or Microsoft Foundry, yours
+  or ours
+- Each review vote shows [which version](../user-guide/governance.md#which-version-a-vote-was-cast-on) of
+  the request it was cast on
+- Free plan [allowance warnings](../get-started/governance-events.md#when-you-reach-the-limit)
 
 ### Responsible AI release controls
 

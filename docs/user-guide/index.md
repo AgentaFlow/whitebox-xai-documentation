@@ -53,9 +53,15 @@ The lens also shapes report wording: see **Settings → Writing style**.
 
 | Role | Can |
 | --- | --- |
-| **Administrator** | Everything, including users, API keys, framework adoption, control decisions, evidence approval, board setup and scales |
-| **Analyst** | Work with systems and evidence, mark verdicts reviewed, file evidence, and *propose* readiness changes for an administrator to confirm |
-| **Viewer** | Read everything they have access to |
+| **Administrator** | Everything, including users, API keys, framework adoption, control decisions, board setup and scales, connecting outside systems, retention settings and permanent deletes |
+| **Analyst** | Work with systems and evidence, mark verdicts reviewed, file and approve evidence, draft with AI, and *propose* readiness changes for an administrator to confirm |
+| **Viewer** | Read what they have access to; manage their own account; raise, comment on and vote on review requests where their board membership allows |
+
+A viewer can't change anything else: every other change needs at least the analyst role, and the API
+returns `403` with *Insufficient permissions. Required role: analyst*.
+
+You can't approve your own evidence or AI policy; see
+[separation of duties](compliance-evidence.md#separation-of-duties).
 
 Some actions depend on more than your role. You can't vote on a review request you raised, and
 voting needs two-factor authentication and an authenticator code. See

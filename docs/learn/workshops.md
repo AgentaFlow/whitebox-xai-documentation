@@ -10,7 +10,8 @@ evidence pack. It takes about 45 minutes and uses the public German Credit datas
 data of your own.
 
 **You need:** Python 3.10 or later, a WhiteBoxXAI account (the Free plan is enough), and an
-[API key](../account/api-keys.md) in `WHITEBOX_API_KEY`.
+[API key](../account/api-keys.md) in `WHITEBOX_API_KEY`. Give it the **Full**
+[scope](../account/api-keys.md#what-a-key-can-do): some steps create alert rules and reports.
 
 ```bash
 pip install "whitebox-xai-sdk[sklearn]" pandas

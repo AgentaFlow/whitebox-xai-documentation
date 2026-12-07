@@ -28,9 +28,10 @@ LiteLLM proxy ── POST /api/v1/llm/gateways/litellm/ingest ──► WhiteBox
     sent every 5 seconds)                                      content policy, files it
 ```
 
-The gateway authenticates with its own token, which starts `wbx_lgw_`. It is not an API key: an API key acts
-with the permissions of the administrator who made it, and a key pasted into a gateway configuration file
-would carry all of them. The gateway token can do one thing, which is send calls for your organisation.
+The gateway authenticates with its own token, which starts `wbx_lgw_`. It is not an API key: even an
+[Ingest key](../account/api-keys.md#what-a-key-can-do) can read your organisation's records, and a key
+pasted into a gateway configuration file would let anyone with the file do that. The gateway token can do
+one thing, which is send calls for your organisation.
 
 ## Set it up
 

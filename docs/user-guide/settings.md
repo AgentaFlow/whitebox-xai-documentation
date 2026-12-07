@@ -1,11 +1,11 @@
 ---
-description: Every WhiteBoxXAI Settings pane — profile and two-factor security, preferences, data and privacy, users and roles, API keys, integrations and notification channels, subscription and usage, trust score weights, brand profiles, writing style, security posture and access reviews, and sample data.
+description: Every WhiteBoxXAI Settings pane — profile and two-factor security, preferences, data and privacy, users and roles, API keys, integrations and notification channels, subscription and usage, trust score weights, brand profiles, writing style, security posture and access reviews, sign-in policy, single sign-on, LLM gateway, AI drafting, release gate and sample data.
 ---
 
 # Settings
 
 **Settings** is in the sidebar footer and the avatar menu. Panes are grouped into **You** (your own
-account) and **Organisation** (shared settings, mostly for administrators). There are 15 panes in
+account) and **Organisation** (shared settings, mostly for administrators). There are 19 panes in
 all, and each links to its own address, for example `?pane=sso`.
 
 ## You
@@ -17,6 +17,8 @@ all, and each links to its own address, for example `?pane=sso`.
 - **Two-factor authentication**: turn it on with an authenticator app and save your backup codes.
   You need it to vote on review requests. See [Two-Factor Authentication](../account/two-factor-authentication.md).
 - **Recent activity** on your account
+- **Rename organisation** (administrators). The name appears on your evidence exports, and each rename
+  is recorded in the audit trail as `organization.renamed`. From the API: `PATCH /api/v1/organizations/me`
 
 ### Preferences
 
@@ -58,7 +60,8 @@ Administrators create, view and revoke API keys here. A key is shown once, when 
 list shows each key's expiry and when it was last used. Non-administrators see who their
 administrators are instead.
 
-A key acts with the permissions of the administrator who created it. See [API Keys](../account/api-keys.md).
+Each key has a scope, **Ingest**, **Read only** or **Full**, chosen when it is created. See
+[what a key can do](../account/api-keys.md#what-a-key-can-do).
 
 ### Integrations
 
@@ -107,7 +110,9 @@ principal with the Reader role. Administrators only, on Business Cloud.
 
 ### Security posture
 
-For administrators: an at-a-glance view of your organization's access hygiene.
+For administrators: an at-a-glance view of your organization's access hygiene. It is the same view as the
+[Security page](security.md), which lists every card, including content safety, redaction, share-link
+codes and audit trail integrity.
 
 - **Two-factor authentication**: the share of users with two-factor turned on
 - **API keys**: active keys, and stale ones that haven't been used recently
@@ -147,11 +152,31 @@ the configuration to paste into LiteLLM, the traffic no rule has claimed so you 
 system, and the controls to rotate the token, switch acceptance off or disconnect. Non-administrators are
 told that administrators manage it.
 
-The pane opens on the **LiteLLM** tab. It also has tabs for OpenTelemetry (OTLP), Portkey AI, Kong AI
-Gateway and Azure APIM; each gateway is a separate connection with its own token. Each tab says what its
-gateway sends and, when you connect, where that gateway takes the token.
+The pane opens on the **Microsoft Foundry** tab. It also has tabs for LiteLLM, OpenTelemetry (OTLP),
+Portkey AI, Kong AI Gateway, Azure APIM and AWS Bedrock; each gateway is a separate connection with its
+own token. Each tab says what its gateway sends and, when you connect, where that gateway takes the token.
 
-See [LiteLLM gateway](../integrations/litellm.md) and [LLM gateways](../integrations/gateways.md).
+See [LLM gateways](../integrations/gateways.md), [Microsoft Foundry](../integrations/microsoft-foundry.md)
+and [LiteLLM gateway](../integrations/litellm.md).
+
+### Sign-in policy
+
+Require two-factor authentication for every member and end idle sessions. See
+[Sign-in policy](../account/sign-in-policy.md).
+
+### AI drafting
+
+Administrators connect the Azure OpenAI or Microsoft Foundry deployment the
+[review board co-pilot](governance.md#ai-drafting) drafts with: **Endpoint**, **Deployment name**, **Key**
+and an optional **API version**, then **Check and save**. Saving makes one short call to the deployment, and
+nothing is saved unless it answers. The key is stored encrypted and never shown again. **Disconnect**
+removes it. The endpoint must end in `.openai.azure.com`, `.cognitiveservices.azure.com` or
+`.services.ai.azure.com`.
+
+### Release gate
+
+What happens when a system is moved to deploy: **Block**, **Warn** or **Off**. See
+[Release readiness](release-readiness.md#release-gate).
 
 ### Sample data & tour
 

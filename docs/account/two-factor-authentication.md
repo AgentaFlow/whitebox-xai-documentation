@@ -12,8 +12,11 @@ WhiteBoxXAI uses **TOTP** (time-based one-time passwords), the same standard sup
 apps like Google Authenticator, Authy, Microsoft Authenticator, and 1Password.
 
 !!! tip "Recommended for every account"
-    We strongly recommend enabling 2FA — and requiring it for any administrator accounts in
-    your organization.
+    Administrators can require it for the whole organization with the
+    [sign-in policy](sign-in-policy.md).
+
+Until you turn it on, a banner on the dashboard offers **Set up now** or **Not now**. **Not now** hides it
+for 14 days in that browser. An administrator can put it off only twice.
 
 ## Enable 2FA
 
@@ -34,6 +37,10 @@ Your account is now protected with 2FA.
 3. Click **Verify**.
 
 Codes rotate every 30 seconds, so always enter the one currently shown.
+
+You're also asked for a code after signing in with **Google**, **GitHub** or **Microsoft**, after an
+email verification link, and on the screen where you authorize another application. Sessions through your
+organization's [single sign-on](single-sign-on.md) rely on your identity provider instead.
 
 ## Use a backup code
 

@@ -38,7 +38,10 @@ Requires Python 3.11 or later.
 pip install whiteboxxai-mcp
 ```
 
-Create an API key in **Settings → API keys** (administrators only; see [API Keys](../account/api-keys.md)),
+Create an API key in **Settings → API keys** (administrators only; see [API Keys](../account/api-keys.md)).
+Its [scope](../account/api-keys.md#what-a-key-can-do) limits the tools that can write: **Read only** gives an
+assistant that changes nothing, and tools that create, update or delete governance records need **Full**.
+Then
 then check the server starts:
 
 ```bash
@@ -583,8 +586,8 @@ runs. Check the address and `WHITEBOXXAI_MCP_API_TIMEOUT`.
 - Use one API key per client or agent, so you can revoke one without breaking the others.
 - Credential values are never logged; verbose mode logs request metadata only.
 - The server doesn't write model weights or training data anywhere. It only calls the WhiteBoxXAI API.
-- An API key acts with the permissions of the administrator who created it. See
-  [API Keys](../account/api-keys.md#what-a-key-can-do).
+- An API key can change only what its [scope](../account/api-keys.md#what-a-key-can-do) allows, within its
+  creator's role. Give an assistant that only needs to look **Read only**.
 
 ## Related
 

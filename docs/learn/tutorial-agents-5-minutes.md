@@ -11,7 +11,7 @@ longer version, with compliance questions and a governance review, see
 
 **You need:** an MCP-capable client (Claude Desktop, Claude Code, Cursor or VS Code), Python 3.11 or
 later, and a WhiteBoxXAI [API key](../account/api-keys.md) (administrators create these in
-**Settings → API keys**).
+**Settings → API keys**). Choose the **Full** scope: recording a workflow's agents and tasks needs it.
 
 ## 1. Install
 

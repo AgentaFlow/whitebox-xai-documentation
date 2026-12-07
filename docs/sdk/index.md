@@ -58,8 +58,9 @@ closes its connections on exit. Otherwise call `client.close()`.
 - Read the key from the environment (`WHITEBOX_API_KEY`) or a secrets manager. Never hard-code it,
   commit it, put it in a notebook you share, or log it.
 - Use one key per application or pipeline, so you can revoke one without breaking the rest.
-- Keys act with the permissions of the administrator who created them. See
-  [API Keys](../account/api-keys.md#what-a-key-can-do).
+- Give each key the narrowest [scope](../account/api-keys.md#what-a-key-can-do) that works. The default,
+  **Ingest**, covers logging, metrics and model registration. Creating alert rules, generating reports and
+  adding to multi-agent workflows need **Full**.
 
 ## What the client exposes
 

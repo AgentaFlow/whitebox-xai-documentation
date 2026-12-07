@@ -34,6 +34,8 @@ reports entirely from the dashboard.
     - **Email**
     - **Password**: at least 10 characters, with at least one letter and one number
     - **Confirm Password**
+    - **Organization (optional)**: it appears on your evidence exports, and an administrator can rename it
+      later
 3. Optionally tick the box to receive product updates. You can change this later in **Settings →
    Data & privacy**.
 4. Click **Create Account**. If you're asked to verify your email, follow the link we send.

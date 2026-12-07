@@ -24,6 +24,10 @@ Track agent executions, interactions, task completions, costs, and performance b
     however many steps the workflow has. Runs appear under **Observability → Agents** in the
     [dashboard](../user-guide/observability.md#agents).
 
+!!! warning "Use a Full API key"
+    The default **Ingest** [scope](../account/api-keys.md#what-a-key-can-do) can create a workflow, but
+    registering its agents, recording tasks and executions, and completing it need **Full**.
+
 ## Table of Contents
 
 - [Quick Start](#quick-start)

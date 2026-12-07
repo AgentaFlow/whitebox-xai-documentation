@@ -36,6 +36,10 @@ the answer checked?*
 
 Pick a range from 24 hours to 1 year. **Export Report** downloads the panel data.
 
+If you've connected [Microsoft Foundry](../integrations/microsoft-foundry.md#counts-and-evidence) or AWS
+Bedrock, a content safety card for each shows the results the provider returned. They are the provider's
+results, not WhiteBoxXAI's, and a call without one is not counted as passed.
+
 ### What the trail contains
 
 Each logged LLM call records the provider, model, prompt, completion, token counts, latency and
