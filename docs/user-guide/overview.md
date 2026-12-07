@@ -109,7 +109,8 @@ Inviting a reviewer sends an email invitation with the role you choose (**Analys
 **Administrator**). The invitee sets their own password from the link.
 
 The first-run prompt appears once per browser for administrators and analysts while setup is
-unfinished.
+unfinished. The first step needs at least one framework before **Next**; **Skip for now** closes the
+wizard, and you can come back to it from the Overview.
 
 ## Presentation mode
 

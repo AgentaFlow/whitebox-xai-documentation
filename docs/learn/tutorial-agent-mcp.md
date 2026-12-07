@@ -9,7 +9,7 @@ You'll give an AI assistant read-and-act access to your WhiteBoxXAI data through
 ISO 42001, what's firing, what's waiting for review?* It takes about 20 minutes and needs no code.
 
 **You need:** an MCP-capable client (Claude Desktop, Claude Code, Cursor or VS Code), a WhiteBoxXAI
-[API key](../account/api-keys.md), and Python 3.11 or later for the local server. Some data helps: load
+[API key](../account/api-keys.md) with the **Full** scope (the assistant records data), and Python 3.11 or later for the local server. Some data helps: load
 [sample data](interactive-demos.md) if your account is empty.
 
 ## 1. Install and connect

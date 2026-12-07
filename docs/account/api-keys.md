@@ -1,5 +1,5 @@
 ---
-description: Create, use and revoke WhiteBoxXAI API keys (wbx_live_...) for the SDK, REST API, CI/CD and the MCP server — what a key can do, how it differs from a login token, and how it interacts with two-factor authentication.
+description: Create, use and revoke WhiteBoxXAI API keys (wbx_live_...) for the SDK, REST API, CI/CD and the MCP server — the Ingest, Read only and Full scopes, what each one can do, how it differs from a login token, and how it interacts with two-factor authentication.
 ---
 
 # API Keys
@@ -18,23 +18,24 @@ wbx_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### In the dashboard
 
-Go to **Settings → API keys** (administrators only), create a key, give it a name and optional
-expiry, and copy it. Non-administrators see who their administrators are instead.
+Go to **Settings → API keys** (administrators only), create a key, give it a name, choose **What it can
+do** ([its scope](#what-a-key-can-do)) and an expiry, and copy it. Non-administrators see who their
+administrators are instead.
 
-The list shows each key's prefix, expiry and when it was **last used**, with **Revoke**.
+The list shows each key's prefix, **Scope**, expiry and when it was **last used**, with **Revoke**.
 
 ### Via the API
 
-Key creation and revocation are **admin-only**, because an API key is an organization-wide
-credential rather than a personal one.
+Key creation and revocation need an administrator **signed in as a person**, with a login token. An API
+key can't issue or revoke keys, so a leaked key can't create its own replacement.
 
 ```bash
 curl -X POST https://api.whiteboxxai.com/api/v1/api-keys \
-  -H "Authorization: Bearer $WHITEBOX_API_KEY" \
+  -H "Authorization: Bearer $WHITEBOX_LOGIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "CI pipeline — nightly drift job",
-    "scopes": ["read", "write"],
+    "scope": "ingest",
     "expires_in_days": 365
   }'
 ```
@@ -42,7 +43,7 @@ curl -X POST https://api.whiteboxxai.com/api/v1/api-keys \
 | Field | Notes |
 | --- | --- |
 | `name` | Required, max 255 characters. Make it descriptive — it's how you'll identify the key later. |
-| `scopes` | Optional list of labels, e.g. `["read", "write"]`. Recorded with the key, but **not yet enforced** (see below). |
+| `scope` | `ingest` (default), `read` or `full`. See [What a key can do](#what-a-key-can-do). |
 | `expires_in_days` | Optional, 1–3650. Omit for a key that never expires. |
 
 The `201` response is the **only** time you see the key material:
@@ -52,7 +53,7 @@ The `201` response is the **only** time you see the key material:
   "id": "a1b2c3d4-...",
   "name": "CI pipeline — nightly drift job",
   "key_prefix": "wbx_live_a1b2c3d4...",
-  "scopes": ["read", "write"],
+  "scope": "ingest",
   "expires_at": "2027-07-29T00:00:00Z",
   "last_used_at": null,
   "revoked_at": null,
@@ -117,18 +118,37 @@ there's nothing else to rotate.
 
 ## What a key can do
 
-An API key acts with **the permissions of the administrator who created it**, inside that
-administrator's organization. If that person is deactivated, their keys stop working.
+Every key has one **scope**. Reading (`GET`) is open to all three; the scope decides what a key can
+change.
 
-Scopes you set when creating a key are recorded with it, but they aren't enforced per request yet,
-so a key can do anything its creator can. Treat every key as an administrator credential: one key per
-consumer, expiry dates for temporary access, and revoke anything you don't recognise.
+| Scope | Can | Use it for |
+| --- | --- | --- |
+| **Ingest** (`ingest`, default) | Log predictions, LLM calls and RAG retrievals; run safety scans, explanations, evaluations, drift checks and fairness audits; record metrics; register models; start a multi-agent workflow; and read | The SDK and CI jobs that send data |
+| **Read only** (`read`) | Read, including queries sent as `POST`; change nothing | A SIEM feed, a report or a dashboard |
+| **Full** (`full`) | What the administrator who created it can do through the API, except the actions below that need a person | A program that must change settings, create or delete records, or write governance data |
 
-Two things a key can never do:
+Choose the narrowest scope that works. Things that need **Full** and often surprise people:
 
-- **Vote on, or finalize, a governance review request.** Votes need a person's own session with
-  two-factor authentication and an authenticator code. See [Reviews & Decisions](../user-guide/governance.md).
+- Adding agents, tasks and executions to a [multi-agent workflow](../sdk/multi-agent-monitoring.md), and
+  completing it
+- Creating alert rules, golden datasets and prompt versions
+- Generating reports
+- Syncing and evaluating [Policy-as-Code](../integrations/policy-as-code.md), including from the GitHub Action
+
+!!! warning "Keys created before scopes were enforced are now Ingest"
+    An older key can still log and read. If it did more than that, create a **Full** key and replace it.
+
+No key, whatever its scope, can:
+
+- **Approve evidence or an AI policy, sign off, vote on or finalize a review request, or issue or revoke
+  keys.** These need a person's own session. See [Reviews & Decisions](../user-guide/governance.md).
 - **Act in another organization.** A request for another organization's record returns `404`.
+
+A key is also limited by its creator's role: if that person is demoted, the key is too, and if they are
+deactivated, their keys stop working.
+
+A refused request returns `403` and names the scope, for example: *This API key has the 'ingest' scope,
+which cannot POST /alerts/rules. Create a key with the 'full' scope for this.*
 
 Requests made with a key are the ones metered as [Governance Events](../get-started/governance-events.md);
 using the dashboard is not.
@@ -141,7 +161,7 @@ The `Authorization: Bearer` header accepts either an API key or a login JWT from
 | | API key | Login JWT |
 | --- | --- | --- |
 | Lifetime | Until you revoke it (or its optional expiry) | ~30 minutes |
-| Permissions | Those of the administrator who created it, in their organization | Those of the signed-in person |
+| Permissions | Its scope, within its creator's role and organization | Those of the signed-in person |
 | Revocable individually | Yes | No — you'd rotate the account's credentials |
 | Good for | SDK, CI/CD, pipelines, MCP server, webhooks | Quick interactive scripts, the dashboard |
 
@@ -164,6 +184,7 @@ log output.
 
 - **One key per consumer.** A separate key for each pipeline, environment, and service means
   you can revoke one without taking down everything else.
+- **Pick the narrowest scope.** A logging job needs Ingest, not Full.
 - **Name keys after where they run.** "CI pipeline — nightly drift job" beats "key 3" when
   you're deciding six months later whether it's safe to revoke.
 - **Set an expiry for temporary access.** Contractors, spikes, and one-off migrations should
@@ -183,8 +204,9 @@ variable is actually set in the process making the request.
 
 **`403 Forbidden` on a request that should work**
 
-Check whether the administrator who created the key still has the administrator role, and whether
-the request is one that keys can't make by design, such as voting on a governance review. If you've
+Read the message. If it names a scope, create a key with the scope the request needs. Otherwise check
+whether the person who created the key still has the role it needs, and whether the request is one that
+keys can't make by design, such as voting on a governance review. If you've
 reached your plan's [Governed AI Systems](../get-started/governance-events.md#what-is-one-governed-ai-system)
 limit, registering a model under a new name also returns `403`.
 

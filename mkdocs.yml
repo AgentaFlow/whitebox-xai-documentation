@@ -138,6 +138,7 @@ nav:
       - Observability: user-guide/observability.md
       - Evaluations & Prompt Versions: user-guide/evaluations.md
       - Settings: user-guide/settings.md
+      - Security Page: user-guide/security.md
       - Feature Reference: user-guide/features.md
   - Compliance & Reports:
       - Compliance Frameworks: account/ai-regulations.md
@@ -189,6 +190,7 @@ nav:
       - API Keys: account/api-keys.md
       - Two-Factor Authentication: account/two-factor-authentication.md
       - Single Sign-On (Entra ID): account/single-sign-on.md
+      - Sign-In Policy: account/sign-in-policy.md
   - Help:
       - FAQ: help/faq.md
       - Troubleshooting: help/troubleshooting.md

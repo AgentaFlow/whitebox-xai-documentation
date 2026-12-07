@@ -32,8 +32,8 @@ curl https://api.whiteboxxai.com/api/v1/models \
   -H "Authorization: Bearer $WHITEBOX_API_KEY"
 ```
 
-- Keys look like `wbx_live_...`. They're created by administrators in **Settings → API keys**, and
-  act with the permissions of the administrator who created them.
+- Keys look like `wbx_live_...`. They're created by administrators in **Settings → API keys**, each with a
+  [scope](../account/api-keys.md#what-a-key-can-do): `ingest`, `read` or `full`.
 - A signed-in session token (about 30 minutes) is also accepted, and is required for actions that
   must be made by a person, such as [voting on a review request](../user-guide/governance.md#vote-with-an-authenticator-code).
 - A missing, wrong, revoked or expired credential returns `401`.
@@ -56,7 +56,7 @@ Errors share one envelope:
 | --- | --- | --- |
 | `400` | `HTTPException` | The request was understood but can't be carried out as sent |
 | `401` | `HTTPException` | Missing or invalid credential |
-| `403` | `HTTPException` | Not allowed: wrong role, an action that needs a person's own session, or your plan's [Governed AI Systems](../get-started/governance-events.md#what-is-one-governed-ai-system) are all in use |
+| `403` | `HTTPException` | Not allowed: wrong role, an API key whose [scope](../account/api-keys.md#what-a-key-can-do) doesn't cover the request, an action that needs a person's own session, or your plan's [Governed AI Systems](../get-started/governance-events.md#what-is-one-governed-ai-system) are all in use |
 | `404` | `HTTPException` | Doesn't exist **in your organization**. Records in other organizations are indistinguishable from records that don't exist. |
 | `409` | `HTTPException` | Conflict, such as a duplicate name, or a review request that changed after you opened it |
 | `422` | `ValidationError` | The body or parameters didn't match the schema; `detail` lists each problem |
@@ -69,6 +69,9 @@ Errors share one envelope:
 The default rate limit is **100 requests per 60 seconds** per client. Responses include
 `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. A `429 RateLimitExceeded`
 response also includes `Retry-After`, in seconds. Prefer batch endpoints for volume.
+
+On the Free plan, metered responses also carry `X-WhiteBox-Quota-Limit` and `X-WhiteBox-Quota-Remaining`
+for the month's [Governance Events](../get-started/governance-events.md#when-you-reach-the-limit).
 
 ## Metering and run grouping
 
@@ -968,6 +971,19 @@ finish a sign-in.
 | `GET` | `/api/v1/risk-register/templates` | List Starter Risks |
 | `GET` | `/api/v1/evaluations/golden-presets` | List Starter Test Sets |
 | `POST` | `/api/v1/evaluations/golden-datasets/from-preset` | Create Dataset from Preset |
+
+### Security and sign-in
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| `GET` | `/api/v1/policy/security` | Get Sign-In Policy |
+| `PUT` | `/api/v1/policy/security` | Set Sign-In Policy (administrator, person's session) |
+| `GET` | `/api/v1/admin/security-posture` | Security Posture (administrator) |
+| `POST` | `/api/v1/admin/security-posture/audit-chain-verification` | Verify Audit Chain (administrator) |
+| `GET` | `/api/v1/llm/content-safety/foundry` | Foundry Content Safety Counts |
+| `GET` | `/api/v1/llm/content-safety/providers` | Content Safety Counts by Provider |
+| `GET` | `/api/v1/compliance/evidence/approval-policy` | Whether You May Approve Your Own Evidence |
+| `PATCH` | `/api/v1/organizations/me` | Rename Organization (administrator) |
 
 ### Executive dashboard value settings
 

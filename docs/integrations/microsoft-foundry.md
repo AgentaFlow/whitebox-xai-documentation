@@ -273,6 +273,13 @@ that posts the response body, sees them. The Foundry tracing spans do not carry 
 response that Azure cut off (`finish_reason` of `content_filter`) is marked as blocked, and that is all.
 Azure Monitor logs carry none.
 
+### Counts and evidence
+
+**Observability → LLM & RAG** has a **Microsoft Foundry content safety** card with how many calls carried
+a result, and how many were flagged or blocked. Evidence packs count them in their **AI Content Safety**
+section. `GET /api/v1/llm/content-safety/foundry` returns the same figures for a period (the last 7 days
+by default), and `GET /api/v1/llm/content-safety/providers` returns each provider's side by side.
+
 ## Troubleshooting
 
 | You see | Cause |

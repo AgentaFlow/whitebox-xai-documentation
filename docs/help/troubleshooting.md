@@ -82,9 +82,14 @@ monitor.
 
 ### `403 Forbidden`
 
-- **Your role.** Some actions are administrator-only, such as creating API keys, approving evidence,
-  deciding control applicability, or editing boards and scales. Check your role in **Settings → Users
-  & roles**.
+- **Your role.** Viewers can't make changes. Some actions are administrator-only, such as creating API
+  keys, deciding control applicability, permanent deletes, or editing boards and scales. Check your role
+  in **Settings → Users & roles**.
+- **Your API key's scope.** *This API key has the 'ingest' scope, which cannot ...* means the request needs
+  a [Full key](../account/api-keys.md#what-a-key-can-do).
+- **Separation of duties.** You can't approve evidence you uploaded or a policy you wrote.
+- **Two-factor required.** Your organization's [sign-in policy](../account/sign-in-policy.md) blocks
+  everything until you turn it on.
 - **Your plan's Governed AI Systems are all in use.** Registering a model under a new name, or
   restoring an archived one, returns *"Your plan includes 1 Governed AI System, and all are in use."*
   Archive a system you no longer govern, or register a new **version** of an existing one. See

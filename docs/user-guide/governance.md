@@ -140,6 +140,21 @@ decision summaries — that output is labeled as AI-generated pending human sign
 approval is never allowed to look like a human judgement when it was substantively
 AI-authored.
 
+## AI drafting
+
+The review board co-pilot drafts request templates and suggests best practices with a language model on
+Azure OpenAI or Microsoft Foundry. Drafting needs the analyst or administrator role.
+
+An administrator can connect your own deployment under **Settings → AI drafting** (see
+[AI drafting settings](settings.md#ai-drafting)). Without one, the shared WhiteBoxXAI deployment is used,
+up to **30 drafts a day** for your organization; past that, drafting returns `429`. If no deployment is
+available at all, it returns `503` and you can write the request yourself.
+
+Azure AI Content Safety screens the prompt before the model sees it and the draft before you do. A blocked
+prompt or draft is not shown. Under each draft a note says whether it was screened; if the service could not
+be reached, the note says the draft **has not been screened**, so read it closely. The audit trail records
+`ai_drafting.content_safety.screened`, `.blocked` or `.not_screened`, with the result and never the text.
+
 ## Submit and vote on a request
 
 Optionally start from an AI-generated template, then create the request:
@@ -174,6 +189,13 @@ POST /api/v1/governance/review-boards/requests/{request_id}/withdraw
 Members cast votes from the request's slide-over in **Reviews & Decisions**: **Approve**, **Deny**,
 **Abstain** or **Request changes**, with a **Justification** and optional **Conditions**. The panel
 shows the approval weight so far (**Approval weight: X of Y needed**) and whether quorum is met.
+
+### Which version a vote was cast on
+
+A request can change after someone has voted. Each vote records a hash of the request as it was, and the
+line under the vote says **Voted on the current version of this request** or **Voted on an earlier
+version**. Votes cast before this was tracked read **Version not recorded**. The decision archive's CSV
+export carries the same in its **Evidence Hash** and **Hash Version** columns.
 
 ### Vote with an authenticator code
 
@@ -434,8 +456,9 @@ original and any corrections that supersede it.
 
 ## Troubleshooting
 
-**AI templates aren't generating** — confirm AI features are enabled for your organization
-in settings.
+**AI templates aren't generating**: drafting needs the analyst or administrator role. A `503` means no
+deployment is connected (see [AI drafting](#ai-drafting)), `429` means the shared deployment's daily
+limit is used up, and `422` means Content Safety blocked the prompt or draft.
 
 **Votes aren't counting toward the threshold** — check that voters are active board
 members (not observers), that `voting_power` is set, and that `quorum_required` isn't

@@ -9,7 +9,8 @@ call logged, answers scanned for toxicity and personal data, the prompt under ve
 regression check before a prompt change ships. It takes about 40 minutes.
 
 **You need:** Python 3.10 or later, a WhiteBoxXAI [API key](../account/api-keys.md) in
-`WHITEBOX_API_KEY`, and an API key for any LLM provider. The examples use OpenAI; swap in any provider
+`WHITEBOX_API_KEY` with the **Full** [scope](../account/api-keys.md#what-a-key-can-do) (creating datasets
+and prompt versions needs it), and an API key for any LLM provider. The examples use OpenAI; swap in any provider
 from [LLM monitoring](../sdk/llm-monitoring.md#provider-recipes).
 
 ```bash

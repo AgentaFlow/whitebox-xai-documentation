@@ -50,8 +50,9 @@ Objectives** (Clause 6.2):
 1. **Record AIMS Policy**: give the policy a title (for example *Organizational AI Acceptable Use
    Policy*), a **Version** and its **Content**: the policy statements, scope and operational
    requirements. A new policy is **Pending Approval**.
-2. **Approve**: an administrator approves a pending policy, and it shows as **Approved**. The
-   approval is recorded in the audit trail with the approver's name.
+2. **Approve**: an analyst or administrator who didn't write it approves a pending policy, and it shows
+   as **Approved**. The approval is recorded in the audit trail with the approver's name. See
+   [separation of duties](#separation-of-duties).
 3. **Add AI Objective**: an **Objective Title** (for example *Maintain demographic disparity under
    5%*), a **Description & Criteria** with measurable targets, verification cadence and responsible
    roles, and a **Target Date**.
@@ -82,7 +83,7 @@ Section 6 also takes the gaps you already know about, each with a proposed resol
 | --- | --- | --- |
 | **Gate 1: the document is ready to review** | The checker | No errors |
 | **Gate 2: a second person has reviewed it** | An analyst or administrator who didn't write it | A peer review, with any open items |
-| **Gate 3: an administrator approves it** | An administrator who didn't do the peer review | Gates 1 and 2 |
+| **Gate 3: an administrator approves it** | An administrator who didn't write or peer review it | Gates 1 and 2 |
 
 An organization with two or fewer active users can skip peer review, and the skip is recorded. Editing a
 policy clears the review and approval, so the gates start again.
@@ -127,8 +128,17 @@ impact assessment, model card, risk assessment, data lineage documentation, audi
 document, training record, vendor assessment, monitoring report, incident report and consent
 record.
 
-New evidence is **pending** until an administrator approves it: *"An administrator approves it
-before it counts."* Only approved evidence counts towards a framework's "N of M".
+New evidence is **pending** until an analyst or administrator approves it. Only approved evidence counts
+towards a framework's "N of M".
+
+### Separation of duties
+
+Whoever uploaded a piece of evidence, or wrote an AI policy, can't approve it, so *approved* means a
+second person's judgement. Approval also needs a person's own session; an API key can't approve.
+
+The one exception is an organization with no other active analyst or administrator: you can then approve
+your own, and the audit trail records the approval as `waived_sole_approver`. This can't be switched on
+with a setting.
 
 ### Partial evidence
 
@@ -176,7 +186,7 @@ once and see every control it supports.
 
 **Collect system evidence** gathers evidence WhiteBoxXAI already holds and files it for review:
 bias audits, drift reports, model cards, access reviews and CI/CD lineage. Collected items are filed
-as **pending**, so an administrator still decides what counts.
+as **pending**, so a person still decides what counts.
 
 ### ServiceNow AI Control Tower
 
@@ -202,7 +212,7 @@ What happens to each record:
    the last sync is skipped, so syncing twice doesn't file it twice (*"N new evidence artifacts
    created, M unchanged records skipped"*).
 2. It is filed as **pending**. Like every other evidence item, it doesn't count towards a
-   framework until an administrator approves it, because a ServiceNow ticket existing isn't the
+   framework until an analyst or administrator approves it, because a ServiceNow ticket existing isn't the
    same as the control being met.
 
 Records can also be pushed to WhiteBoxXAI instead of pulled. Send them to
@@ -230,6 +240,9 @@ cover the period you chose.
   high and critical risks from the register, and the audit trail for the period.
 - **Added when you pick one AI system:** performance against the baseline, data and concept drift,
   bias and fairness audits, and explainability coverage.
+- **AI Content Safety:** calls screened, flagged and blocked, results your provider returned, and review
+  drafts screened, with a table of records. Where nothing is connected the section says why. See
+  [AI content safety](security.md#ai-content-safety).
 
 ## Reports
 
