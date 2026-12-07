@@ -133,6 +133,7 @@ nav:
       - Overview: user-guide/overview.md
       - Needs Attention: user-guide/needs-attention.md
       - Model Register: user-guide/model-register.md
+      - Unregistered AI Systems: user-guide/unregistered-ai.md
       - Assurance: user-guide/assurance.md
       - Observability: user-guide/observability.md
       - Evaluations & Prompt Versions: user-guide/evaluations.md
