@@ -17,12 +17,12 @@ docs/                  # Documentation content (Markdown)
   llms.txt             # Index of every page for AI agents
   CNAME                # The custom domain, docs.whiteboxxai.com
   get-started/         # Getting Started, Plans & Limits, Governance Events
-  user-guide/          # The Enhanced Dashboard, compliance, reports, governance
+  user-guide/          # The Enhanced Dashboard, compliance, release readiness, reports, governance, security
   sdk/                 # Python SDK, LLM monitoring and REST API reference
-  integrations/        # MCP server, LLM gateways, framework and tooling integrations
+  integrations/        # MCP server, LLM gateways, SIEM export, framework and tooling integrations
   agent-resources/     # Agent skills, prompts and client configs
-  account/             # Compliance frameworks, API keys, two-factor authentication, single sign-on
-  learn/               # Tutorials
+  account/             # Compliance frameworks, API keys, two-factor, sign-in policy, single sign-on
+  learn/               # Tutorials, workshops, verifying evidence offline
   help/                # FAQ, troubleshooting, support, what's new
   assets/              # Logo, favicons and downloadable files
   stylesheets/         # Site styling (extra.css)

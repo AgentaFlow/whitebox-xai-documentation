@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI Model Register — every governed AI system with lens-specific columns, filters and CSV export, and the per-system dossier with verdicts, signals, model card, control coverage, trust score history and audit trail.
+description: The WhiteBoxXAI Model Register — every governed AI system with lens-specific columns, filters and CSV export, and the per-system dossier with verdicts and their thresholds, EU AI Act classification, signals, model card, control coverage, trust score history and audit trail.
 ---
 
 # Model Register
@@ -48,10 +48,27 @@ can link to a dossier directly.
 
 ### Governance verdict
 
-Four verdict cards summarise the system's state in plain language. Each has **How was this
-computed?** and, for analysts and administrators, **Mark reviewed**. Marking a verdict reviewed
+Up to six verdict cards summarise the system's state in plain language:
+
+| Verdict | What it reads |
+| --- | --- |
+| **Trust score** | The system's [Trust Score](trust-score.md) |
+| **Fairness** | The latest bias audit |
+| **Drift** | The latest drift results |
+| **Performance** | The latest AUC-ROC (else F1, else accuracy) against the registered baseline. A fall of 2 points or more is flagged to watch, 5 or more is degraded, 10 or more is rated high |
+| **Feature attribution** | The three most influential features across up to 500 recent SHAP explanations (at least 30 are needed). The top five are compared by name with the protected attributes registered for the system, which does not detect a proxy |
+| **Explainability coverage** | How far predictions are covered by explanations |
+
+Each has **How was this computed?**, an **Evidence:** line linking to the records it was computed from, and,
+for analysts and administrators, **Mark reviewed**. Marking a verdict reviewed
 records who reviewed it and when. It's refused if the underlying figures have changed since the
 page loaded, so nobody signs off on numbers they didn't see.
+
+### EU AI Act classification
+
+The system's page has an **EU AI Act classification** card. **Classify (EU AI Act)** records the tier
+(**Prohibited**, **High risk**, **Limited risk** or **Minimal risk**) and the provision it rests on, and
+**Classify again** replaces it. See [how the tier is decided](../account/ai-regulations.md#how-the-risk-tier-is-decided).
 
 ### Assurance timeline
 

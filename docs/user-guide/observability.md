@@ -9,6 +9,9 @@ description: WhiteBoxXAI Observability — runtime performance for ML models, LL
 
 ## Performance
 
+The tab carries the system's [performance verdict](model-register.md#governance-verdict), with **View as
+table** on its charts and **What do these terms mean?** for the statistics.
+
 For classic ML systems:
 
 - **Platform health**: **Healthy**, **Degraded** or **Unhealthy**

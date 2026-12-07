@@ -86,6 +86,35 @@ it was last checked.
 - explanations (SHAP, LIME, DiCE counterfactuals) that support transparency and the right to
   explanation
 
+### How the risk tier is decided
+
+The Act sorts systems by category, so WhiteBoxXAI does too. There is no score. The first rule that applies
+wins:
+
+| Tier | When |
+| --- | --- |
+| **Unacceptable** (prohibited) | The system performs an Article 5 practice |
+| **High** | An Annex III use case, or a product, or safety component, under Annex I (Article 6(1)) |
+| **Limited** | Article 50 transparency obligations apply, or an Annex III system has a recorded Article 6(3) derogation |
+| **Minimal** | Anything else |
+
+Name the provision when you classify. `POST /api/v1/regulatory/eu-ai-act/risk-classification` needs
+`model_id`, `use_case_category`, `application_domain`, `user_category` and `intended_purpose`, and takes:
+
+| Field | Value |
+| --- | --- |
+| `prohibited_practice` | An Article 5(1) practice, for example `"5(1)(c)"` |
+| `annex_iii_point` | An area `"1"` to `"8"`, or a point such as `"5(b)"` |
+| `annex_i_safety_component` | `true` for an Annex I product or safety component |
+| `profiles_natural_persons` | `true` rules out an Article 6(3) derogation |
+| `article_6_3_derogation` | `condition` (`narrow_procedural_task`, `improves_completed_human_activity`, `detects_patterns_without_replacing_human_review` or `preparatory_task`) and a `rationale` of at least 30 characters |
+| `transparency_triggers` | Any of `interacts_with_natural_persons`, `synthetic_content`, `emotion_recognition_or_biometric_categorisation`, `deep_fake` |
+
+If you leave these out, your descriptions are matched against Article 5 and Annex III wording. The result
+carries `classification_basis`, `legal_reference` and `needs_review`, which is set when an area or product was
+recognised but not a specific point. Check those before relying on them: a text match is a prompt for your
+judgment, not a legal determination. `risk_score` is always `null`.
+
 **Not covered:** regulator, member-state and notified-body provisions, and the general-purpose AI
 model rules (Articles 51–56), which apply to models rather than to each AI system. Confirm current
 applicability for your organization before relying on the catalog in a filing.
@@ -133,6 +162,11 @@ scope, not that it's a legal requirement.
 - applicability decisions per category, which become the **AI RMF Profile**
 - open risks per function, from the [AI Risk Register](../user-guide/risk-register.md)
 - the measurement evidence for MEASURE: drift, fairness, explainability and LLM safety results
+
+`POST /api/v1/regulatory/nist-ai-rmf/assessment` returns a verdict sentence and counts for each function. It
+gives no score: the statuses are the ones you recorded, and a practice with no status is **not assessed**.
+
+Multi-jurisdiction assessments accept `EU`, `US` and `California`. Others are refused.
 
 ## One artifact, several frameworks
 
