@@ -100,6 +100,11 @@ set one as the **Default**. Administrators edit; everyone else can view. See
 Explains what each lens changes in report wording, and the audience, tone, detail and spelling
 options report templates use. See [Reports](reports.md#templates-and-writing-style).
 
+### Azure discovery
+
+Connects the Azure subscriptions that [Unregistered AI systems](unregistered-ai.md) scans, using a service
+principal with the Reader role. Administrators only, on Business Cloud.
+
 ### Security posture
 
 For administrators: an at-a-glance view of your organization's access hygiene.
