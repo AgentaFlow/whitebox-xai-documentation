@@ -1,10 +1,26 @@
 ---
-description: What's new in WhiteBoxXAI since August 2026 — the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+description: What's new in WhiteBoxXAI since August 2026 — unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 ---
 
 # What's new
 
 Changes since the previous documentation update (27 August 2026), newest areas first.
+
+## December 2026
+
+### Unregistered AI systems
+
+**Unregistered AI** lists AI resources in the Azure subscriptions you connect, and LLM gateway traffic that
+no AI system owns. You link each one to an AI system record or exempt it with an audited reason. Connecting
+Azure subscriptions and running discovery on demand are on Business Cloud. See
+[Unregistered AI systems](../user-guide/unregistered-ai.md).
+
+### Microsoft Foundry
+
+**Settings → LLM gateway** has a **Microsoft Foundry** tab. Calls from Foundry models and agents come in
+through OpenTelemetry tracing, forwarded Azure Monitor logs, or a Python SDK wrapper, and are filed by
+Foundry project and agent. Azure AI Content Safety results are shown as Microsoft returned them. See
+[Microsoft Foundry](../integrations/microsoft-foundry.md).
 
 ## November 2026
 
