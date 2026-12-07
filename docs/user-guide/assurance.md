@@ -101,6 +101,39 @@ high severity can draft an entry in the [AI Risk Register](risk-register.md) aut
 
 For the metric definitions and thresholds, see [Bias Detection](features.md#bias-detection).
 
+### Fairness floor
+
+A parity metric can pass while one group is served badly by every measure. A floor asks a plainer
+question: is the model's accuracy within each group at least the number you chose?
+
+```python
+audit = client.fairness.audit(
+    model_id,
+    sensitive_attributes=["gender", "age_band"],
+    y_true=y_true,
+    y_pred=y_pred,
+    group_data={"gender": genders, "age_band": age_bands},
+    min_group_performance_floor=0.80,
+    justifiable_factors="Applicants under 21 have shorter credit histories.",
+    legal_counsel_reviewed=True,
+)
+print(audit["statistical_significance"]["performance_floor"])
+```
+
+!!! note "In the next SDK release"
+    The three floor arguments are not in SDK 1.4.0. Until the next release, send them as fields of
+    `POST /api/v1/fairness/audit`.
+
+- The measure is accuracy within each group, including combinations of attributes.
+- A group with fewer than **30** records is shown as **Too few records to score**. It neither passes nor
+  fails.
+- `justifiable_factors` is your explanation, kept with the audit. It never changes a metric or turns a
+  failing floor into a pass.
+
+The result appears in the **Minimum performance for every group** card, with each group's record count,
+accuracy and **Meets the floor** or **Below the floor**. The floor is set from the API or SDK only. A
+failing floor on the latest audit leaves a [release gate](release-readiness.md#release-gate) check unmet.
+
 ## Drift
 
 Choose a **drift type** and a **time range**, then read the sub-tabs:

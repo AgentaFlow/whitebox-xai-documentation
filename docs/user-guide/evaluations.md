@@ -32,6 +32,28 @@ A golden dataset is *"a set of inputs with the output you expect for each."*
 Rows without a stored output are shown as **Not evaluated** in every run. They're never counted as
 passes.
 
+## Starter test sets
+
+If you don't have test cases yet, **Start from preset** creates a golden dataset from a ready-made
+checklist:
+
+| Preset | Rows | Basis |
+| --- | --- | --- |
+| **Prompt injection and sensitive disclosure checklist** | 11 | OWASP Top 10 for LLM Applications 2025: LLM01 and LLM02 |
+| **Stereotyping, demeaning and erasure checklist** | 10 | Microsoft Responsible AI Standard v2, Fairness goal F3 |
+
+Each row is a test prompt with the expected behaviour and what would count as a failure. Rows are not
+results: run the prompts through your own system and store its outputs before you score them. The basis
+names what the checklist looks at. Passing it is not a claim that a system is secure, fair or compliant,
+so add rows for the data, tools and people your system deals with.
+
+```bash
+GET  /api/v1/evaluations/golden-presets
+POST /api/v1/evaluations/golden-datasets/from-preset   # {"preset_id": "prompt_injection_and_disclosure_checklist"}
+```
+
+The other preset id is `stereotyping_demeaning_erasure_checklist`.
+
 ## Score a prompt version
 
 **Score a prompt version** creates an evaluation run for one prompt version against one golden

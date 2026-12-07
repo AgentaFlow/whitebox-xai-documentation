@@ -144,6 +144,7 @@ nav:
       - Compliance & Evidence: user-guide/compliance-evidence.md
       - Reports: user-guide/reports.md
       - Report Types Reference: user-guide/report-engine.md
+      - Release Readiness: user-guide/release-readiness.md
       - Reviews & Decisions: user-guide/governance.md
       - AI Risk Register: user-guide/risk-register.md
       - Trust Score: user-guide/trust-score.md

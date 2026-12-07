@@ -257,7 +257,7 @@ from the [Feature reference](../user-guide/features.md#where-each-feature-lives)
 
 | Method | Path | Summary |
 | --- | --- | --- |
-| `POST` | `/api/v1/fairness/audit` | Run Bias Audit |
+| `POST` | `/api/v1/fairness/audit` | Run Bias Audit. Optional [fairness floor](../user-guide/assurance.md#fairness-floor): `min_group_performance_floor`, `justifiable_factors`, `legal_counsel_reviewed` |
 | `GET` | `/api/v1/fairness/audits` | List Audits |
 | `GET` | `/api/v1/fairness/audits/{audit_id}` | Get Audit Results |
 | `DELETE` | `/api/v1/fairness/models/{model_id}/audits/cleanup` | Cleanup Old Audits |
@@ -946,6 +946,28 @@ finish a sign-in.
 | `POST` | `/api/v1/sso/connection/entra/start` | Start Entra ID Connection |
 | `GET` | `/api/v1/sso/entra/login` | Start Entra ID Sign-In |
 | `GET` | `/api/v1/sso/entra/callback` | Entra ID Sign-In Callback |
+
+### Release readiness and accountability
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| `POST` | `/api/v1/compliance/iso42001/lifecycle/impact-assessment/{model_id}` | Record Impact Assessment |
+| `GET` | `/api/v1/compliance/iso42001/lifecycle/impact-assessment/{model_id}` | Get Latest Impact Assessment |
+| `GET` | `/api/v1/policy/release-gate` | Get Release Gate Setting |
+| `PUT` | `/api/v1/policy/release-gate` | Set Release Gate (administrator) |
+| `PUT` | `/api/v1/compliance/frameworks/{framework}/controls/{control_ref}/remediation` | Save Remediation Plan |
+| `POST` | `/api/v1/compliance/iso42001/aims/policies/lint` | Check a Policy Draft |
+| `POST` | `/api/v1/compliance/iso42001/aims/policies/{policy_id}/peer-review` | Record Peer Review |
+| `GET` | `/api/v1/governance/accountability/raci-playbook` | Get RACI Playbook |
+| `POST` | `/api/v1/governance/accountability/raci-playbook/entries` | Add Playbook Entry (administrator) |
+| `PUT` | `/api/v1/governance/accountability/responsibility-matrix/{id}` | Update Playbook Entry (administrator) |
+| `DELETE` | `/api/v1/governance/accountability/responsibility-matrix/{id}` | Retire Playbook Entry (administrator) |
+| `POST` | `/api/v1/governance/accountability/raci-playbook/sign-off` | Sign Off Playbook (administrator) |
+| `POST` | `/api/v1/governance/concerns` | Raise a Concern |
+| `GET` | `/api/v1/governance/concerns` | List Concerns |
+| `GET` | `/api/v1/risk-register/templates` | List Starter Risks |
+| `GET` | `/api/v1/evaluations/golden-presets` | List Starter Test Sets |
+| `POST` | `/api/v1/evaluations/golden-datasets/from-preset` | Create Dataset from Preset |
 
 ### Executive dashboard value settings
 

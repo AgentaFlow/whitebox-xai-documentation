@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Reviews & Decisions — governance review boards, review requests, votes signed with an authenticator code, separation of duties, the immutable decision archive, RACI assignments and scheduled reviews.
+description: WhiteBoxXAI Reviews & Decisions — governance review boards, review requests, votes signed with an authenticator code, separation of duties, the immutable decision archive, RACI assignments, the standing RACI playbook, concern intake and scheduled reviews.
 ---
 
 # Reviews & Decisions
@@ -287,6 +287,65 @@ PATCH|DELETE /api/v1/governance/review-boards/participants/{participant_id}
 
 The [`whitebox_governance_raci_grid`](../integrations/mcp.md#governance) MCP tool exposes the
 same grid read-only for agent clients.
+
+## Standing RACI playbook
+
+A request's RACI says who is involved in that request. The playbook says who is accountable before any
+request exists. Open the **RACI** tab and switch from **Active requests** to **Standing playbook**.
+
+It covers six kinds of decision: **New model approval**, **Model or architecture change**, **Drift
+response and retraining**, **Risk acceptance**, **Policy change** and **Compliance attestation**. People
+are grouped as executive oversight, model ownership, audit and compliance, or operational support. An
+entry applies to the whole organisation or to one model; a model's own entries replace the organisation's
+for that decision.
+
+Each decision has exactly one accountable person. Naming a second is refused.
+
+| The playbook flags | When |
+| --- | --- |
+| A gap (error) | No one is responsible, no one is accountable, or a responsible or accountable person's account is inactive |
+| A bottleneck (warning) | More than 2 people are consulted, or more than 3 are responsible |
+
+**Sign off as audit evidence** is available to administrators once there are no errors. The playbook as
+it stands is hashed (SHA-256) and filed as approved evidence under ISO/IEC 42001 clause 5.3, and the
+**Fingerprint (SHA-256)** is shown. The audit trail records `accountability.playbook_signed_off`.
+
+### A live model with no one accountable
+
+A model in the deploy or monitor stage with no active person accountable for **New model approval**
+appears in [Needs Attention](needs-attention.md) as a high-severity item, *No one is accountable*, with
+**Name an accountable owner**.
+
+### Who can override a decision
+
+An administrator, a person given **May override a model decision**, or the person accountable for the
+model can override a decision. Anyone else is refused. Each override is recorded as
+`accountability.decision_overridden` with warning severity, with the reason and the basis for the
+person's authority.
+
+```bash
+GET  /api/v1/governance/accountability/raci-playbook?model_id=
+POST /api/v1/governance/accountability/raci-playbook/entries       # administrators
+POST /api/v1/governance/accountability/raci-playbook/sign-off      # administrators
+POST /api/v1/governance/accountability/overrides
+```
+
+## Concerns
+
+Someone outside the model team notices a problem. The **Concerns** tab gives it an owner and a due date
+instead of an email thread. Choose **Raise a concern** and record what the concern is and who raised it,
+how likely it is to be real and how serious it would be (1 to 5 each), and optionally an owner and a date
+to resolve it by.
+
+Each concern is an entry in the [AI Risk Register](risk-register.md), mapped to ISO/IEC 42001 Annex A.3.3
+(reporting of concerns), and shows under **Concerns raised** on the model's dossier. Raising and reading
+concerns needs the analyst or administrator role. There is no anonymous or public form, so name the
+person who raised it in the description.
+
+```bash
+POST /api/v1/governance/concerns   # title, description, likelihood, impact; optional model_id, owner_id, target_resolution_date
+GET  /api/v1/governance/concerns   # optional model_id, include_closed
+```
 
 ## AI-assisted governance
 

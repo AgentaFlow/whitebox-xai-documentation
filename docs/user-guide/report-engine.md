@@ -26,6 +26,7 @@ All report types generate as **PDF**, **Word (DOCX)** or **HTML**.
 | `drift_report` | Drift Report | One AI system | At least one drift report for that system |
 | `evidence_pack` | Evidence Pack | Organization | At least one active model |
 | `auditor_traceability_matrix` | Auditor Traceability Matrix | Organization | Control applicability decisions for at least one framework |
+| `stakeholder_transparency_note` | Stakeholder Transparency Note | One AI system | A model card or an impact assessment for that system |
 
 Applicability decisions are made under **Compliance & Evidence → Controls** (see
 [Compliance & Evidence](compliance-evidence.md#controls)). When a report type's needs aren't met, it

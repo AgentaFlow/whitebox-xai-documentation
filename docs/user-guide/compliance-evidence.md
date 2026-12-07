@@ -59,16 +59,57 @@ Objectives** (Clause 6.2):
 Approved policies and recorded objectives are evidence for the ISO/IEC 42001 leadership and planning
 clauses.
 
+#### AI security policy studio
+
+**Write AI security policy**, in the same **AIMS Policies & Guidelines** register, builds a policy in six
+sections: **1. Purpose**, **2. Scope**, **3. Policy statements**, **4. Roles and responsibilities**,
+**5. Enforcement** and **6. Related standards**. Policy statements cover four areas:
+
+- Service and application endpoint authorization
+- Behavior monitoring cadence and thresholds
+- AI security incident escalation criteria
+- Inference request and response data protection
+
+A checker reads the policy as you write it. It applies fixed rules, with no model involved: each
+statement uses *shall* or *must*, names a role defined in section 4, and ends with a citation in
+parentheses. Citations can be ISO/IEC 42001 control references, EU AI Act Article 15 (accuracy,
+robustness or cybersecurity) or OWASP LLM Top 10 2025 categories. It checks wording and citations; it
+does not judge whether the policy is right for your organization.
+
+Section 6 also takes the gaps you already know about, each with a proposed resolution.
+
+| Gate | Who | What it needs |
+| --- | --- | --- |
+| **Gate 1: the document is ready to review** | The checker | No errors |
+| **Gate 2: a second person has reviewed it** | An analyst or administrator who didn't write it | A peer review, with any open items |
+| **Gate 3: an administrator approves it** | An administrator who didn't do the peer review | Gates 1 and 2 |
+
+An organization with two or fewer active users can skip peer review, and the skip is recorded. Editing a
+policy clears the review and approval, so the gates start again.
+
+Approval files the policy as evidence under ISO/IEC 42001 clause 5.2 and opens one
+[risk](risk-register.md) for each declared gap, rated at a placeholder 3 × 3 for its owner to score.
+
+```bash
+POST /api/v1/compliance/iso42001/aims/policies/lint                 # check without saving
+POST /api/v1/compliance/iso42001/aims/policies                      # create, with structured_sections
+POST /api/v1/compliance/iso42001/aims/policies/{id}/peer-review     # {"open_items": [], "notes": "..."}
+PUT  /api/v1/compliance/iso42001/aims/policies/{id}/approve         # {"approval_notes": "..."}
+```
+
+The audit trail records `iso42001_policy_created`, `iso42001_policy_peer_reviewed` and
+`iso42001_policy_approved`.
+
 ## Controls
 
-The **Controls** tab lists every control for a framework, with **Gaps**, **Undecided** and
-**Excluded** filters and a search box (**Search refs or titles**).
+The **Controls** tab lists every control for a framework, with **All**, **Gaps**, **Partial**,
+**Undecided** and **Excluded** filters and a search box (**Search refs or titles**).
 
 | Column | Meaning |
 | --- | --- |
 | **Control** | The control's reference and title |
 | **Applies?** | Your applicability decision |
-| **Status** | **Evidenced**, **Gap** or **Excluded** |
+| **Status** | **Evidenced**, **Partial**, **Gap** or **Excluded** |
 | **Evidence** | Evidence filed against the control |
 | **Justification** | Why a control was excluded |
 
@@ -88,6 +129,42 @@ record.
 
 New evidence is **pending** until an administrator approves it: *"An administrator approves it
 before it counts."* Only approved evidence counts towards a framework's "N of M".
+
+### Partial evidence
+
+When you file or approve evidence you say whether it satisfies the control, or **Partially satisfies it:
+work is shown, but a gap remains**. A control with only partial evidence is **Partial**.
+
+Partial is never counted as **Evidenced**: it has its own tile, and a report lists it separately. The
+**Progress toward full evidence** bar counts a partial control as half, which is a measure of progress,
+not of coverage.
+
+### Plan remediation
+
+On a **Gap** or **Partial** control, **Plan remediation** records **What is missing**, the **Remediation
+plan**, an **Owner** and a **Due date**. The plan is saved as an entry in the
+[AI Risk Register](risk-register.md), so its due date also appears on the compliance calendar.
+
+```bash
+PUT /api/v1/compliance/frameworks/{framework}/controls/{control_ref}/remediation
+```
+
+The body takes `gap_description`, `remediation_plan`, `owner_id` and `due_date`, with optional
+`likelihood` and `impact` from 1 to 5 (3 if left out).
+
+### Statement of Applicability
+
+The **ISO/IEC 42001 Statement of Applicability** report has five columns:
+
+| Column | Contents |
+| --- | --- |
+| **Control** | Reference and title |
+| **Applicable & scoping notes** | Your decision and its justification |
+| **Status** | Evidenced, Partial, Gap or Not applicable |
+| **Approved evidence** | How many approved items satisfy the control, and how many satisfy it partly |
+| **Gap & remediation** | The plan, owner and due date, or *No remediation plan recorded* |
+
+The NIST AI RMF Profile and the EU AI Act Conformity Checklist use the same table.
 
 ### Evidence by artifact
 
@@ -156,7 +233,7 @@ cover the period you chose.
 
 ## Reports
 
-The **Reports** tab is the Report Studio: 12 report types, templates, branding, history with
+The **Reports** tab is the Report Studio: 13 report types, templates, branding, history with
 sign-off, auditor share links and schedules. See [Reports](reports.md).
 
 ## Calendar

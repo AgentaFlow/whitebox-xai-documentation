@@ -81,6 +81,26 @@ Every status change is written to the audit trail with the user who made it, a t
 and a required reason. That history is what makes the register usable as compliance
 evidence rather than just a tracker.
 
+## Entries other controls create
+
+Some entries are opened by the control that found them, so each has an owner and a date:
+
+| Created by | `source_id` begins |
+| --- | --- |
+| A [concern](governance.md#concerns) | `concern_intake:` |
+| A [remediation plan](compliance-evidence.md#plan-remediation) on a gap or partial control | `control_gap:` |
+| A gap declared in an approved [AI security policy](compliance-evidence.md#ai-security-policy-studio) | `policy_gap:` |
+
+A [release gate override](release-readiness.md#release-gate) opens one too.
+
+## Starter risks for LLM systems
+
+**Start from OWASP LLM Top 10 2025** offers five starter risks, written in our own words after that list's
+category names: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM06
+Excessive Agency and LLM10 Unbounded Consumption. Each suggests control references and a mitigation.
+Nothing is scored for you: the risk owner sets likelihood and impact. The list is a lens for what to look
+for, not a compliance claim. `GET /api/v1/risk-register/templates` returns them.
+
 ## Create a risk entry
 
 In the dashboard, go to **Risk Register → New risk**, or use the

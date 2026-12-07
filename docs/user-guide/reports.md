@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Reports — 12 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix), branded templates, sign-off, secure external share links for auditors, and schedules.
+description: WhiteBoxXAI Reports — 13 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix, stakeholder transparency note), branded templates, sign-off, secure external share links for auditors, and schedules.
 ---
 
 # Reports
@@ -69,6 +69,22 @@ back later can be checked with **Verify a file**.
 | **Drift Report** | One AI system | The most recent drift analysis, with the baseline and comparison periods it was measured against |
 | **Evidence Pack** | Whole organization or one system | Trust, risk and compliance evidence bundled for an auditor |
 | **Auditor Traceability Matrix** | Whole organization | Every in-scope control across every adopted framework, mapped to the evidence an auditor would check |
+| **Stakeholder Transparency Note** | One AI system | A plain-language note for the people a system affects and the people who deploy it |
+
+### Stakeholder Transparency Note
+
+The note is written only from what you have recorded: the model card, the latest
+[impact assessment](release-readiness.md#impact-assessment) and the latest bias audit, including its
+fairness floor and your own justification. Its sections are **Capabilities and Intended Uses**, **Uses
+Requiring Extra Care, and Unsupported Uses**, **Human Oversight and Automation Bias**, **Accuracy and
+Fairness Disclosures**, **AI Interaction and Synthetic Content** and **What This Note Is Based On**.
+
+Anything you haven't recorded reads **Not recorded**. The EU AI Act Article 50 lines, on telling people
+they are dealing with an AI system and marking AI-generated content, repeat what your organization says it
+does; WhiteBoxXAI records it and does not check it.
+
+Generating the note also files its hash as pending `transparency_note` evidence under EU AI Act Article 50,
+for an analyst or administrator to approve.
 
 ### Status
 
@@ -204,7 +220,8 @@ html = client.reports.preview(report_type_id="fairness_audit", model_id=model_id
 Report type ids: `quarterly_board_pack`, `iso42001_statement_of_applicability`,
 `eu_ai_act_annex_iv_technical_documentation`, `eu_ai_act_conformity_checklist`,
 `gdpr_dpia_automated_decision_record`, `ccpa_admt_risk_assessment`, `nist_ai_rmf_profile`,
-`model_card`, `fairness_audit`, `drift_report`, `evidence_pack`, `auditor_traceability_matrix`.
+`model_card`, `fairness_audit`, `drift_report`, `evidence_pack`, `auditor_traceability_matrix`,
+`stakeholder_transparency_note`.
 Take ids from `client.reports.list()` rather than hard-coding them.
 
 A generated report is an **export** with an id. To save the file from Python:

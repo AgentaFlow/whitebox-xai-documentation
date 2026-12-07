@@ -205,7 +205,7 @@ Slack, email, webhook, SMS and PagerDuty, set up by an administrator in **Settin
 
 ### What reports can I generate?
 
-Twelve report types, including a Quarterly Board Pack, an ISO/IEC 42001 Statement of Applicability, EU AI
+Thirteen report types, including a Quarterly Board Pack, an ISO/IEC 42001 Statement of Applicability, EU AI
 Act Annex IV documentation, a GDPR DPIA record, a CCPA ADMT risk assessment, a NIST AI RMF profile, model
 cards, fairness and drift reports, evidence packs and an auditor traceability matrix, as PDF, Word or
 HTML. See [Reports](../user-guide/reports.md).
