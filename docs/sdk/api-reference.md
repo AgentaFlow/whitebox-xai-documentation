@@ -732,6 +732,11 @@ from the [Feature reference](../user-guide/features.md#where-each-feature-lives)
 | Method | Path | Summary |
 | --- | --- | --- |
 | `POST` | `/api/v1/audit-trail` | Create Audit Log |
+| `GET` | `/api/v1/audit-trail/stream` | [Stream Audit Log as NDJSON](../integrations/siem.md) (administrator) |
+| `GET` | `/api/v1/audit-trail/chain-heads` | List Signed Chain Heads |
+| `POST` | `/api/v1/audit-trail/chain-heads` | Sign the Chain Head (administrator) |
+| `GET` | `/api/v1/audit-trail/chain-heads/{log_id}` | Get Signed Chain Head |
+| `GET` | `/api/v1/audit-trail/export/{export_id}/chain-head` | Get an Export's Chain Head |
 | `GET` | `/api/v1/audit-trail/activity/users/{user_id}` | Get User Activity |
 | `POST` | `/api/v1/audit-trail/compliance/data-subject-request` | Process Data Subject Request |
 | `POST` | `/api/v1/audit-trail/compliance/query` | Query Compliance Events |
@@ -784,6 +789,8 @@ from the [Feature reference](../user-guide/features.md#where-each-feature-lives)
 | `POST` | `/api/v1/export/exports` | Create Export |
 | `POST` | `/api/v1/export/exports/bulk` | Create Bulk Export |
 | `POST` | `/api/v1/export/exports/verify` | Verify Export |
+| `GET` | `/api/v1/export/exports/{export_id}/signature` | Get Evidence Pack Signature |
+| `GET` | `/.well-known/evidence-signing/tenants/{tenant}/index.json` | Business Cloud Tenant Public Keys (no sign-in) |
 | `GET` | `/api/v1/export/exports/{export_id}` | Get Export |
 | `GET` | `/api/v1/export/exports/{export_id}/download` | Download Export |
 | `POST` | `/api/v1/export/exports/{export_id}/share` | Create Export Share |

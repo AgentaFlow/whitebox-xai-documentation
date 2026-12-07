@@ -179,6 +179,7 @@ nav:
       - LiteLLM Gateway: integrations/litellm.md
       - Other LLM Gateways (OTLP, Portkey, Kong, APIM): integrations/gateways.md
       - n8n Webhooks: integrations/n8n-webhooks.md
+      - SIEM Export (Sentinel, Splunk): integrations/siem.md
   - Tutorials:
       - learn/index.md
       - Explore with Sample Data: learn/interactive-demos.md
@@ -186,6 +187,7 @@ nav:
       - Govern an LLM Application: learn/tutorial-llm-app.md
       - Govern Your Agents in 5 Minutes: learn/tutorial-agents-5-minutes.md
       - Connect an AI Assistant over MCP: learn/tutorial-agent-mcp.md
+      - Verify Evidence Offline: learn/verify-evidence-offline.md
   - Account & Security:
       - API Keys: account/api-keys.md
       - Two-Factor Authentication: account/two-factor-authentication.md
