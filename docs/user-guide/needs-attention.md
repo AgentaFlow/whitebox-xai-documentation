@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI Needs Attention queue — alerts, risks, reviews and deadlines ranked worst first, with filters, saved views and row actions; plus All Alerts, Alert Rules, which notification channels a fired rule tells, and escalation policies.
+description: The WhiteBox XAI Needs Attention queue — alerts, risks, reviews and deadlines ranked worst first, with filters, saved views and row actions; plus All Alerts, Alert Rules, which notification channels a fired rule tells, and escalation policies.
 ---
 
 # Needs Attention
@@ -70,7 +70,7 @@ A rule's `metric_name` must match the name the value arrives under. Test a rule 
 with `client.alerts.evaluate_rule(rule_id, metric_values={...})` or the
 `whitebox_alerts_evaluate_rule` MCP tool, which checks it without opening an alert.
 
-Choose thresholds yourself. WhiteBoxXAI doesn't present a default threshold as a regulatory
+Choose thresholds yourself. WhiteBox XAI doesn't present a default threshold as a regulatory
 requirement.
 
 ## Notifications

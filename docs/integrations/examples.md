@@ -1,10 +1,10 @@
 ---
-description: End-to-end code examples for integrating WhiteBoxXAI into ML applications — scikit-learn, PyTorch and XGBoost monitoring, credit, fraud and churn use cases, A/B tests and ensembles.
+description: End-to-end code examples for integrating WhiteBox XAI into ML applications — scikit-learn, PyTorch and XGBoost monitoring, credit, fraud and churn use cases, A/B tests and ensembles.
 ---
 
 # Integration examples
 
-End-to-end examples for integrating WhiteBoxXAI into ML applications. Each one registers the model
+End-to-end examples for integrating WhiteBox XAI into ML applications. Each one registers the model
 with the fields the API requires (`name`, `version`, `model_type`, `features`, `baseline_metrics`), so
 where a snippet uses `feature_names`, set it to your model's input feature names.
 
@@ -27,7 +27,7 @@ where a snippet uses `feature_names`, set it to your model's input feature names
 ```python
 import os
 """
-basic_logging.py - Simplest WhiteBoxXAI integration
+basic_logging.py - Simplest WhiteBox XAI integration
 """
 from whiteboxxai import WhiteBoxXAI
 import numpy as np
@@ -59,7 +59,7 @@ for i in range(10):
     prediction = np.random.choice([0, 1])
     probability = np.random.rand()
 
-    # Log to WhiteBoxXAI
+    # Log to WhiteBox XAI
     logged = client.predictions.log(
         model_id=model_id,
         input_data=features,
@@ -498,7 +498,7 @@ def predict_fraud(transaction_data):
     prediction = model.predict([list(features.values())])[0]
     probability = model.predict_proba([list(features.values())])[0][1]
 
-    # Log to WhiteBoxXAI
+    # Log to WhiteBox XAI
     logged = monitor.log_prediction(
         inputs=features,
         output={
@@ -1031,7 +1031,7 @@ def predict():
         prediction = model.predict([list(features.values())])[0]
         probability = model.predict_proba([list(features.values())])[0][1]
 
-        # Log to WhiteBoxXAI (async)
+        # Log to WhiteBox XAI (async)
         try:
             logged = monitor.log_prediction(
                 inputs=features,
@@ -1061,7 +1061,7 @@ def predict():
 @app.route("/health", methods=["GET"])
 def health():
     """
-    Health check including WhiteBoxXAI connectivity.
+    Health check including WhiteBox XAI connectivity.
     """
     health_status = {
         "service": "ok",
@@ -1069,7 +1069,7 @@ def health():
         "whiteboxxai": "unknown"
     }
 
-    # Check WhiteBoxXAI connectivity
+    # Check WhiteBox XAI connectivity
     try:
         client.models.get(monitor.model_id)
         health_status["whiteboxxai"] = "ok"

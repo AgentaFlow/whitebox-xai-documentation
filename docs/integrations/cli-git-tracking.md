@@ -1,5 +1,5 @@
 ---
-description: Record the Git commit, branch, repository and tag a model came from when you register it with the WhiteBoxXAI Python SDK — automatic detection, manual metadata, clean-tree enforcement and CI usage.
+description: Record the Git commit, branch, repository and tag a model came from when you register it with the WhiteBox XAI Python SDK — automatic detection, manual metadata, clean-tree enforcement and CI usage.
 ---
 
 # Git context tracking (SDK)
@@ -24,7 +24,7 @@ Examples assume a `client` and `feature_names`, your model's input feature names
 
 ## Overview
 
-WhiteBoxXAI's Python SDK can automatically detect and track Git repository information when registering models. This creates a complete audit trail linking:
+WhiteBox XAI's Python SDK can automatically detect and track Git repository information when registering models. This creates a complete audit trail linking:
 
 - **Models** → **Code commits**
 - **Model versions** → **Git branches/tags**
@@ -43,7 +43,7 @@ WhiteBoxXAI's Python SDK can automatically detect and track Git repository infor
 ### Installation
 
 ```bash
-# Install WhiteBoxXAI SDK with Git support
+# Install WhiteBox XAI SDK with Git support
 pip install whitebox-xai-sdk
 
 # Git tracking requires GitPython (automatically installed)
@@ -89,7 +89,7 @@ The **Models** list shows the first seven characters of the commit hash and the 
 
 ### How It Works
 
-When `auto_detect_git=True`, WhiteBoxXAI:
+When `auto_detect_git=True`, WhiteBox XAI:
 
 1. **Searches for .git directory** - Walks up from current directory
 2. **Reads repository information** - Extracts remote URL, commit, branch
@@ -394,7 +394,7 @@ import logging
 # Enable detailed Git detection logging
 logging.basicConfig(level=logging.DEBUG)
 
-# Or configure WhiteBoxXAI logger specifically
+# Or configure WhiteBox XAI logger specifically
 logger = logging.getLogger("whiteboxxai.git_utils")
 logger.setLevel(logging.INFO)
 
@@ -421,7 +421,7 @@ model = client.models.register(
 pip install gitpython
 ```
 
-WhiteBoxXAI falls back to subprocess-based Git detection if GitPython is unavailable.
+WhiteBox XAI falls back to subprocess-based Git detection if GitPython is unavailable.
 
 ### Issue: No Git Repository Found
 

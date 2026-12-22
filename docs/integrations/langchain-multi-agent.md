@@ -1,19 +1,19 @@
 ---
-description: Record LangChain and LangGraph multi-agent systems in WhiteBoxXAI as workflows — agents, tasks, executions and agent-to-agent handoffs — alongside every LLM call, with per-agent cost, bottlenecks and a timeline.
+description: Record LangChain and LangGraph multi-agent systems in WhiteBox XAI as workflows — agents, tasks, executions and agent-to-agent handoffs — alongside every LLM call, with per-agent cost, bottlenecks and a timeline.
 ---
 
 # LangChain Multi-Agent
 
 When several agents collaborate (a supervisor routing to specialists, a researcher handing off to a
 writer, a LangGraph graph of agent nodes), a reviewer needs to see who did what, in what order, and at
-what cost. WhiteBoxXAI records the run as a **multi-agent workflow**:
+what cost. WhiteBox XAI records the run as a **multi-agent workflow**:
 
 - the **agents** taking part, with their roles and models
 - the **tasks** they worked on and how each ended
 - each agent's **executions**, and the **handoffs** between agents
 - every **LLM call** each agent made, through the [LangChain callback handler](langchain.md)
 
-After the run, WhiteBoxXAI computes per-agent cost, bottlenecks and a timeline. Runs appear under
+After the run, WhiteBox XAI computes per-agent cost, bottlenecks and a timeline. Runs appear under
 **Observability → Agents** in the dashboard. Each workflow is one
 [Governance Event](../get-started/governance-events.md#agent-workflows-one-event-per-workflow),
 however many agents and steps it has.
@@ -49,7 +49,7 @@ pip install "whitebox-xai-sdk[langchain]" langgraph langchain-openai
 import os
 
 from whiteboxxai import WhiteBoxXAI
-from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBoxXAICallbackHandler
+from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBox XAICallbackHandler
 
 client = WhiteBoxXAI(api_key=os.environ["WHITEBOX_API_KEY"])
 wf = client.agent_workflows
@@ -69,7 +69,7 @@ fraud = wf.register_agent(workflow_id, name="fraud-check", role="Checks for frau
 wf.start(workflow_id, inputs={"claim_id": "CLM-2291"})
 
 # 4. LLM calls from every agent are logged by the LangChain callback handler
-handler = WhiteBoxXAICallbackHandler(LangChainMonitor(client, application_name="claims-triage"))
+handler = WhiteBox XAICallbackHandler(LangChainMonitor(client, application_name="claims-triage"))
 ```
 
 Then, while the graph or agents run, record what happens:

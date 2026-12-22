@@ -1,5 +1,5 @@
 ---
-description: What's new in WhiteBoxXAI since August 2026 — signed evidence packs, SIEM export, API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
+description: What's new in WhiteBox XAI since August 2026 — signed evidence packs, SIEM export, API key scopes, the sign-in policy and Security page, Responsible AI release controls, unregistered AI discovery, Microsoft Foundry, the Enhanced Dashboard, Governance Events pricing, Report Studio, evaluations and prompt versions, SDK 1.4.0, MCP server 0.3.0, agent skills, authenticator-code voting, automatic alert rules, Policy-as-Code and more.
 ---
 
 # What's new
@@ -153,7 +153,7 @@ with its own token, rules and health. See [LLM gateways](../integrations/gateway
 
 ### LiteLLM gateway
 
-Connect a LiteLLM gateway once and every call through it is recorded in WhiteBoxXAI and filed under the AI
+Connect a LiteLLM gateway once and every call through it is recorded in WhiteBox XAI and filed under the AI
 system it belongs to, with no change to your teams' code. See [LiteLLM gateway](../integrations/litellm.md).
 
 - **Settings → LLM gateway** to connect, with a token shown once and a configuration block to paste into LiteLLM
@@ -234,7 +234,7 @@ bias audits complete. See [Needs Attention](../user-guide/needs-attention.md#whe
 ### Policy-as-Code & GitOps
 
 Sync a `whitebox.yaml` policy from your repository and evaluate a model against it to warn or block a
-deployment from CI. The [WhiteBoxXAI Governance Action](https://github.com/AgentaFlow/whitebox-governance-action)
+deployment from CI. The [WhiteBox XAI Governance Action](https://github.com/AgentaFlow/whitebox-governance-action)
 (`uses: AgentaFlow/whitebox-governance-action@v1`) runs both steps in GitHub Actions. Sync now refuses
 an action other than `warn` or `block`, and the old `agent_ticket` / `human_review` defaults are
 evaluated as `warn`. See [Policy-as-Code & GitOps](../integrations/policy-as-code.md).

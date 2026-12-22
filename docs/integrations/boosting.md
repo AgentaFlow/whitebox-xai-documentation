@@ -1,10 +1,10 @@
 ---
-description: Monitor XGBoost and LightGBM models with WhiteBoxXAI — register the model, wrap predict and predict_proba so every prediction is logged, and track feature importance.
+description: Monitor XGBoost and LightGBM models with WhiteBox XAI — register the model, wrap predict and predict_proba so every prediction is logged, and track feature importance.
 ---
 
 # XGBoost & LightGBM
 
-`XGBoostMonitor` and `LightGBMMonitor` log your gradient-boosted model's predictions to WhiteBoxXAI,
+`XGBoostMonitor` and `LightGBMMonitor` log your gradient-boosted model's predictions to WhiteBox XAI,
 so drift, explanations (SHAP's fast tree explainer) and fairness audits can be computed from real
 traffic. Feature importance is recorded alongside.
 
@@ -80,7 +80,7 @@ monitor = XGBoostMonitor(client, model_name="fraud_detection", model_id=register
 
 Feature importance describes the model as a whole. For why a single prediction came out the way it
 did, request an explanation: SHAP's tree method is exact and fast for boosted trees. Explanations
-run the model, so it must be stored with WhiteBoxXAI:
+run the model, so it must be stored with WhiteBox XAI:
 [upload the model file](../user-guide/assurance.md#give-explanations-the-model-file), or use
 [GitHub registration](github.md#configuration-file) with `storage_mode: full`.
 

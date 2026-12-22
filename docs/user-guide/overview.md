@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI Overview — current posture tiles, framework readiness, what changed, trends, value and impact, the five-step readiness setup wizard, and presentation mode for board meetings.
+description: The WhiteBox XAI Overview — current posture tiles, framework readiness, what changed, trends, value and impact, the five-step readiness setup wizard, and presentation mode for board meetings.
 ---
 
 # Overview

@@ -7,7 +7,7 @@
 > re-copy it here by hand. Don't edit this file and the azure repo's copy independently and
 > expect them to reconcile; treat the azure repo's version as authoritative on conflict.
 
-This file exists because nothing previously said how WhiteBoxXAI copy should *sound* — only who
+This file exists because nothing previously said how WhiteBox XAI copy should *sound* — only who
 it's for. The rules below apply to **both** whiteboxxai.com marketing copy (product repo) and
 this site's documentation. The same buyer reads both — a compliance officer evaluating the
 product reads marketing copy to decide whether to take a call, then reads these docs to decide

@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI Security page for administrators — two-factor coverage, API keys, roles and access reviews, AI content safety screening, personal-data redaction, share-link access code failures, and audit trail integrity verification.
+description: The WhiteBox XAI Security page for administrators — two-factor coverage, API keys, roles and access reviews, AI content safety screening, personal-data redaction, share-link access code failures, and audit trail integrity verification.
 ---
 
 # Security page
@@ -31,7 +31,7 @@ the time and result. Until someone runs it, the card says the chain has not been
 ## AI content safety
 
 Screening uses Azure AI Content Safety: Prompt Shields for jailbreak and indirect attacks, and the hate,
-self-harm, sexual and violence categories. Azure detects; WhiteBoxXAI records the result. What gets
+self-harm, sexual and violence categories. Azure detects; WhiteBox XAI records the result. What gets
 screened:
 
 - **A sample of LLM gateway traffic**, after the fact, so it never delays or blocks a call. On Business

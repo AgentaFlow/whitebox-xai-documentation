@@ -1,10 +1,10 @@
 ---
-description: The WhiteBoxXAI Python SDK (whitebox-xai-sdk 1.4.0) — install, configure, register models, log predictions and LLM calls, group runs into Governance Events, explanations including DiCE, drift, fairness, prompts, compliance, reports, governance, async, offline mode, privacy helpers and error handling.
+description: The WhiteBox XAI Python SDK (whitebox-xai-sdk 1.4.0) — install, configure, register models, log predictions and LLM calls, group runs into Governance Events, explanations including DiCE, drift, fairness, prompts, compliance, reports, governance, async, offline mode, privacy helpers and error handling.
 ---
 
 # Python SDK
 
-The `whitebox-xai-sdk` package is the Python client for WhiteBoxXAI. It wraps the REST API with typed
+The `whitebox-xai-sdk` package is the Python client for WhiteBox XAI. It wraps the REST API with typed
 methods, retries transient failures, can queue records while offline, and has drop-in integrations
 for common ML and LLM frameworks.
 
@@ -228,9 +228,9 @@ Import from `whiteboxxai.integrations.<module>`:
 | scikit-learn | `sklearn` | `SklearnMonitor`, `SklearnWrapper` |
 | XGBoost / LightGBM | `boosting` | `XGBoostMonitor`, `LightGBMMonitor` |
 | PyTorch | `pytorch` | `TorchMonitor`, `TorchWrapper` |
-| TensorFlow / Keras | `tensorflow` | `KerasMonitor`, `WhiteBoxXAICallback` |
+| TensorFlow / Keras | `tensorflow` | `KerasMonitor`, `WhiteBox XAICallback` |
 | Hugging Face Transformers | `transformers` | `TransformersMonitor` |
-| LangChain | `langchain` | `LangChainMonitor`, `WhiteBoxXAICallbackHandler` |
+| LangChain | `langchain` | `LangChainMonitor`, `WhiteBox XAICallbackHandler` |
 | LangGraph and LangChain multi-agent systems | none: use `client.agent_workflows` | See [LangChain Multi-Agent](../integrations/langchain-multi-agent.md) |
 | CrewAI | `crewai_monitor` | `CrewAIMonitor`, `monitor_crew` |
 
@@ -308,7 +308,7 @@ explanation = client.explanations.generate(
 ```
 
 !!! note "Explanations run your model"
-    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
+    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBox XAI needs
     the model file. [Upload it](#upload-the-model-file), or register the model through
     [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
@@ -365,7 +365,7 @@ client.explanations.log_precomputed(
 `background` rows. `log_precomputed` also takes `lime_tabular`, `lime_text`, `lime_image` and `shap_deep`,
 and `log_precomputed_batch` sends up to 100 at once, all or none.
 
-These are stored as **computed by you**. WhiteBoxXAI didn't compute them and doesn't check them, and verdicts
+These are stored as **computed by you**. WhiteBox XAI didn't compute them and doesn't check them, and verdicts
 and evidence packs built from them say so. Each is one Governance Event.
 
 ## Drift and fairness
@@ -384,7 +384,7 @@ audit = client.fairness.audit(
 )
 ```
 
-A fairness audit needs true labels, predicted labels and group membership that you supply; WhiteBoxXAI
+A fairness audit needs true labels, predicted labels and group membership that you supply; WhiteBox XAI
 doesn't infer protected attributes. In the next SDK release, `audit()` also takes a
 [fairness floor](../user-guide/assurance.md#fairness-floor). There's no endpoint for attaching an actual outcome to an earlier
 prediction, so join outcomes from your own records.
@@ -491,7 +491,7 @@ identifiers the model doesn't use.
 
 ## Errors
 
-All SDK exceptions inherit from `whiteboxxai.exceptions.WhiteBoxXAIError`:
+All SDK exceptions inherit from `whiteboxxai.exceptions.WhiteBox XAIError`:
 
 | Exception | When |
 | --- | --- |

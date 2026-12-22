@@ -1,5 +1,5 @@
 ---
-description: Use WhiteBoxXAI SDK offline mode to queue model registrations, baselines and predictions on disk when the API can't be reached, and sync them later.
+description: Use WhiteBox XAI SDK offline mode to queue model registrations, baselines and predictions on disk when the API can't be reached, and sync them later.
 ---
 
 # Offline Mode Guide
@@ -352,7 +352,7 @@ for batch in batches:
     y_pred = model.predict(batch)
     predictions.append(y_pred)
 
-    # Log to WhiteBoxXAI - queued if offline
+    # Log to WhiteBox XAI - queued if offline
     try:
         client.predictions.log(
             model_id=model_id,
@@ -483,7 +483,7 @@ print(result)
 
 ## API Reference
 
-### WhiteBoxXAI Client
+### WhiteBox XAI Client
 
 ```python
 client.is_offline_enabled() -> bool
@@ -559,7 +559,7 @@ manager = OfflineManager(
 )
 
 manager.set_client(client)
-"""Set WhiteBoxXAI client for syncing."""
+"""Set WhiteBox XAI client for syncing."""
 
 manager.start_auto_sync()
 """Start background sync thread."""

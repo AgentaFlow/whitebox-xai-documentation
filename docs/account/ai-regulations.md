@@ -1,23 +1,23 @@
 ---
-description: The five compliance frameworks WhiteBoxXAI covers — ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF — with exactly what each control catalog contains, what it leaves out, which evidence and reports map to it, and what WhiteBoxXAI does not do.
+description: The five compliance frameworks WhiteBox XAI covers — ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF — with exactly what each control catalog contains, what it leaves out, which evidence and reports map to it, and what WhiteBox XAI does not do.
 ---
 
 # Compliance frameworks
 
-WhiteBoxXAI covers five frameworks: **ISO/IEC 42001**, the **EU AI Act**, **GDPR**, **CCPA** and the
+WhiteBox XAI covers five frameworks: **ISO/IEC 42001**, the **EU AI Act**, **GDPR**, **CCPA** and the
 **NIST AI RMF**. For each, it ships a control catalog, tracks your applicability decision and evidence
 for every control, and generates framework-specific reports.
 
 What it doesn't do is just as important for an auditor to understand:
 
-- **WhiteBoxXAI records evidence; it does not certify compliance.** It shows which controls you've
+- **WhiteBox XAI records evidence; it does not certify compliance.** It shows which controls you've
   decided apply, which have approved evidence, and where the gaps are. Whether that evidence is
   sufficient is a judgement for your organization, your auditor or your regulator.
 - **Readiness is a count, not a percentage.** The dashboard says "18 of 25 controls evidenced", never
   "72% compliant", because a percentage invites a conclusion the evidence doesn't support.
 - **Control titles are paraphrased summaries**, not the operative text of the standard or regulation.
   Use the official text for audit-grade wording.
-- **Other frameworks aren't covered.** WhiteBoxXAI doesn't map evidence to HIPAA, SOC 2, US state AI
+- **Other frameworks aren't covered.** WhiteBox XAI doesn't map evidence to HIPAA, SOC 2, US state AI
   laws or any framework not listed here.
 
 Where to work with them: [Compliance & Evidence](../user-guide/compliance-evidence.md) for controls and
@@ -42,7 +42,7 @@ adopted.
 leadership, planning, support, operation, performance evaluation, improvement) and all 38 Annex A
 controls (A.2 to A.10), using the standard's own reference numbering.
 
-**What WhiteBoxXAI records:**
+**What WhiteBox XAI records:**
 
 - applicability decisions and justifications for every control, which become the **Statement of
   Applicability**
@@ -54,7 +54,7 @@ controls (A.2 to A.10), using the standard's own reference numbering.
 
 **Keep in mind:** titles are summaries. You still need the licensed standard for audit-grade wording,
 and should check clause citations against your purchased copy before relying on them in a filing.
-WhiteBoxXAI doesn't certify you against ISO/IEC 42001; an accredited certification body does.
+WhiteBox XAI doesn't certify you against ISO/IEC 42001; an accredited certification body does.
 
 ## EU AI Act
 
@@ -77,7 +77,7 @@ The catalog follows Regulation (EU) 2024/1689 as amended by the Digital AI Omnib
 These dates appear on the compliance calendar as regulatory dates, each with its citation and the date
 it was last checked.
 
-**What WhiteBoxXAI records:**
+**What WhiteBox XAI records:**
 
 - a **risk classification** per AI system (unacceptable, high, limited or minimal)
 - conformity assessments and applicability decisions
@@ -88,7 +88,7 @@ it was last checked.
 
 ### How the risk tier is decided
 
-The Act sorts systems by category, so WhiteBoxXAI does too. There is no score. The first rule that applies
+The Act sorts systems by category, so WhiteBox XAI does too. There is no score. The first rule that applies
 wins:
 
 | Tier | When |
@@ -126,7 +126,7 @@ principles and lawfulness, transparency and data-subject rights, accountability 
 DPIAs and Article 22 automated decision-making), and breach notification. It is not a complete GDPR
 compliance program.
 
-**What WhiteBoxXAI records:**
+**What WhiteBox XAI records:**
 
 - **data subject requests**, including Article 22 automated-decision requests, newest first
 - Article 30 processing records
@@ -141,7 +141,7 @@ decision-making technology (ADMT)** and the risk assessments the CPPA requires f
 rights. It follows the Civil Code as amended effective 1 January 2026 and the CPPA's approved
 regulations.
 
-**What WhiteBoxXAI records:**
+**What WhiteBox XAI records:**
 
 - consumer requests
 - ADMT applicability decisions and risk-assessment evidence
@@ -150,14 +150,14 @@ regulations.
 ## NIST AI RMF
 
 **What's in the catalog:** the framework's 19 categories across its four functions: **GOVERN** (6),
-**MAP** (5), **MEASURE** (4) and **MANAGE** (4). WhiteBoxXAI works at category level rather than the
+**MAP** (5), **MEASURE** (4) and **MANAGE** (4). WhiteBox XAI works at category level rather than the
 72 subcategories, because most subcategories are organizational practices a platform can't evidence
 itself.
 
 The NIST AI RMF is voluntary. No category is mandatory, and "in scope" means *you* have declared it in
 scope, not that it's a legal requirement.
 
-**What WhiteBoxXAI records:**
+**What WhiteBox XAI records:**
 
 - applicability decisions per category, which become the **AI RMF Profile**
 - open risks per function, from the [AI Risk Register](../user-guide/risk-register.md)

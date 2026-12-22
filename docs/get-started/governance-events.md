@@ -1,10 +1,10 @@
 ---
-description: Exactly what counts as a WhiteBoxXAI Governance Event and a Governed AI System, how batches, agent workflows and run grouping are counted, what is free, and what the 429 and 403 limit responses mean.
+description: Exactly what counts as a WhiteBox XAI Governance Event and a Governed AI System, how batches, agent workflows and run grouping are counted, what is free, and what the 429 and 403 limit responses mean.
 ---
 
 # Governance Events & Governed AI Systems
 
-WhiteBoxXAI plans are sized in two units: how many **AI systems** you govern, and how much **AI
+WhiteBox XAI plans are sized in two units: how many **AI systems** you govern, and how much **AI
 activity** is recorded. Neither is "API calls". Reading data, configuring things, generating reports
 and using the dashboard cost nothing. Only recording new AI activity is counted, and the rules are
 set per endpoint so a batch or an agent run doesn't cost more than the activity it records.
@@ -13,7 +13,7 @@ For plan allowances, see [Plans & Limits](plans.md).
 
 ## What is one Governance Event
 
-A Governance Event is one unit of AI activity that WhiteBoxXAI records:
+A Governance Event is one unit of AI activity that WhiteBox XAI records:
 
 | Activity | SDK call | Events |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ a discount nor a penalty. It costs exactly what sending the records one at a tim
 
 A call recorded through a [LiteLLM gateway](../integrations/litellm.md) or one of the other
 [LLM gateways](../integrations/gateways.md) is one event, the same as a call you log with the SDK. What is counted is what was **stored**, not what LiteLLM sent: a batch that LiteLLM
-re-sends is recognised and costs nothing the second time, and a record WhiteBoxXAI cannot read is rejected
+re-sends is recognised and costs nothing the second time, and a record WhiteBox XAI cannot read is rejected
 and costs nothing. A gateway's calls are not grouped by `X-WhiteBox-Run-Id`; each is its own event.
 
 On the Free plan, a batch larger than what is left of the month is refused whole with `429`. LiteLLM does not

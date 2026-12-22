@@ -1,10 +1,10 @@
 ---
 name: whitebox-voice-tone
-description: Keeps this documentation site (docs.whiteboxxai.com) and WhiteBoxXAI's marketing site (whiteboxxai.com, separate repo whitebox-xai-azure) speaking in one consistent voice — grounded, evidence-based, skeptic-aware — calibrated to the buyer and end-user personas rather than generic SaaS copy. TRIGGER — read BEFORE: writing or editing any page under docs/**; drafting release notes, FAQ, or troubleshooting content; reviewing existing pages for tone. SKIP when the task has no reader-facing copy angle (config/build changes, mkdocs.yml navigation-only edits, asset updates).
+description: Keeps this documentation site (docs.whiteboxxai.com) and WhiteBox XAI's marketing site (whiteboxxai.com, separate repo whitebox-xai-azure) speaking in one consistent voice — grounded, evidence-based, skeptic-aware — calibrated to the buyer and end-user personas rather than generic SaaS copy. TRIGGER — read BEFORE: writing or editing any page under docs/**; drafting release notes, FAQ, or troubleshooting content; reviewing existing pages for tone. SKIP when the task has no reader-facing copy angle (config/build changes, mkdocs.yml navigation-only edits, asset updates).
 user-invocable: true
 ---
 
-# WhiteBoxXAI Voice & Tone
+# WhiteBox XAI Voice & Tone
 
 Full source of truth: [`.claude/Voice_And_Tone_Guide.md`](../../Voice_And_Tone_Guide.md) — read
 it directly before writing anything reader-facing. **This file and its source doc are

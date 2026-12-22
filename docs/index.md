@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI documentation — turn how your AI systems actually behave into audit evidence for ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF, using the Enhanced Dashboard, the Python SDK, the REST API or the MCP server.
+description: WhiteBox XAI documentation — turn how your AI systems actually behave into audit evidence for ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF, using the Enhanced Dashboard, the Python SDK, the REST API or the MCP server.
 hide:
   - navigation
   - toc
@@ -10,7 +10,7 @@ hide:
 # Audit evidence and explanations you don't have to translate yourself
 
 <p class="wbx-tagline">
-WhiteBoxXAI packages what your AI actually did (SHAP, LIME and counterfactual explanations, bias
+WhiteBox XAI packages what your AI actually did (SHAP, LIME and counterfactual explanations, bias
 audits, drift history, LLM audit trails, governance decisions) into evidence you can hand to an auditor
 or a board, with every number traceable to the data that produced it. It's also the monitoring platform
 your engineering team uses to produce that evidence in the first place.
@@ -59,7 +59,7 @@ your engineering team uses to produce that evidence in the first place.
 
     ---
 
-    Give Claude, Copilot, Cursor or your own agent 197 tools over your WhiteBoxXAI data, with agent
+    Give Claude, Copilot, Cursor or your own agent 197 tools over your WhiteBox XAI data, with agent
     skills that keep it honest.
 
 -   :material-school: **[Tutorials](learn/index.md)**
@@ -71,7 +71,7 @@ your engineering team uses to produce that evidence in the first place.
 
 </div>
 
-## What you can do with WhiteBoxXAI
+## What you can do with WhiteBox XAI
 
 <div class="grid cards" markdown>
 

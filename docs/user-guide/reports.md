@@ -1,12 +1,12 @@
 ---
-description: WhiteBoxXAI Reports — 13 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix, stakeholder transparency note), branded templates, sign-off, secure external share links for auditors, and schedules.
+description: WhiteBox XAI Reports — 13 audit-ready report types (board pack, ISO/IEC 42001 SoA, EU AI Act Annex IV, GDPR DPIA, CCPA ADMT, NIST AI RMF, model card, fairness, drift, evidence pack, traceability matrix, stakeholder transparency note), branded templates, sign-off, secure external share links for auditors, and schedules.
 ---
 
 # Reports
 
 You have a deadline: an EU AI Act milestone, an ISO/IEC 42001 audit, a customer's vendor
 questionnaire, a board meeting. You need a document you can hand over *without* translating it
-yourself first. The **Report Studio** produces it from the evidence WhiteBoxXAI already holds, in
+yourself first. The **Report Studio** produces it from the evidence WhiteBox XAI already holds, in
 PDF, Word or HTML, with your branding, sign-off and a verified way to share it.
 
 It's under **Compliance & Evidence → Reports**, with three sub-tabs: **Report types**, **History**
@@ -21,7 +21,7 @@ and **Schedules**.
 - **Governance records are enforced, not asserted.** Approvals, votes, control decisions and
   justifications in a report are the ones recorded in the platform, with who and when.
 - **Every issued file can be checked later.** **Verify a file** confirms that a document someone
-  hands back is byte-for-byte the one WhiteBoxXAI generated.
+  hands back is byte-for-byte the one WhiteBox XAI generated.
 
 For how SHAP, LIME and fairness metrics are computed, see [Assurance](assurance.md) and the
 [Feature reference](features.md).
@@ -81,7 +81,7 @@ Fairness Disclosures**, **AI Interaction and Synthetic Content** and **What This
 
 Anything you haven't recorded reads **Not recorded**. The EU AI Act Article 50 lines, on telling people
 they are dealing with an AI system and marking AI-generated content, repeat what your organization says it
-does; WhiteBoxXAI records it and does not check it.
+does; WhiteBox XAI records it and does not check it.
 
 Generating the note also files its hash as pending `transparency_note` evidence under EU AI Act Article 50,
 for an analyst or administrator to approve.
@@ -151,7 +151,7 @@ prepared a report can't also approve it. Sign-offs are recorded against that exa
 
 ### Verify a file
 
-**Verify a file** checks a document you've been handed against the reports WhiteBoxXAI generated. If
+**Verify a file** checks a document you've been handed against the reports WhiteBox XAI generated. If
 the file was altered after it was issued, it won't match. It also says whether the file was signed:
 
 | Result | Meaning |

@@ -1,5 +1,5 @@
 ---
-description: Hands-on tutorial — train a credit model on a public dataset, register and monitor it in WhiteBoxXAI, create a drift report, run a fairness audit by age group, take it through a governance review, and generate an auditor-ready evidence pack.
+description: Hands-on tutorial — train a credit model on a public dataset, register and monitor it in WhiteBox XAI, create a drift report, run a fairness audit by age group, take it through a governance review, and generate an auditor-ready evidence pack.
 ---
 
 # Tutorial: from model to evidence pack
@@ -9,7 +9,7 @@ system, logged predictions, a stored drift report, a fairness audit, a recorded 
 evidence pack. It takes about 45 minutes and uses the public German Credit dataset, so you don't need
 data of your own.
 
-**You need:** Python 3.10 or later, a WhiteBoxXAI account (the Free plan is enough), and an
+**You need:** Python 3.10 or later, a WhiteBox XAI account (the Free plan is enough), and an
 [API key](../account/api-keys.md) in `WHITEBOX_API_KEY`. Give it the **Full**
 [scope](../account/api-keys.md#what-a-key-can-do): some steps create alert rules and reports.
 

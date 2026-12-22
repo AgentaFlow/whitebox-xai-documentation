@@ -1,5 +1,5 @@
 ---
-description: Monitor TensorFlow and Keras models with WhiteBoxXAI — register the model, log training with a Keras callback, log predictions, and set a baseline.
+description: Monitor TensorFlow and Keras models with WhiteBox XAI — register the model, log training with a Keras callback, log predictions, and set a baseline.
 ---
 
 # TensorFlow & Keras
@@ -20,7 +20,7 @@ pip install whitebox-xai-sdk[tensorflow]
 import os
 from tensorflow import keras
 from whiteboxxai import WhiteBoxXAI
-from whiteboxxai.integrations.tensorflow import KerasMonitor, WhiteBoxXAICallback
+from whiteboxxai.integrations.tensorflow import KerasMonitor, WhiteBox XAICallback
 
 # Initialize client
 client = WhiteBoxXAI(api_key=os.environ["WHITEBOX_API_KEY"])
@@ -45,7 +45,7 @@ model_id = monitor.register_from_model(
 
 ```python
 # Create callback
-callback = WhiteBoxXAICallback(
+callback = WhiteBox XAICallback(
     monitor=monitor,
     log_frequency=1,  # Log every epoch
     log_validation=True
@@ -120,7 +120,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from tensorflow import keras
 from whiteboxxai import WhiteBoxXAI
-from whiteboxxai.integrations.tensorflow import KerasMonitor, WhiteBoxXAICallback
+from whiteboxxai.integrations.tensorflow import KerasMonitor, WhiteBox XAICallback
 
 # Generate data
 X, y = make_classification(n_samples=1000, n_features=20, random_state=42)
@@ -152,7 +152,7 @@ monitor.register_from_model(
 monitor.set_baseline(X_train, y_train)
 
 # Train with monitoring
-callback = WhiteBoxXAICallback(monitor)
+callback = WhiteBox XAICallback(monitor)
 model.fit(X_train, y_train, validation_split=0.2,
           callbacks=[callback], epochs=50)
 
@@ -219,7 +219,7 @@ with strategy.scope():
     model = create_model()
     monitor = KerasMonitor(client, model=model, model_type="neural_network")
 
-model.fit(..., callbacks=[WhiteBoxXAICallback(monitor)])
+model.fit(..., callbacks=[WhiteBox XAICallback(monitor)])
 ```
 
 ### Custom Metrics Callback
@@ -259,9 +259,9 @@ predictions = monitor.predict(X_test)
 ### Issue: Callback not logging
 ```python
 # Ensure monitor is registered
-callback = WhiteBoxXAICallback(monitor)
+callback = WhiteBox XAICallback(monitor)
 # Check log_frequency setting
-callback = WhiteBoxXAICallback(monitor, log_frequency=1)
+callback = WhiteBox XAICallback(monitor, log_frequency=1)
 ```
 
 ### Issue: Memory issues
@@ -283,6 +283,6 @@ mixed_precision.set_global_policy('mixed_float16')
 
 ## Resources
 
-- [WhiteBoxXAI SDK Documentation](../sdk/index.md)
+- [WhiteBox XAI SDK Documentation](../sdk/index.md)
 - [API Reference](../sdk/api-reference.md)
 - [TensorFlow Documentation](https://www.tensorflow.org/api_docs)

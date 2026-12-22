@@ -1,11 +1,11 @@
-# WhiteBoxXAI Documentation
+# WhiteBox XAI Documentation
 
-This repository contains the source for the **WhiteBoxXAI user documentation site**,
+This repository contains the source for the **WhiteBox XAI user documentation site**,
 published with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) at:
 
 **➡️ [docs.whiteboxxai.com](https://docs.whiteboxxai.com)**
 
-WhiteBoxXAI is the AI observability, explainability, and governance platform by
+WhiteBox XAI is the AI observability, explainability, and governance platform by
 [AgentaFlow](https://whiteboxxai.com). The documentation here helps people and AI agents monitor
 models, explain predictions, detect drift, audit for bias, and produce compliance evidence.
 
@@ -63,7 +63,7 @@ files (for example `../sdk/index.md#explanations`).
 
 ## Rules for changes
 
-- **Published URLs don't move.** The WhiteBoxXAI app links directly to pages on this site. Don't rename
+- **Published URLs don't move.** The WhiteBox XAI app links directly to pages on this site. Don't rename
   or delete a page without adding its old path to `redirect_maps` in `mkdocs.yml`. Reorganize through
   the `nav:` block instead; nav labels and order don't change URLs.
 - **Every page has a `description:`** in its front matter. It's used for search previews and for

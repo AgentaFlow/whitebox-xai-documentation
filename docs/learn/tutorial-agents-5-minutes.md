@@ -1,16 +1,16 @@
 ---
-description: Five-minute quickstart — install whiteboxxai-mcp with pip, connect your AI assistant to WhiteBoxXAI, load the governance rules, and get a first answer and a first drift record that came from real data.
+description: Five-minute quickstart — install whiteboxxai-mcp with pip, connect your AI assistant to WhiteBox XAI, load the governance rules, and get a first answer and a first drift record that came from real data.
 ---
 
 # Govern your agents in 5 minutes
 
-You'll connect an AI assistant to WhiteBoxXAI over the [MCP server](../integrations/mcp.md), tell it the
+You'll connect an AI assistant to WhiteBox XAI over the [MCP server](../integrations/mcp.md), tell it the
 rules it must follow, and check that its first answer and its first record come from your data. For the
 longer version, with compliance questions and a governance review, see
 [Connect an AI assistant over MCP](tutorial-agent-mcp.md).
 
 **You need:** an MCP-capable client (Claude Desktop, Claude Code, Cursor or VS Code), Python 3.11 or
-later, and a WhiteBoxXAI [API key](../account/api-keys.md) (administrators create these in
+later, and a WhiteBox XAI [API key](../account/api-keys.md) (administrators create these in
 **Settings → API keys**). Choose the **Full** scope: recording a workflow's agents and tasks needs it.
 
 ## 1. Install

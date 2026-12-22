@@ -1,11 +1,11 @@
 ---
-description: Responsible AI release controls in WhiteBoxXAI — the AI system impact assessment, the release gate that checks it before a system moves to deploy (block, warn or off), the criteria it checks, the administrator override, and what is written to the audit trail.
+description: Responsible AI release controls in WhiteBox XAI — the AI system impact assessment, the release gate that checks it before a system moves to deploy (block, warn or off), the criteria it checks, the administrator override, and what is written to the audit trail.
 ---
 
 # Release readiness
 
 An auditor asks who a system affects, what happens when it is wrong, and who agreed it could go live.
-WhiteBoxXAI records those answers before the release and checks them when a system is moved to **deploy**.
+WhiteBox XAI records those answers before the release and checks them when a system is moved to **deploy**.
 
 ## Responsible AI release controls
 
@@ -36,7 +36,7 @@ Open a system in the [Model Register](model-register.md), go to **Release readin
 | Disclosure | What people are told about interacting with AI, and how AI-generated content is marked (Article 50) |
 | Level | The overall impact level: low, medium, high or very high |
 
-A ticked sensitive use is your judgement. WhiteBoxXAI doesn't classify the system from it.
+A ticked sensitive use is your judgement. WhiteBox XAI doesn't classify the system from it.
 
 An assessment is **complete** when these nine are filled in: who makes decisions, who they affect, how a
 person can override it, safeguards against over-reliance, what it is fit for, where it stops

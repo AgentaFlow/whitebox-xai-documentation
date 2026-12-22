@@ -1,10 +1,10 @@
 ---
-description: Log LLM calls to WhiteBoxXAI from any provider — OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral, AWS Bedrock, Azure OpenAI, Hugging Face or local models — with a reusable decorator, safety scans, RAG retrievals, prompt versions and grouped runs.
+description: Log LLM calls to WhiteBox XAI from any provider — OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Mistral, AWS Bedrock, Azure OpenAI, Hugging Face or local models — with a reusable decorator, safety scans, RAG retrievals, prompt versions and grouped runs.
 ---
 
 # LLM monitoring (any provider)
 
-WhiteBoxXAI doesn't wrap or proxy your LLM provider. Your application calls the model as it does today,
+WhiteBox XAI doesn't wrap or proxy your LLM provider. Your application calls the model as it does today,
 then logs what happened with `client.llm.log_call`. Because logging is a plain function call, it works
 with **any model you can call from Python**:
 
@@ -42,7 +42,7 @@ client.llm.log_call(
 Log what the provider actually returned. Don't estimate token counts; leave fields out when the
 provider didn't report them.
 
-**Cost** is calculated from the token counts for model names WhiteBoxXAI has prices for: current and
+**Cost** is calculated from the token counts for model names WhiteBox XAI has prices for: current and
 recent OpenAI, Anthropic Claude, Google Gemini and Azure OpenAI models. For other models the call is
 logged in full and cost is left blank rather than guessed.
 
@@ -239,10 +239,10 @@ If your application uses LangChain, the callback handler logs every LLM call for
 model class you use, and groups each root chain run into shared Governance Events:
 
 ```python
-from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBoxXAICallbackHandler
+from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBox XAICallbackHandler
 
 monitor = LangChainMonitor(client, application_name="support-assistant", model_id=app_id)
-handler = WhiteBoxXAICallbackHandler(monitor)
+handler = WhiteBox XAICallbackHandler(monitor)
 chain.invoke({"question": question}, config={"callbacks": [handler]})
 ```
 

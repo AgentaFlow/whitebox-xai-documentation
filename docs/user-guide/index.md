@@ -1,5 +1,5 @@
 ---
-description: How the WhiteBoxXAI Enhanced Dashboard is organized — sidebar sections, lenses, roles, the command palette, keyboard shortcuts, saved views, and switching between the Enhanced and Classic layouts.
+description: How the WhiteBox XAI Enhanced Dashboard is organized — sidebar sections, lenses, roles, the command palette, keyboard shortcuts, saved views, and switching between the Enhanced and Classic layouts.
 ---
 
 # The Enhanced Dashboard
@@ -104,7 +104,7 @@ and choose **Saved views → Save current view...**. Saved views are:
 Every tile, verdict and chart that summarises your data has a **How was this computed?** control.
 It says which records were counted, over what period, and with what method. When there isn't enough
 data, the dashboard says **Not instrumented**, **Not available** or **Assessment not started**
-instead of showing a number. WhiteBoxXAI never fills a gap with an estimate.
+instead of showing a number. WhiteBox XAI never fills a gap with an estimate.
 
 ## Product tour
 

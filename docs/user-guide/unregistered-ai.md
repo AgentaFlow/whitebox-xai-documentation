@@ -35,7 +35,7 @@ Discovery does not use [Governance Events](../get-started/governance-events.md).
 
 ## Connect Azure
 
-You need to be an administrator of your organisation in WhiteBoxXAI, and able to assign roles in Azure.
+You need to be an administrator of your organisation in WhiteBox XAI, and able to assign roles in Azure.
 
 1. **Create a read-only service principal.** Run this in the Azure CLI, listing each subscription to scan:
 
@@ -54,7 +54,7 @@ You need to be an administrator of your organisation in WhiteBoxXAI, and able to
 The secret is stored encrypted and is never shown again. You can replace it, or disconnect, which deletes it.
 Resources already listed, and your decisions about them, are kept.
 
-WhiteBoxXAI reads resource names, locations, SKUs and network and sign-in settings through Azure Resource
+WhiteBox XAI reads resource names, locations, SKUs and network and sign-in settings through Azure Resource
 Graph. It does not call the resources, read data held in them, or read their tags.
 
 ## Run discovery

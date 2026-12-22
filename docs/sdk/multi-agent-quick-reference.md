@@ -1,10 +1,10 @@
 ---
-description: Quick reference for WhiteBoxXAI multi-agent workflow monitoring — SDK methods, REST endpoints, request and response shapes, enums and common patterns.
+description: Quick reference for WhiteBox XAI multi-agent workflow monitoring — SDK methods, REST endpoints, request and response shapes, enums and common patterns.
 ---
 
 # Multi-Agent Workflow Monitoring - Quick Reference
 
-Fast reference for monitoring multi-agent AI workflows with WhiteBoxXAI.
+Fast reference for monitoring multi-agent AI workflows with WhiteBox XAI.
 
 ## Installation
 

@@ -1,10 +1,10 @@
 ---
-description: Monitor LangChain and LangGraph applications with WhiteBoxXAI — a callback handler that logs every LLM call, chain run, tool call and retrieval, and groups each root run into shared Governance Events.
+description: Monitor LangChain and LangGraph applications with WhiteBox XAI — a callback handler that logs every LLM call, chain run, tool call and retrieval, and groups each root run into shared Governance Events.
 ---
 
 # LangChain
 
-The WhiteBoxXAI callback handler records what a LangChain or LangGraph application does: each LLM
+The WhiteBox XAI callback handler records what a LangChain or LangGraph application does: each LLM
 call (model, prompt, completion, tokens, latency), chain runs, tool calls and errors. It works with any
 LangChain chat model, so OpenAI, Anthropic, Gemini, Mistral, Bedrock, Ollama and the rest are all
 covered.
@@ -27,7 +27,7 @@ Register the application as an LLM system once, then create a monitor for it and
 import os
 
 from whiteboxxai import WhiteBoxXAI
-from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBoxXAICallbackHandler
+from whiteboxxai.integrations.langchain import LangChainMonitor, WhiteBox XAICallbackHandler
 
 client = WhiteBoxXAI(api_key=os.environ["WHITEBOX_API_KEY"])
 
@@ -41,14 +41,14 @@ app = client.models.register(
 )
 
 monitor = LangChainMonitor(client, application_name="support-assistant", model_id=app["id"])
-handler = WhiteBoxXAICallbackHandler(monitor)
+handler = WhiteBox XAICallbackHandler(monitor)
 ```
 
 !!! tip "Or let the monitor register it"
     `monitor.register_application(name="support-assistant", version="1.4.0", features=["question"])`
     registers the application as an `llm` system and returns its id, and
     `monitor.create_callback_handler()` then returns the same handler as
-    `WhiteBoxXAICallbackHandler(monitor)`. If the application isn't registered yet,
+    `WhiteBox XAICallbackHandler(monitor)`. If the application isn't registered yet,
     `create_callback_handler()` registers it with defaults (version `1.0.0`, one input named `input`),
     so register it yourself when you want real versions and input names. The name may contain only
     letters, digits, spaces, `-` and `_`; the API rejects other characters.
@@ -125,7 +125,7 @@ with `prompt_version_id`. See [Evaluations & Prompt Versions](../user-guide/eval
 **Nothing appears.** Check the handler is in `config={"callbacks": [...]}` on the `invoke` call (or
 attached to the model), and that `WHITEBOX_API_KEY` is set in the process running the chain.
 
-**Costs are blank.** Cost is calculated only for model names WhiteBoxXAI has prices for. See
+**Costs are blank.** Cost is calculated only for model names WhiteBox XAI has prices for. See
 [LLM monitoring](../sdk/llm-monitoring.md#what-to-log).
 
 ## See also

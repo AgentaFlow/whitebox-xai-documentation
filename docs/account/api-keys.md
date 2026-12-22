@@ -1,10 +1,10 @@
 ---
-description: Create, use and revoke WhiteBoxXAI API keys (wbx_live_...) for the SDK, REST API, CI/CD and the MCP server — the Ingest, Read only and Full scopes, what each one can do, how it differs from a login token, and how it interacts with two-factor authentication.
+description: Create, use and revoke WhiteBox XAI API keys (wbx_live_...) for the SDK, REST API, CI/CD and the MCP server — the Ingest, Read only and Full scopes, what each one can do, how it differs from a login token, and how it interacts with two-factor authentication.
 ---
 
 # API Keys
 
-API keys are the credential your code uses to talk to WhiteBoxXAI. They're individually revocable, and don't expire on a fixed schedule — which makes them the right
+API keys are the credential your code uses to talk to WhiteBox XAI. They're individually revocable, and don't expire on a fixed schedule — which makes them the right
 choice for the [SDK](../sdk/index.md), CI/CD pipelines, the [MCP
 server](../integrations/mcp.md), and anything else running unattended.
 
@@ -63,7 +63,7 @@ The `201` response is the **only** time you see the key material:
 ```
 
 !!! warning "`raw_key` is shown exactly once"
-    Store it immediately in your secrets manager. WhiteBoxXAI keeps only a hash and the
+    Store it immediately in your secrets manager. WhiteBox XAI keeps only a hash and the
     prefix — the full key cannot be retrieved again. If you lose it, revoke the key and
     issue a new one.
 

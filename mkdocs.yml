@@ -1,11 +1,11 @@
-site_name: WhiteBoxXAI Documentation
+site_name: WhiteBox XAI Documentation
 site_url: https://docs.whiteboxxai.com
 site_description: >-
-  User documentation for WhiteBoxXAI — the AI observability, explainability, and
+  User documentation for WhiteBox XAI — the AI observability, explainability, and
   governance platform. Learn how to monitor your models, explain predictions, detect
   drift, audit for bias, and stay compliant.
 site_author: AgentaFlow
-copyright: Copyright &copy; 2026 AgentaFlow · WhiteBoxXAI
+copyright: Copyright &copy; 2026 AgentaFlow · WhiteBox XAI
 
 # Update this to the public documentation repository if it differs.
 repo_url: https://github.com/AgentaFlow/whitebox-xai-documentation
@@ -88,7 +88,7 @@ markdown_extensions:
 
 plugins:
   - search
-  # Published URLs are linked from the WhiteBoxXAI app and must keep working. When a page is
+  # Published URLs are linked from the WhiteBox XAI app and must keep working. When a page is
   # removed or replaced, add its old path here instead of letting it 404.
   - redirects:
       redirect_maps:
@@ -116,7 +116,7 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/AgentaFlow/whitebox-python-sdk
-      name: WhiteBoxXAI Python SDK
+      name: WhiteBox XAI Python SDK
     - icon: fontawesome/solid/globe
       link: https://whiteboxxai.com
       name: whiteboxxai.com

@@ -1,14 +1,14 @@
 ---
-description: WhiteBoxXAI Compliance & Evidence — framework readiness for ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF, control applicability decisions, evidence filing and approval, automatic system evidence collection, evidence packs, the compliance calendar and the tamper-evident audit trail.
+description: WhiteBox XAI Compliance & Evidence — framework readiness for ISO/IEC 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF, control applicability decisions, evidence filing and approval, automatic system evidence collection, evidence packs, the compliance calendar and the tamper-evident audit trail.
 ---
 
 # Compliance & Evidence
 
 **Compliance & Evidence** shows *what an auditor would be handed today, and exactly which controls
-would still be missing an artifact*. It works across the five frameworks WhiteBoxXAI covers: ISO/IEC
+would still be missing an artifact*. It works across the five frameworks WhiteBox XAI covers: ISO/IEC
 42001, the EU AI Act, GDPR, CCPA and NIST AI RMF.
 
-WhiteBoxXAI **records evidence; it does not certify compliance.** It shows which controls you've
+WhiteBox XAI **records evidence; it does not certify compliance.** It shows which controls you've
 decided apply, which have approved evidence, and where the gaps are. Whether that evidence satisfies
 a regulator or auditor is your organization's call.
 
@@ -184,14 +184,14 @@ once and see every control it supports.
 
 ### Collect system evidence
 
-**Collect system evidence** gathers evidence WhiteBoxXAI already holds and files it for review:
+**Collect system evidence** gathers evidence WhiteBox XAI already holds and files it for review:
 bias audits, drift reports, model cards, access reviews and CI/CD lineage. Collected items are filed
 as **pending**, so a person still decides what counts.
 
 ### ServiceNow AI Control Tower
 
 If your change approvals, vendor risk assessments and AI governance records live in ServiceNow AI
-Control Tower, you shouldn't have to retype them as evidence. WhiteBoxXAI pulls them in as the
+Control Tower, you shouldn't have to retype them as evidence. WhiteBox XAI pulls them in as the
 technical evidence behind them.
 
 An administrator turns on the **ServiceNow AI Control Tower** integration first (it appears as a
@@ -215,7 +215,7 @@ What happens to each record:
    framework until an analyst or administrator approves it, because a ServiceNow ticket existing isn't the
    same as the control being met.
 
-Records can also be pushed to WhiteBoxXAI instead of pulled. Send them to
+Records can also be pushed to WhiteBox XAI instead of pulled. Send them to
 `POST /api/v1/integrations/servicenow/evidence`, or point a ServiceNow business rule at
 `POST /api/v1/integrations/servicenow/webhook`, which does the same thing. Both use your normal
 [API key](../account/api-keys.md) or session. See the
@@ -315,5 +315,5 @@ client.compliance.iso42001_gaps(severity_filter="high")
 ```
 
 Unassessed controls come back marked as not assessed. Report them that way, never as a likely
-pass. See [Compliance frameworks](../account/ai-regulations.md) for what WhiteBoxXAI records for each
+pass. See [Compliance frameworks](../account/ai-regulations.md) for what WhiteBox XAI records for each
 framework.

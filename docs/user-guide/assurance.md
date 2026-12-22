@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Assurance — explainability (SHAP, LIME and DiCE counterfactuals), fairness audits and drift detection for a system, each computed from logged data and shown with a plain-language verdict.
+description: WhiteBox XAI Assurance — explainability (SHAP, LIME and DiCE counterfactuals), fairness audits and drift detection for a system, each computed from logged data and shown with a plain-language verdict.
 ---
 
 # Assurance
@@ -19,7 +19,7 @@ Use **Choose a system** (or **All systems**) at the top. The tabs are **Explaina
 ## Explainability
 
 !!! note "Explanations run your model"
-    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
+    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBox XAI needs
     the model file. [Upload it](#give-explanations-the-model-file), or register the model through
     [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
@@ -39,7 +39,7 @@ audit trail. You need to be an analyst or an administrator.
 ### No model file? Record your own attributions
 
 If the model can't leave your environment, compute SHAP or LIME there and
-[send the result](../sdk/index.md#record-explanations-you-computed). WhiteBoxXAI stores it as computed by you:
+[send the result](../sdk/index.md#record-explanations-you-computed). WhiteBox XAI stores it as computed by you:
 it didn't compute the values and doesn't check them, and verdicts and evidence packs built from them say so.
 
 ### Request an explanation
@@ -106,7 +106,7 @@ explains the statistics on the tab.
 
 ### Where audit data comes from
 
-A fairness audit needs true outcomes, predicted outcomes and group membership. WhiteBoxXAI doesn't
+A fairness audit needs true outcomes, predicted outcomes and group membership. WhiteBox XAI doesn't
 infer protected attributes from other columns. You supply group data you're entitled to use when
 you run the audit:
 

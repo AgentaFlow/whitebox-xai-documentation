@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Reviews & Decisions — governance review boards, review requests, votes signed with an authenticator code, separation of duties, the immutable decision archive, RACI assignments, the standing RACI playbook, concern intake and scheduled reviews.
+description: WhiteBox XAI Reviews & Decisions — governance review boards, review requests, votes signed with an authenticator code, separation of duties, the immutable decision archive, RACI assignments, the standing RACI playbook, concern intake and scheduled reviews.
 ---
 
 # Reviews & Decisions
@@ -135,7 +135,7 @@ is exactly what an auditor wants to see.
 
 ### AI-generated content is labeled
 
-Where WhiteBoxXAI drafts content for a board — review templates, best-practice suggestions,
+Where WhiteBox XAI drafts content for a board — review templates, best-practice suggestions,
 decision summaries — that output is labeled as AI-generated pending human sign-off. An
 approval is never allowed to look like a human judgement when it was substantively
 AI-authored.
@@ -146,7 +146,7 @@ The review board co-pilot drafts request templates and suggests best practices w
 Azure OpenAI or Microsoft Foundry. Drafting needs the analyst or administrator role.
 
 An administrator can connect your own deployment under **Settings → AI drafting** (see
-[AI drafting settings](settings.md#ai-drafting)). Without one, the shared WhiteBoxXAI deployment is used,
+[AI drafting settings](settings.md#ai-drafting)). Without one, the shared WhiteBox XAI deployment is used,
 up to **30 drafts a day** for your organization; past that, drafting returns `429`. If no deployment is
 available at all, it returns `503` and you can write the request yourself.
 
@@ -371,7 +371,7 @@ GET  /api/v1/governance/concerns   # optional model_id, include_closed
 
 ## AI-assisted governance
 
-WhiteBoxXAI can help boards work faster and more consistently:
+WhiteBox XAI can help boards work faster and more consistently:
 
 - **Template generation** — structured review templates based on the review type, model
   context, and board type.

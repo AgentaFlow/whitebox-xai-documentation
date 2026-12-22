@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI AI Risk Register — likelihood × impact scoring, severity thresholds, categories, workflow states, the portfolio heat map, automatic risk drafting from bias audits, drift and governance decisions, and audit history.
+description: The WhiteBox XAI AI Risk Register — likelihood × impact scoring, severity thresholds, categories, workflow states, the portfolio heat map, automatic risk drafting from bias audits, drift and governance decisions, and audit history.
 ---
 
 # AI Risk Register
@@ -243,7 +243,7 @@ this on the **Risk Register → Heat map** tab.
 
 ## Automatic risk drafting
 
-A blank register is the most common way a risk process dies. WhiteBoxXAI drafts entries for
+A blank register is the most common way a risk process dies. WhiteBox XAI drafts entries for
 you when the platform detects something that warrants one. Three rules are active:
 
 | Trigger | Creates | Category | Likelihood / Impact |

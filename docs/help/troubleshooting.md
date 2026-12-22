@@ -1,5 +1,5 @@
 ---
-description: Fixes for common WhiteBoxXAI problems — SDK install and import errors, 401/403/404/409/422/429 responses, plan limits, predictions or explanations not appearing, MCP server errors, governance votes refused, and two-factor issues.
+description: Fixes for common WhiteBox XAI problems — SDK install and import errors, 401/403/404/409/422/429 responses, plan limits, predictions or explanations not appearing, MCP server errors, governance votes refused, and two-factor issues.
 ---
 
 # Troubleshooting
@@ -149,7 +149,7 @@ one of `xgboost`, `random_forest`, `neural_network`, `linear_model`, `llm` or `c
 
 ### An explanation is `failed`
 
-Explanations run the model itself, so WhiteBoxXAI needs the model file. If the message says no stored
+Explanations run the model itself, so WhiteBox XAI needs the model file. If the message says no stored
 model artifact is available, the model was registered with metadata only.
 [Upload the model file](../user-guide/assurance.md#give-explanations-the-model-file) from the model's page, or
 register it through [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`, then
@@ -157,7 +157,7 @@ request the explanation again.
 
 ### A drift report or fairness audit says "not enough data"
 
-Results are computed from what was logged. With little history, WhiteBoxXAI says it can't judge yet
+Results are computed from what was logged. With little history, WhiteBox XAI says it can't judge yet
 rather than estimating. A fairness audit also needs the true outcomes and group membership you supply.
 
 ### A report type says **Needs data**

@@ -1,4 +1,4 @@
-# WhiteBoxXAI MCP server - local (stdio) client definition.
+# WhiteBox XAI MCP server - local (stdio) client definition.
 # Install first: pip install whiteboxxai-mcp   (Python 3.11+)
 # Docs: https://docs.whiteboxxai.com/integrations/mcp/
 mcpServers:

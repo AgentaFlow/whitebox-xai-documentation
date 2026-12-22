@@ -1,12 +1,12 @@
 ---
-description: Enterprise LLM gateways in WhiteBoxXAI. Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management, AWS Bedrock and Microsoft Foundry in WhiteBoxXAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
+description: Enterprise LLM gateways in WhiteBox XAI. Record LLM calls from OpenTelemetry, Portkey, Kong AI Gateway, Azure API Management, AWS Bedrock and Microsoft Foundry in WhiteBox XAI — what each gateway sends, the configuration to add, how calls are filed under AI systems, and the limits that apply to every gateway connection.
 ---
 
 # LLM gateways
 
 Your teams' LLM calls already pass through a gateway, or through code that emits OpenTelemetry traces.
-Connecting it to WhiteBoxXAI records each call where it passes through, so no team has to add logging to its
-own code. WhiteBoxXAI supports enterprise LLM gateways and accepts calls from seven sources:
+Connecting it to WhiteBox XAI records each call where it passes through, so no team has to add logging to its
+own code. WhiteBox XAI supports enterprise LLM gateways and accepts calls from seven sources:
 
 | Gateway | What it sends | Where it goes |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ You need to be an administrator of your organisation.
    **Kong AI Gateway**, **Azure APIM** or **AWS Bedrock**.
 2. The tab says what that gateway sends. Name the connection, choose what is stored from each call, and
    select **Connect**. Azure APIM sends no prompt or response, so its tab shows a note in place of that
-   choice. WhiteBoxXAI shows a token starting `wbx_lgw_` **once**, as `Bearer wbx_lgw_...`. Copy it before
+   choice. WhiteBox XAI shows a token starting `wbx_lgw_` **once**, as `Bearer wbx_lgw_...`. Copy it before
    you switch tab; switching tab clears it. If you lose it, rotate it.
 3. Put the token and the address into the gateway's configuration, as each section below shows. The token
    banner says where this gateway takes the token, because it is not the same place on every gateway:
@@ -119,7 +119,7 @@ fine.
 ## OpenTelemetry (OTLP)
 
 Use this for an OpenTelemetry Collector, or for an application whose OpenTelemetry SDK exports traces
-directly. WhiteBoxXAI accepts OTLP over HTTP, as JSON or Protobuf, optionally gzip-compressed. It does not
+directly. WhiteBox XAI accepts OTLP over HTTP, as JSON or Protobuf, optionally gzip-compressed. It does not
 accept OTLP over gRPC.
 
 ### Set it up through a Collector
@@ -167,7 +167,7 @@ this variable.
 
 ### Which spans are kept
 
-A trace export contains every span: HTTP requests, database calls, and the LLM calls you want. WhiteBoxXAI
+A trace export contains every span: HTTP requests, database calls, and the LLM calls you want. WhiteBox XAI
 keeps a span only if it has an attribute starting `gen_ai.`, `llm.` or `openinference.`, or if its name
 contains `chat`, `llm`, `completion`, `generate`, `openai` or `anthropic`. Every other span is dropped
 without being counted, billed or reported.
@@ -211,7 +211,7 @@ under **Unregistered traffic**. That is often the most useful way to assign call
 
 ## Portkey
 
-Portkey sends calls to WhiteBoxXAI through its OpenTelemetry log export, which Portkey calls Complete Logs
+Portkey sends calls to WhiteBox XAI through its OpenTelemetry log export, which Portkey calls Complete Logs
 Export. Portkey describes it as experimental and offers it on Enterprise and self-hosted gateways only. It
 sends each call on its own, without batching, and does not retry a failed send.
 
@@ -245,7 +245,7 @@ workspace, and without a workspace, only by model.
 ## Kong AI Gateway
 
 Kong's `ai-proxy` plugin records each LLM call in Kong's log, and its `http-log` plugin sends that log to
-WhiteBoxXAI.
+WhiteBox XAI.
 
 ### Set it up
 
@@ -293,7 +293,7 @@ WhiteBoxXAI.
     The token is then held in Kong's plugin configuration.
 
 `http-log` can send one record per request or, with its queue's batch size above 1, an array of records.
-WhiteBoxXAI accepts both.
+WhiteBox XAI accepts both.
 
 ### What Kong records
 
@@ -324,7 +324,7 @@ To file Kong calls by team, give each team's Kong consumer a `custom_id`.
 
 ## Azure API Management
 
-An outbound policy on your Azure OpenAI API sends one JSON record per call to WhiteBoxXAI. It records the
+An outbound policy on your Azure OpenAI API sends one JSON record per call to WhiteBox XAI. It records the
 model, token counts, timing and outcome. It does not send the prompt, the response or a cost, so the content
 policy has nothing to redact, and the **Azure APIM** tab shows a note instead of the content-policy choice.
 
@@ -375,7 +375,7 @@ policy has nothing to redact, and the **Azure APIM** tab shows a note instead of
     </send-one-way-request>
     ```
 
-    `send-one-way-request` does not wait for WhiteBoxXAI to answer, so it adds no delay to your callers.
+    `send-one-way-request` does not wait for WhiteBox XAI to answer, so it adds no delay to your callers.
 
 ### What Azure API Management records
 
@@ -407,7 +407,7 @@ API. To file calls by team, put each team's subscriptions under its own product.
 ## AWS Bedrock
 
 Bedrock can already log every model call. A small Lambda in **your** AWS account forwards those log records
-to WhiteBoxXAI, which holds no AWS credentials and makes no call into your account.
+to WhiteBox XAI, which holds no AWS credentials and makes no call into your account.
 
 ### Set it up
 
@@ -429,12 +429,12 @@ The **AWS Bedrock** tab shows the same code:
 ??? example "Lambda function"
 
     ```python
-    # AWS Bedrock model invocation logs -> WhiteBoxXAI
-    # Runs in YOUR AWS account. WhiteBoxXAI is never given AWS credentials and never calls AWS.
+    # AWS Bedrock model invocation logs -> WhiteBox XAI
+    # Runs in YOUR AWS account. WhiteBox XAI is never given AWS credentials and never calls AWS.
     #
     # 1. Bedrock console > Settings > Model invocation logging: turn it on, deliver to
     #    CloudWatch Logs. Tick "Text" data delivery only if you want prompts and responses
-    #    recorded (the content policy you chose in WhiteBoxXAI still applies on arrival).
+    #    recorded (the content policy you chose in WhiteBox XAI still applies on arrival).
     # 2. Create a Lambda (Python 3.12) with this code and the two environment variables below.
     #    Keep the token in Secrets Manager or an encrypted environment variable.
     # 3. On the Bedrock log group, add a CloudWatch Logs subscription filter (empty filter
@@ -447,7 +447,7 @@ The **AWS Bedrock** tab shows the same code:
 
     URL = os.environ["WHITEBOXXAI_INGEST_URL"]
     AUTHORIZATION = os.environ["WHITEBOXXAI_AUTHORIZATION"]
-    MAX_RECORDS = 1000          # WhiteBoxXAI's per-request record limit
+    MAX_RECORDS = 1000          # WhiteBox XAI's per-request record limit
     MAX_BYTES = 4 * 1024 * 1024  # stay well under the request size limit
 
 
@@ -460,7 +460,7 @@ The **AWS Bedrock** tab shows the same code:
             try:
                 records.append(json.loads(log_event["message"]))
             except ValueError:
-                # Sent as is, so WhiteBoxXAI counts it as rejected instead of it vanishing here.
+                # Sent as is, so WhiteBox XAI counts it as rejected instead of it vanishing here.
                 records.append(log_event["message"])
         batch, size = [], 0
         for record in records:
@@ -523,7 +523,7 @@ are never stored. A record without a timestamp is rejected, not stamped with the
 ### Guardrails results
 
 A [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) result is
-recorded when the log record carries one, in the response's guardrail trace. WhiteBoxXAI stores whether the
+recorded when the log record carries one, in the response's guardrail trace. WhiteBox XAI stores whether the
 call was blocked and which checks fired: denied topics, content categories with their strength, word filters,
 sensitive information and regex matches, and grounding checks.
 

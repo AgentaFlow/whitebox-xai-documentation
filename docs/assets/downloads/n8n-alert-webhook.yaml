@@ -1,4 +1,4 @@
-name: WhiteBoxXAI Alert Listener
+name: WhiteBox XAI Alert Listener
 nodes:
   - parameters:
       httpMethod: POST

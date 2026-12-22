@@ -1,16 +1,16 @@
 ---
-description: Record every LLM call that goes through your LiteLLM gateway in WhiteBoxXAI — connect it once, paste one block into LiteLLM's configuration, and see calls filed under the AI system they belong to, with the prompt and response redacted or left out as you choose.
+description: Record every LLM call that goes through your LiteLLM gateway in WhiteBox XAI — connect it once, paste one block into LiteLLM's configuration, and see calls filed under the AI system they belong to, with the prompt and response redacted or left out as you choose.
 ---
 
 # LiteLLM gateway
 
 If your teams call models through a LiteLLM proxy, that proxy already sees every request, but nothing
-records those requests as governance evidence. Each team would have to add WhiteBoxXAI logging to its own
+records those requests as governance evidence. Each team would have to add WhiteBox XAI logging to its own
 code, and the ones that don't are the ones you can't see.
 
 Connecting the gateway moves the recording to the one place every call passes through. An organisation
 administrator connects it once in **Settings → LLM gateway**, adds one block to LiteLLM's configuration, and
-from then on each call is stored in WhiteBoxXAI and filed under the
+from then on each call is stored in WhiteBox XAI and filed under the
 [AI system](../user-guide/model-register.md) it belongs to. Nobody changes their own code.
 
 This page is written against LiteLLM 1.106.6. It records what the gateway sends; it does not check that the
@@ -19,11 +19,11 @@ gateway sends everything. See [What it cannot see](#what-it-cannot-see).
 ## How the data gets here
 
 LiteLLM has a built-in callback, `generic_api`, that posts batches of its standard logging records to any
-HTTPS endpoint. WhiteBoxXAI is that endpoint. LiteLLM pushes; WhiteBoxXAI does not poll your gateway, and
+HTTPS endpoint. WhiteBox XAI is that endpoint. LiteLLM pushes; WhiteBox XAI does not poll your gateway, and
 never holds your LiteLLM master key.
 
 ```text
-LiteLLM proxy ── POST /api/v1/llm/gateways/litellm/ingest ──► WhiteBoxXAI
+LiteLLM proxy ── POST /api/v1/llm/gateways/litellm/ingest ──► WhiteBox XAI
    (batch of up to 512 calls,                                  maps each call, applies your
     sent every 5 seconds)                                      content policy, files it
 ```
@@ -40,7 +40,7 @@ You need to be an administrator of your organisation. The gateway works on every
 
 1. **Connect.** In **Settings → LLM gateway**, on the **LiteLLM** tab, name the gateway and choose what is
    stored from each call (see [What is stored](#what-is-stored)), then select **Connect LiteLLM**.
-   WhiteBoxXAI shows a token **once**. Copy it now; if you lose it, rotate it.
+   WhiteBox XAI shows a token **once**. Copy it now; if you lose it, rotate it.
 2. **Paste the configuration** into LiteLLM's `config.yaml`. The pane shows this block with your
    deployment's address filled in:
 
@@ -89,7 +89,7 @@ covered in [LLM gateways](gateways.md).
   a refusal (see [When calls are lost](#when-calls-are-lost)).
 - **`global_disable_no_log_param: true`** makes LiteLLM ignore the per-request switches that turn logging
   off, including the `x-litellm-disable-callbacks` header. Without it, a request sent with `no-log` never
-  reaches WhiteBoxXAI.
+  reaches WhiteBox XAI.
 
 ## What is stored
 
@@ -126,7 +126,7 @@ removed.
 | `model` | Model name, as LiteLLM names it (for example `openai/gpt-4o`) |
 | `messages`, `response` | Messages, prompt (the last user turn) and completion, under your policy |
 | `prompt_tokens`, `completion_tokens`, `total_tokens` | Token counts |
-| `response_cost` | Cost, **as LiteLLM reports it**. WhiteBoxXAI does not re-estimate it. If LiteLLM sends none, the cost is recorded as unavailable, not as zero. |
+| `response_cost` | Cost, **as LiteLLM reports it**. WhiteBox XAI does not re-estimate it. If LiteLLM sends none, the cost is recorded as unavailable, not as zero. |
 | `startTime`, `endTime` | Time of the call and latency |
 | `status`, `error_information` | Outcome: success, failure, timeout or rate-limited, with the error |
 | `litellm_call_id` | Request id, used to recognise a retried batch |
@@ -199,7 +199,7 @@ shows whichever [needs attention most](gateways.md#the-integrations-card), and n
 Two things refuse a batch before it is recorded: a Free plan that has used its monthly
 [Governance Events](../get-started/governance-events.md), and the gateway's rate limit of 1,200 requests per
 60 seconds. Both answer `429`. **LiteLLM does not resend a refused batch**, so those calls are not in your
-evidence record. WhiteBoxXAI cannot recover them, but it does count them and says why, which is the part
+evidence record. WhiteBox XAI cannot recover them, but it does count them and says why, which is the part
 that would otherwise be silent.
 
 A request that is too large (`413`, see [Limits](#limits)) is also counted as lost, but it does not change
@@ -209,7 +209,7 @@ On Business Cloud the monthly allowance is not a hard cap, so only the rate limi
 
 ## What it cannot see
 
-WhiteBoxXAI records what the gateway sends. It cannot check that against anything.
+WhiteBox XAI records what the gateway sends. It cannot check that against anything.
 
 - A call that does not go through a connected gateway is invisible: a team calling a provider directly, or a
   second gateway that isn't connected.
@@ -224,7 +224,7 @@ when calls have arrived and none is unassigned. It never says every call is reco
 ## Governance Events
 
 Each call that is **stored** is one Governance Event, the same as a call logged by the SDK. A call that is a
-duplicate (LiteLLM re-sending a batch) or that WhiteBoxXAI rejected as unreadable costs nothing. See
+duplicate (LiteLLM re-sending a batch) or that WhiteBox XAI rejected as unreadable costs nothing. See
 [Governance Events](../get-started/governance-events.md#llm-gateway-calls).
 
 ## Limits
@@ -241,7 +241,7 @@ duplicate (LiteLLM re-sending a batch) or that WhiteBoxXAI rejected as unreadabl
 - **Rotate the token** replaces it. The old one stops working immediately, so the gateway is refused, and its
   calls lost, until you put the new token in `WHITEBOXXAI_AUTHORIZATION`. Rotating needs an administrator on
   a signed-in session, not an API key.
-- **Accept calls from this gateway** switched off makes WhiteBoxXAI refuse everything it sends.
+- **Accept calls from this gateway** switched off makes WhiteBox XAI refuse everything it sends.
 - **Disconnect** removes the LiteLLM connection and its rules. Calls already recorded are kept, and a
   gateway connected on another tab is not affected.
 
@@ -253,7 +253,7 @@ the [audit trail](../user-guide/compliance-evidence.md). The token is never writ
 | You see | Cause |
 | --- | --- |
 | Still "Waiting for the first call" | The configuration uses `success_callback` instead of `callbacks`; LiteLLM wasn't restarted; or the variables aren't set where LiteLLM runs. LiteLLM's debug log (`--detailed_debug`) shows `Generic API Logger - sent batch ... status: 200` when it works. |
-| `401` in LiteLLM's log | The token is wrong, was rotated, or the connection is disabled. WhiteBoxXAI answers all three the same way. |
+| `401` in LiteLLM's log | The token is wrong, was rotated, or the connection is disabled. WhiteBox XAI answers all three the same way. |
 | "Receiving, with problems" and `startTime/endTime are not numbers` | LiteLLM's `generic_api_use_v1` is on, which sends an older record shape. Turn it off. |
 | `413` | A request carried more than 1,000 records. Lower `DEFAULT_BATCH_SIZE`. |
 | `429` | A quota or rate-limit refusal; see [When calls are lost](#when-calls-are-lost). |

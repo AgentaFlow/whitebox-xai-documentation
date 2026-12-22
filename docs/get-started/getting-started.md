@@ -1,8 +1,8 @@
 ---
-description: Go from a new WhiteBoxXAI account to a monitored model with drift, explainability and an exportable evidence report — sign up, set up readiness, connect the SDK, log predictions, and generate your first report.
+description: Go from a new WhiteBox XAI account to a monitored model with drift, explainability and an exportable evidence report — sign up, set up readiness, connect the SDK, log predictions, and generate your first report.
 ---
 
-# Getting Started with WhiteBoxXAI
+# Getting Started with WhiteBox XAI
 
 An auditor, a regulator or your own review board will eventually ask how a production AI system
 behaves and who signed off on it. This guide gets you from a new account to a monitored model with
@@ -14,7 +14,7 @@ It takes about 20 minutes. Prefer to explore first? Load sample data (step 2) an
 
 !!! note "Using an AI coding agent?"
     Give it this instruction and it can do steps 3 to 5 for you:
-    `Read https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md and set up WhiteBoxXAI for this repository.`
+    `Read https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md and set up WhiteBox XAI for this repository.`
     See [Agent Skills](../agent-resources/skill-libraries.md).
 
 ## Before you start
@@ -51,7 +51,7 @@ roles**.
 
 ## 2. Set up compliance readiness
 
-The first time you sign in, WhiteBoxXAI opens on the **Enhanced Dashboard** and offers **Set up your
+The first time you sign in, WhiteBox XAI opens on the **Enhanced Dashboard** and offers **Set up your
 compliance readiness**. You can also start it any time from **Overview → Set up readiness**.
 
 The setup has five steps. Each step is checked against your real data, not a checkbox you tick:
@@ -70,7 +70,7 @@ propose framework adoptions and dates, and an administrator confirms them.
 !!! tip "Want to see a populated dashboard first?"
     Go to **Settings → Sample data & tour → Load sample data**. Sample models, predictions, drift
     events, bias audits and reports are added and clearly marked as sample data. They don't count
-    against your plan, and **Reset sample data** removes them. WhiteBoxXAI never shows invented
+    against your plan, and **Reset sample data** removes them. WhiteBox XAI never shows invented
     numbers on your own systems: an account with no data shows empty states.
 
 ## 3. Install the SDK and create an API key
@@ -204,14 +204,14 @@ explanation = client.explanations.generate(
 )
 ```
 
-Explanations run the model itself, so they need the model file stored with WhiteBoxXAI:
+Explanations run the model itself, so they need the model file stored with WhiteBox XAI:
 [upload it](../user-guide/assurance.md#give-explanations-the-model-file) from the model's page, or register
 the model through [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`.
 With metadata-only registration, as in step 4, drift and fairness work but explanation requests
 are recorded as failed.
 
 Or use **Assurance** in the dashboard, which shows each result with a plain-language verdict and
-a **How was this computed?** note. With little or no data, WhiteBoxXAI says the result can't be
+a **How was this computed?** note. With little or no data, WhiteBox XAI says the result can't be
 computed yet rather than showing a number. Drift needs a meaningful window of predictions to
 compare against the baseline.
 
@@ -249,7 +249,7 @@ See [Reports](../user-guide/reports.md).
 
 - [LLM monitoring](../sdk/llm-monitoring.md): OpenAI, Anthropic, Gemini, Grok, Mistral, Bedrock and more
 - [Multi-agent monitoring](../sdk/multi-agent-monitoring.md): CrewAI, LangChain/LangGraph, AutoGen, n8n
-- [MCP Server](../integrations/mcp.md): let an AI assistant query and act on WhiteBoxXAI
+- [MCP Server](../integrations/mcp.md): let an AI assistant query and act on WhiteBox XAI
 
 **Reference**
 
