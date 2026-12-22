@@ -1,5 +1,5 @@
 ---
-description: How to get help with WhiteBoxXAI — the in-dashboard support form, what context it attaches, support levels by plan, and the support email address.
+description: How to get help with WhiteBox XAI — the in-dashboard support form, what context it attaches, support levels by plan, and the support email address.
 ---
 
 # Getting support
@@ -26,7 +26,7 @@ Browser sidecar assistants, such as **Copilot in Microsoft Edge** or **Gemini in
 summarise and answer questions about the live documentation at
 [docs.whiteboxxai.com](https://docs.whiteboxxai.com) while you work. Open the assistant beside a docs
 page and ask, for example, *"How do I share a report with an external auditor?"* They read the
-current pages; they aren't specially trained on WhiteBoxXAI, so check their answers against the page
+current pages; they aren't specially trained on WhiteBox XAI, so check their answers against the page
 they cite. For AI coding agents, see [Agent & Developer Resources](../agent-resources/index.md).
 
 ## By email
@@ -58,6 +58,6 @@ Never send API keys, passwords, authenticator codes or backup codes. We'll never
 
 ## Security issues
 
-If you believe you've found a security vulnerability in WhiteBoxXAI, email
+If you believe you've found a security vulnerability in WhiteBox XAI, email
 **[support@whiteboxxai.com](mailto:support@whiteboxxai.com)** with "Security" in the subject line, and
 don't include sensitive details in public places such as GitHub issues.

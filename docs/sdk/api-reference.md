@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI REST API reference — base URL, authentication with API keys, the error envelope, rate limits, Governance Event metering and the X-WhiteBox-Run-Id header, pagination, and every customer-facing endpoint grouped by area.
+description: WhiteBox XAI REST API reference — base URL, authentication with API keys, the error envelope, rate limits, Governance Event metering and the X-WhiteBox-Run-Id header, pagination, and every customer-facing endpoint grouped by area.
 ---
 
 # REST API Reference
@@ -1020,7 +1020,7 @@ Each route returns your organization's figures and takes no query parameters.
 | `GET` | `/api/v1/executive-dashboard/agentic-governance` | Agent, workflow and task counts, completion rate, cost and tokens |
 | `GET` | `/api/v1/executive-dashboard/compliance-readiness` | Readiness by framework, high-risk system count and pending approvals |
 
-A figure that depends on data WhiteBoxXAI doesn't have comes back marked
+A figure that depends on data WhiteBox XAI doesn't have comes back marked
 `"not_instrumented": true` with a `reason`. Show the reason; don't treat the figure as zero.
 
 ### Dashboard data

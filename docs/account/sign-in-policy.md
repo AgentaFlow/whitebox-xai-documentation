@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI organization sign-in policy — require two-factor authentication for every member and end idle sessions, who is exempt, what members see, the API, and what is recorded in the audit trail.
+description: WhiteBox XAI organization sign-in policy — require two-factor authentication for every member and end idle sessions, who is exempt, what members see, the API, and what is recorded in the audit trail.
 ---
 
 # Sign-in policy

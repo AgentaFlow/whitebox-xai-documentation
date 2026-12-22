@@ -1,14 +1,14 @@
 ---
-description: Set up two-factor authentication (TOTP) for WhiteBoxXAI, use and regenerate backup codes, recover access, and understand why governance votes need an authenticator code while API keys don't.
+description: Set up two-factor authentication (TOTP) for WhiteBox XAI, use and regenerate backup codes, recover access, and understand why governance votes need an authenticator code while API keys don't.
 ---
 
 # Two-Factor Authentication (2FA)
 
-Two-factor authentication adds a second layer of security to your WhiteBoxXAI account. In
+Two-factor authentication adds a second layer of security to your WhiteBox XAI account. In
 addition to your password, you'll enter a short code from an authenticator app when you log
 in — so your account stays protected even if your password is ever compromised.
 
-WhiteBoxXAI uses **TOTP** (time-based one-time passwords), the same standard supported by
+WhiteBox XAI uses **TOTP** (time-based one-time passwords), the same standard supported by
 apps like Google Authenticator, Authy, Microsoft Authenticator, and 1Password.
 
 !!! tip "Recommended for every account"

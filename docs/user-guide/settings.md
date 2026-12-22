@@ -1,5 +1,5 @@
 ---
-description: Every WhiteBoxXAI Settings pane — profile and two-factor security, preferences, data and privacy, users and roles, API keys, integrations and notification channels, subscription and usage, trust score weights, brand profiles, writing style, security posture and access reviews, sign-in policy, single sign-on, LLM gateway, AI drafting, release gate and sample data.
+description: Every WhiteBox XAI Settings pane — profile and two-factor security, preferences, data and privacy, users and roles, API keys, integrations and notification channels, subscription and usage, trust score weights, brand profiles, writing style, security posture and access reviews, sign-in policy, single sign-on, LLM gateway, AI drafting, release gate and sample data.
 ---
 
 # Settings
@@ -146,7 +146,7 @@ plan the pane says so. See [Single Sign-On](../account/single-sign-on.md).
 ### LLM gateway
 
 Administrators connect their organisation's LiteLLM gateway here once. LiteLLM then sends every call
-through it to WhiteBoxXAI, which files each under the AI system it belongs to. The pane shows a verdict in
+through it to WhiteBox XAI, which files each under the AI system it belongs to. The pane shows a verdict in
 words (receiving, gone quiet, calls being lost), what is stored from each call and what redaction misses,
 the configuration to paste into LiteLLM, the traffic no rule has claimed so you can assign it to an AI
 system, and the controls to rotate the token, switch acceptance off or disconnect. Non-administrators are

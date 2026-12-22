@@ -1,19 +1,19 @@
 ---
-description: Connect GitHub to WhiteBoxXAI with OAuth or a personal access token, track repositories, auto-register model versions from commits, trace predictions to code, and add branch protection, check runs and PR comments.
+description: Connect GitHub to WhiteBox XAI with OAuth or a personal access token, track repositories, auto-register model versions from commits, trace predictions to code, and add branch protection, check runs and PR comments.
 ---
 
 # GitHub Integration Guide
 
 ## Overview
 
-The GitHub Integration feature allows WhiteBoxXAI to automatically track AI model versions throughout their entire lifecycle—from development in Git to production deployment. By connecting your GitHub repositories, you can:
+The GitHub Integration feature allows WhiteBox XAI to automatically track AI model versions throughout their entire lifecycle—from development in Git to production deployment. By connecting your GitHub repositories, you can:
 
 - **Automatic Version Tracking**: Detect model file changes via webhooks and auto-register new versions
 - **Traceability**: Link production predictions back to specific Git commits
 - **Version Comparison**: Compare model architectures, parameters, and performance across Git versions
 - **CI/CD Integration**: Validate models in GitHub Actions pipelines
 - **Audit Trail**: Maintain complete lineage from code to production
-- **Branch protection & PR automation**: Require WhiteBoxXAI's model checks before merge, and
+- **Branch protection & PR automation**: Require WhiteBox XAI's model checks before merge, and
   get validation/comparison results posted as PR comments and check runs — see [CI/PR
   Automation](#cipr-automation)
 
@@ -35,7 +35,7 @@ The GitHub Integration feature allows WhiteBoxXAI to automatically track AI mode
 
 ### Prerequisites
 
-- WhiteBoxXAI account with appropriate permissions
+- WhiteBox XAI account with appropriate permissions
 - GitHub account with repository access
 - For Personal Access Tokens: Ability to create tokens in GitHub settings
 
@@ -46,7 +46,7 @@ The GitHub Integration feature allows WhiteBoxXAI to automatically track AI mode
 
 2. **Connect Your Account**
    - Click "Connect with OAuth" (recommended) or "Connect with PAT"
-   - Authorize WhiteBoxXAI to access your repositories
+   - Authorize WhiteBox XAI to access your repositories
 
 3. **Track a Repository**
    - Select a repository from the list
@@ -55,7 +55,7 @@ The GitHub Integration feature allows WhiteBoxXAI to automatically track AI mode
 
 4. **Set Up Webhooks**
    - Click "Setup Webhook" for your tracked repository
-   - WhiteBoxXAI will automatically configure GitHub webhooks
+   - WhiteBox XAI will automatically configure GitHub webhooks
 
 5. **Done!**
    - Model file changes will now be detected automatically
@@ -65,7 +65,7 @@ The GitHub Integration feature allows WhiteBoxXAI to automatically track AI mode
 
 ## Connection Methods
 
-WhiteBoxXAI supports two authentication methods for GitHub:
+WhiteBox XAI supports two authentication methods for GitHub:
 
 ### OAuth (Recommended)
 
@@ -81,7 +81,7 @@ WhiteBoxXAI supports two authentication methods for GitHub:
 
 **How to Connect:**
 1. Click "Connect with OAuth" in **Settings → Integrations → Manage GitHub connections**
-2. Authorize WhiteBoxXAI on GitHub
+2. Authorize WhiteBox XAI on GitHub
 3. You'll be redirected back with a successful connection
 
 ### Personal Access Token (PAT)
@@ -100,7 +100,7 @@ WhiteBoxXAI supports two authentication methods for GitHub:
 1. Create a Personal Access Token at [github.com/settings/tokens/new](https://github.com/settings/tokens/new)
 2. Select scopes: `repo` and `read:org`
 3. Copy the token (you won't see it again!)
-4. In WhiteBoxXAI, click "Connect with PAT"
+4. In WhiteBox XAI, click "Connect with PAT"
 5. Paste your token and click "Connect"
 
 **Token Scopes Required:**
@@ -132,7 +132,7 @@ is set in the repository's `.whiteboxxai.yml`; see [Configuration File](#configu
 
 ### Automatic Setup
 
-WhiteBoxXAI automatically configures webhooks when you click "Setup Webhook":
+WhiteBox XAI automatically configures webhooks when you click "Setup Webhook":
 
 **Events Subscribed:**
 - `push`: Commits to tracked branches
@@ -165,7 +165,7 @@ If automatic setup fails, you can configure webhooks manually:
 
 When GitHub sends a webhook:
 
-1. **Signature Verification**: WhiteBoxXAI verifies the `X-Hub-Signature-256` header
+1. **Signature Verification**: WhiteBox XAI verifies the `X-Hub-Signature-256` header
 2. **Event Processing**: Determines event type (push, release, create)
 3. **File Detection**: Scans for model files matching path patterns
 4. **Registration**: Auto-registers models if enabled, or logs for review
@@ -214,20 +214,20 @@ branch, author and file hash, so production behaviour traces back to the exact c
 metadata only.
 
 !!! note "Storing model files"
-    `storage_mode: full` uploads your model file to WhiteBoxXAI. Use it when you want explanations
-    computed by WhiteBoxXAI; leave the default when model files mustn't leave your environment.
+    `storage_mode: full` uploads your model file to WhiteBox XAI. Use it when you want explanations
+    computed by WhiteBox XAI; leave the default when model files mustn't leave your environment.
     Explanations currently load scikit-learn-style pickle and joblib files.
 
 ## CI/PR Automation
 
-Once a repository is tracked, WhiteBoxXAI can require its model checks before a merge, and post
+Once a repository is tracked, WhiteBox XAI can require its model checks before a merge, and post
 validation and comparison results directly into the pull request — no separate GitHub App to
 install. Every call here reuses the OAuth or PAT token already stored on your connection; there's
 no new credential to configure.
 
 ### Branch protection
 
-Require a WhiteBoxXAI check before a branch can be merged into:
+Require a WhiteBox XAI check before a branch can be merged into:
 
 ```http
 POST /api/v1/github/automation/repositories/{repository_id}/branch-protection/enable
@@ -279,7 +279,7 @@ POST /api/v1/github/automation/repositories/{repository_id}/pr-comments/{pr_numb
 POST /api/v1/github/automation/repositories/{repository_id}/pr-comments/{pr_number}/comparison
 ```
 
-Or manage a single running comment — WhiteBoxXAI updates it in place on subsequent calls
+Or manage a single running comment — WhiteBox XAI updates it in place on subsequent calls
 instead of posting a new one every time, identified by a hidden marker in the comment body:
 
 ```http
@@ -495,7 +495,7 @@ POST /api/v1/github/repositories/{repository_id}/webhook
 
 **Solution**:
 - Disconnect and reconnect GitHub from **Settings → Integrations**
-- If you use a GitHub organization with third-party app restrictions, ask an org owner to approve the WhiteBoxXAI app
+- If you use a GitHub organization with third-party app restrictions, ask an org owner to approve the WhiteBox XAI app
 - Clear browser cache and try again
 
 ---
@@ -544,17 +544,17 @@ All webhook payloads are verified using HMAC-SHA256 signatures before processing
 
 ### Minimal Permissions
 
-WhiteBoxXAI requests only necessary permissions:
+WhiteBox XAI requests only necessary permissions:
 - `repo`: Repository access (read-only for most operations)
 - `read:org`: Organization membership (for organization repositories)
 
 ### Token Revocation
 
-You can revoke WhiteBoxXAI's access anytime:
+You can revoke WhiteBox XAI's access anytime:
 
-**OAuth**: Visit [github.com/settings/applications](https://github.com/settings/applications) and revoke WhiteBoxXAI
+**OAuth**: Visit [github.com/settings/applications](https://github.com/settings/applications) and revoke WhiteBox XAI
 
-**PAT**: Delete the connection in WhiteBoxXAI settings, then delete the token in GitHub settings
+**PAT**: Delete the connection in WhiteBox XAI settings, then delete the token in GitHub settings
 
 ### Best Practices
 

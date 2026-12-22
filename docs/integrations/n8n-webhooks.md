@@ -1,12 +1,12 @@
 ---
-description: Send n8n workflow executions to WhiteBoxXAI with a webhook node, so AI automation runs are recorded as monitored workflows with node-level detail.
+description: Send n8n workflow executions to WhiteBox XAI with a webhook node, so AI automation runs are recorded as monitored workflows with node-level detail.
 ---
 
 # n8n Webhook Integration Guide
 
 ## Overview
 
-The WhiteBoxXAI n8n integration enables monitoring of n8n workflow automation through webhooks. This provides observability into your n8n workflows, tracking node executions, AI agent interactions, and workflow performance.
+The WhiteBox XAI n8n integration enables monitoring of n8n workflow automation through webhooks. This provides observability into your n8n workflows, tracking node executions, AI agent interactions, and workflow performance.
 
 ### Supported Features
 
@@ -21,7 +21,7 @@ The WhiteBoxXAI n8n integration enables monitoring of n8n workflow automation th
 
 ```
 ┌─────────────┐         ┌──────────────────┐         ┌─────────────────┐
-│  n8n Cloud  │ Webhook │  WhiteBoxXAI API  │  Maps   │   WhiteBoxXAI    │
+│  n8n Cloud  │ Webhook │  WhiteBox XAI API  │  Maps   │   WhiteBox XAI    │
 │     or      ├────────►│   /webhooks/n8n  ├────────►│   Database      │
 │ Self-Hosted │  POST   │   /execution     │  Nodes  │  (Workflows)    │
 └─────────────┘         └──────────────────┘  to     └─────────────────┘
@@ -29,8 +29,8 @@ The WhiteBoxXAI n8n integration enables monitoring of n8n workflow automation th
 ```
 
 **Mapping Logic:**
-- **n8n Workflow** → WhiteBoxXAI Workflow
-- **n8n Node** → WhiteBoxXAI Agent
+- **n8n Workflow** → WhiteBox XAI Workflow
+- **n8n Node** → WhiteBox XAI Agent
 - **Node Execution** → Agent Execution
 - **Workflow Run** → Workflow Lifecycle (create → start → complete)
 
@@ -144,7 +144,7 @@ This n8n workflow uses OpenAI to generate blog content, then checks grammar:
 2. **OpenAI Agent** - Generate blog post
 3. **Grammar Check** - Validate content
 4. **Collect Data** (Code node)
-5. **Send to WhiteBoxXAI** (Webhook node)
+5. **Send to WhiteBox XAI** (Webhook node)
 
 **Code Node (Step 4):**
 ```javascript
@@ -199,7 +199,7 @@ return [{
 **Webhook Node (Step 5):**
 - **URL**: `https://api.whiteboxxai.com/api/v1/webhooks/n8n/execution`
 - **Method**: POST
-- **Authentication**: Bearer Token (WhiteBoxXAI API Key)
+- **Authentication**: Bearer Token (WhiteBox XAI API Key)
 - **Body**: `{{ $json }}`
 
 ### Example 2: Error Handling
@@ -300,7 +300,7 @@ Content-Type: application/json
 
 ## Node Type Detection
 
-WhiteBoxXAI automatically detects AI nodes based on node type:
+WhiteBox XAI automatically detects AI nodes based on node type:
 
 **AI Nodes (tracked as AI agents):**
 - `n8n-nodes-base.openAi`
@@ -338,7 +338,7 @@ Add custom metadata to track workflow context:
 
 ### 2. Duplicate Execution Handling
 
-WhiteBoxXAI automatically handles duplicate webhook calls:
+WhiteBox XAI automatically handles duplicate webhook calls:
 
 - Checks for existing workflows with same `n8n_execution_id` in metadata
 - Updates existing workflow instead of creating duplicate
@@ -430,7 +430,7 @@ curl -X POST "https://api.whiteboxxai.com/api/v1/webhooks/n8n/execution" \
 **Recommended:** Place webhook node at the **end** of your workflow to capture complete execution data.
 
 ```
-[Trigger] → [Node 1] → [Node 2] → [Collect Data] → [WhiteBoxXAI Webhook]
+[Trigger] → [Node 1] → [Node 2] → [Collect Data] → [WhiteBox XAI Webhook]
 ```
 
 ### 2. Error Handling
@@ -441,9 +441,9 @@ Always wrap webhook calls in try-catch to prevent workflow failures:
 try {
   // Collect and send data
   const webhookData = { /* ... */ };
-  // Send to WhiteBoxXAI
+  // Send to WhiteBox XAI
 } catch (error) {
-  console.error("Failed to send to WhiteBoxXAI:", error);
+  console.error("Failed to send to WhiteBox XAI:", error);
   // Continue workflow execution
 }
 ```
@@ -486,7 +486,7 @@ Include relevant metadata for filtering and analysis:
 
 ### Issue 1: Webhook Not Receiving Data
 
-**Symptoms:** No workflows appearing in WhiteBoxXAI dashboard
+**Symptoms:** No workflows appearing in WhiteBox XAI dashboard
 
 **Solutions:**
 1. Verify webhook URL is correct
@@ -497,7 +497,7 @@ Include relevant metadata for filtering and analysis:
 
 ### Issue 2: Incomplete Node Data
 
-**Symptoms:** Some nodes not tracked in WhiteBoxXAI
+**Symptoms:** Some nodes not tracked in WhiteBox XAI
 
 **Solutions:**
 1. Ensure **Code** node collects all previous nodes
@@ -512,7 +512,7 @@ Include relevant metadata for filtering and analysis:
 **Solutions:**
 1. Ensure `execution_id` is unique and consistent
 2. Check for multiple webhook calls in n8n
-3. WhiteBoxXAI handles duplicates automatically, but verify n8n configuration
+3. WhiteBox XAI handles duplicates automatically, but verify n8n configuration
 
 ### Issue 4: Authentication Errors
 
@@ -629,7 +629,7 @@ A: Yes, webhooks are processed immediately. Response typically within 100-500ms.
 **Q: Can I track multiple workflows?**
 A: Yes, each workflow execution is tracked separately using unique `execution_id`.
 
-**Q: What happens if WhiteBoxXAI is down?**
+**Q: What happens if WhiteBox XAI is down?**
 A: n8n webhook will fail, but your workflow continues. Configure error handling to retry or log failures.
 
 **Q: Can I filter which nodes are tracked?**

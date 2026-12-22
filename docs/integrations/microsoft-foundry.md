@@ -1,5 +1,5 @@
 ---
-description: The Microsoft Foundry integration records the calls your Foundry projects and agents make in WhiteBoxXAI. Three ways in (OpenTelemetry tracing, forwarded Azure Monitor logs, and a Python SDK wrapper), what each one carries and does not, how calls are filed by Foundry project and agent, and what is shown of Azure AI Content Safety.
+description: The Microsoft Foundry integration records the calls your Foundry projects and agents make in WhiteBox XAI. Three ways in (OpenTelemetry tracing, forwarded Azure Monitor logs, and a Python SDK wrapper), what each one carries and does not, how calls are filed by Foundry project and agent, and what is shown of Azure AI Content Safety.
 ---
 
 # Microsoft Foundry
@@ -29,7 +29,7 @@ You need to be an administrator of your organisation.
 
 1. In **Settings → LLM gateway**, open the **Microsoft Foundry** tab. It is the first tab, and the one the
    pane opens on.
-2. Name the connection, choose what is stored from each call, and select **Connect**. WhiteBoxXAI shows a
+2. Name the connection, choose what is stored from each call, and select **Connect**. WhiteBox XAI shows a
    token starting `wbx_lgw_` **once**, as `Bearer wbx_lgw_...`. Copy it before you switch tab; switching tab
    clears it. If you lose it, rotate it.
 3. Put the token and the address where your app or forwarder runs, as the sections below show.
@@ -42,7 +42,7 @@ policy, rules, health, limits and Governance Events work as described in
 ## Set it up through tracing
 
 Foundry's client libraries emit OpenTelemetry spans for chat calls and agent runs once you turn the
-instrumentor on. Send them to WhiteBoxXAI with the standard OpenTelemetry exporter. The pane shows this block:
+instrumentor on. Send them to WhiteBox XAI with the standard OpenTelemetry exporter. The pane shows this block:
 
 ```python
 # pip install azure-ai-projects opentelemetry-sdk opentelemetry-exporter-otlp-proto-http
@@ -70,7 +70,7 @@ Then set two environment variables where the app runs:
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | `Authorization=Bearer%20wbx_lgw_...` |
 
 The space after `Bearer` is written as `%20`, which is how the OpenTelemetry specification encodes it in this
-variable. WhiteBoxXAI accepts OTLP over HTTP, as JSON or Protobuf, and not over gRPC.
+variable. WhiteBox XAI accepts OTLP over HTTP, as JSON or Protobuf, and not over gRPC.
 
 ### Content recording is off until you turn it on
 
@@ -90,7 +90,7 @@ applies in full.
 ### The project name is yours to set
 
 The Foundry instrumentor records which model, agent and endpoint a call used. It does **not** record the
-Foundry project's name. WhiteBoxXAI reads the project from a resource attribute called `foundry.project`, as in
+Foundry project's name. WhiteBox XAI reads the project from a resource attribute called `foundry.project`, as in
 the block above. If you do not set it, the project falls back to the resource's `service.name` (unless that is
 OpenTelemetry's default `unknown_service`, which is ignored), and without either, the call has no project label.
 
@@ -119,24 +119,24 @@ counted, billed or reported.
 ## Forward Azure Monitor logs
 
 Azure Monitor can record each request to a Foundry resource as a diagnostic log. It cannot send them to
-WhiteBoxXAI directly: the destinations are a Log Analytics workspace, a storage account or an Event Hub. To
+WhiteBox XAI directly: the destinations are a Log Analytics workspace, a storage account or an Event Hub. To
 use these logs, stream them to an Event Hub and forward them from there.
 
 **What these logs carry.** That a call happened: its time, deployment, duration and result. Microsoft's native
-logging does not include the prompt, the response, token counts or cost, and WhiteBoxXAI does not invent them.
+logging does not include the prompt, the response, token counts or cost, and WhiteBox XAI does not invent them.
 The pane shows these calls with **no tokens recorded**, not with zero tokens. If you need to see usage, use
 tracing or the SDK wrapper instead, or as well.
 
-**What is never stored.** The caller's IP address and identity are in the log record. WhiteBoxXAI does not
+**What is never stored.** The caller's IP address and identity are in the log record. WhiteBox XAI does not
 keep either.
 
 ### Steps
 
 1. On the Foundry resource, open **Diagnostic settings** and add a setting that sends the
    **RequestResponse** category to **Stream to an event hub**.
-2. Create a function that reads that Event Hub and posts the records to WhiteBoxXAI. The ingest address takes
+2. Create a function that reads that Event Hub and posts the records to WhiteBox XAI. The ingest address takes
    the Event Hub's own `{"records": [...]}` body as it is, so the function only has to pass the records on.
-   This is a sketch, in the Azure Functions Python v2 model. WhiteBoxXAI has not run it against a live Event
+   This is a sketch, in the Azure Functions Python v2 model. WhiteBox XAI has not run it against a live Event
    Hub, so test it before you rely on it:
 
     ```python
@@ -159,7 +159,7 @@ keep either.
         records = []
         for event in events:
             records.extend(json.loads(event.get_body().decode("utf-8")).get("records", []))
-        for start in range(0, len(records), 1000):  # WhiteBoxXAI takes up to 1,000 per request
+        for start in range(0, len(records), 1000):  # WhiteBox XAI takes up to 1,000 per request
             response = requests.post(
                 os.environ["WHITEBOXXAI_FORWARDER_URL"],
                 json={"records": records[start : start + 1000]},
@@ -187,7 +187,7 @@ A record that is sent twice is stored once, because the log's `correlationId` is
 | Project and resource | Read from `resourceId`: the account name, and the project if the id names one. Lower-cased, so they match the labels a trace gets from the endpoint host. Set `foundry.project` in lower case to match the project too. |
 | Tokens, cost, prompt, response | Not available |
 
-The names inside a log's `properties` object vary by Azure resource and API version. WhiteBoxXAI reads the two
+The names inside a log's `properties` object vary by Azure resource and API version. WhiteBox XAI reads the two
 above and ignores the rest. If your records use another name for the deployment, the call is stored under
 `unknown`; tell us and we will add it.
 
@@ -252,12 +252,12 @@ traffic** until you assign its label.
 ## Azure AI Content Safety
 
 Azure OpenAI and Foundry model deployments apply Azure AI Content Safety guardrails, which you configure per
-deployment in Foundry. When Azure reports a result for a call, WhiteBoxXAI stores it with the call. Once the
+deployment in Foundry. When Azure reports a result for a call, WhiteBox XAI stores it with the call. Once the
 call is filed under an AI system, the conversation log on **Observability → LLM** shows it in words, for example:
 
 > Azure AI Content Safety blocked this prompt: jailbreak attempt.
 
-This is **Microsoft's verdict**. WhiteBoxXAI copies it from what the service returned. It does not run its own
+This is **Microsoft's verdict**. WhiteBox XAI copies it from what the service returned. It does not run its own
 check, and it does not change the result.
 
 - A **block** and a **flag** are different. A jailbreak that Azure detected but did not block is shown as

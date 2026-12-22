@@ -1,5 +1,5 @@
 ---
-description: Quick reference for the WhiteBoxXAI GitHub integration — connecting, tracking repositories, the .whiteboxxai.yml file, SDK Git tracking and the main endpoints.
+description: Quick reference for the WhiteBox XAI GitHub integration — connecting, tracking repositories, the .whiteboxxai.yml file, SDK Git tracking and the main endpoints.
 ---
 
 # GitHub Integration Quick Reference
@@ -16,7 +16,7 @@ Settings → Integrations → Manage GitHub connections → Connect with OAuth
 # 1. Create token at github.com/settings/tokens/new
 # Required scopes: repo, read:org
 
-# 2. In WhiteBoxXAI:
+# 2. In WhiteBox XAI:
 Settings → Integrations → Manage GitHub connections → Connect with PAT
 ```
 
@@ -37,7 +37,7 @@ See [GitHub → Configuration File](github.md#configuration-file) for every key.
 
 ## Webhook Events
 
-WhiteBoxXAI processes these GitHub events:
+WhiteBox XAI processes these GitHub events:
 - **push**: Commit to tracked branch → Scan for model files
 - **release**: Release published → Register model version
 - **create**: Tag created → Link to model version

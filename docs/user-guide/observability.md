@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI Observability — runtime performance for ML models, LLM & RAG audit trails (usage, cost, safety, retrieval quality, conversation log) and multi-agent workflow runs.
+description: WhiteBox XAI Observability — runtime performance for ML models, LLM & RAG audit trails (usage, cost, safety, retrieval quality, conversation log) and multi-agent workflow runs.
 ---
 
 # Observability
@@ -41,13 +41,13 @@ Pick a range from 24 hours to 1 year. **Export Report** downloads the panel data
 
 If you've connected [Microsoft Foundry](../integrations/microsoft-foundry.md#counts-and-evidence) or AWS
 Bedrock, a content safety card for each shows the results the provider returned. They are the provider's
-results, not WhiteBoxXAI's, and a call without one is not counted as passed.
+results, not WhiteBox XAI's, and a call without one is not counted as passed.
 
 ### What the trail contains
 
 Each logged LLM call records the provider, model, prompt, completion, token counts, latency and
 status as your application reported them, plus the [prompt version](evaluations.md#prompt-versions)
-it used if you pass one. WhiteBoxXAI doesn't estimate token counts. Spend is calculated from the
+it used if you pass one. WhiteBox XAI doesn't estimate token counts. Spend is calculated from the
 reported tokens for model names it has prices for, and is left blank for the rest. See
 [LLM monitoring](../sdk/llm-monitoring.md) for which providers you can log from (any of them).
 

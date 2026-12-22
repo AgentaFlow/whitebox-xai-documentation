@@ -1,10 +1,10 @@
 ---
-description: Explore WhiteBoxXAI without writing code — load clearly marked sample data, take the product tour, run the readiness setup, present the Overview to a board, and generate a sample evidence pack.
+description: Explore WhiteBox XAI without writing code — load clearly marked sample data, take the product tour, run the readiness setup, present the Overview to a board, and generate a sample evidence pack.
 ---
 
 # Explore with sample data
 
-See what WhiteBoxXAI shows an auditor or a board before you connect anything of your own. This takes
+See what WhiteBox XAI shows an auditor or a board before you connect anything of your own. This takes
 about 15 minutes and needs no code.
 
 ## 1. Load sample data

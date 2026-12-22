@@ -1,10 +1,10 @@
 ---
-description: The seven public WhiteBoxXAI agent skills — what each covers, when to load it, and how to install them into Claude Code, Copilot, Cursor or any harness that reads SKILL.md files.
+description: The seven public WhiteBox XAI agent skills — what each covers, when to load it, and how to install them into Claude Code, Copilot, Cursor or any harness that reads SKILL.md files.
 ---
 
 # Agent Skills
 
-Agent skills are `SKILL.md` files that teach a coding agent how to use WhiteBoxXAI correctly: which
+Agent skills are `SKILL.md` files that teach a coding agent how to use WhiteBox XAI correctly: which
 SDK calls and MCP tools exist, what their arguments mean, and what the agent must never do (invent
 a score, commit a key, cast a governance vote). Each skill has a `TRIGGER` / `SKIP` description so
 the agent loads it only when it applies.
@@ -19,7 +19,7 @@ Pick one:
 === "Paste into your agent"
 
     ```text
-    Read https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md and set up WhiteBoxXAI for this repository.
+    Read https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md and set up WhiteBox XAI for this repository.
     ```
 
 === "Skills CLI"
@@ -41,12 +41,12 @@ harness can verify the file it downloads.
 
 ## The skills
 
-**Always load `whitebox-governance-rules` alongside any other WhiteBoxXAI skill.**
+**Always load `whitebox-governance-rules` alongside any other WhiteBox XAI skill.**
 
 | Skill | Load it when the user wants to... | Skip it when... |
 |---|---|---|
-| [`whitebox-getting-started`](https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md) | Add or connect WhiteBoxXAI: install the SDK or MCP server, set an API key, choose an integration path | WhiteBoxXAI is already configured |
-| [`whitebox-governance-rules`](https://whiteboxxai.com/.well-known/skills/whitebox-governance-rules/SKILL.md) | Do anything that reads from or writes to WhiteBoxXAI | The work never touches WhiteBoxXAI |
+| [`whitebox-getting-started`](https://whiteboxxai.com/.well-known/skills/whitebox-getting-started/SKILL.md) | Add or connect WhiteBox XAI: install the SDK or MCP server, set an API key, choose an integration path | WhiteBox XAI is already configured |
+| [`whitebox-governance-rules`](https://whiteboxxai.com/.well-known/skills/whitebox-governance-rules/SKILL.md) | Do anything that reads from or writes to WhiteBox XAI | The work never touches WhiteBox XAI |
 | [`whitebox-register-and-monitor-models`](https://whiteboxxai.com/.well-known/skills/whitebox-register-and-monitor-models/SKILL.md) | Register and log predictions for scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow/Keras or Hugging Face models | The system is an LLM, RAG or agent app |
 | [`whitebox-drift-alerts-explainability`](https://whiteboxxai.com/.well-known/skills/whitebox-drift-alerts-explainability/SKILL.md) | Check drift, set alert rules, explain predictions with SHAP/LIME, run a fairness audit | The model isn't registered yet |
 | [`whitebox-llm-and-agent-observability`](https://whiteboxxai.com/.well-known/skills/whitebox-llm-and-agent-observability/SKILL.md) | Log LLM calls, RAG retrievals, safety checks and multi-agent workflows; version, deploy and roll back prompts; group a run into one Governance Event | The system is a tabular ML model |

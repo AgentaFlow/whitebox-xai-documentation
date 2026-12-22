@@ -1,12 +1,12 @@
 ---
-description: Policy-as-Code and GitOps with WhiteBoxXAI — define drift, bias and AI security rules in a whitebox.yaml file, sync it from CI, and evaluate a model against it to warn or block a deployment, with the violations recorded.
+description: Policy-as-Code and GitOps with WhiteBox XAI — define drift, bias and AI security rules in a whitebox.yaml file, sync it from CI, and evaluate a model against it to warn or block a deployment, with the violations recorded.
 ---
 
 # Policy-as-Code & GitOps
 
 Keep your organization's model-release policy in the repository, next to the code it governs. A
 `whitebox.yaml` file says what should happen when a model has drifted or a bias audit has found bias.
-Your CI pipeline syncs it to WhiteBoxXAI and then asks, before a deployment, whether a model passes.
+Your CI pipeline syncs it to WhiteBox XAI and then asks, before a deployment, whether a model passes.
 Policy changes go through pull requests and review like any other change, and every evaluation
 says which rule caused a warning or a block.
 
@@ -70,7 +70,7 @@ A synced file without this key keeps the setting made in the dashboard.
 
 ## Sync the policy
 
-Send the file's contents to WhiteBoxXAI. Run this on every merge to your main branch. Only an
+Send the file's contents to WhiteBox XAI. Run this on every merge to your main branch. Only an
 administrator can sync, so use an API key with the **Full** scope that an administrator created:
 
 ```bash
@@ -123,7 +123,7 @@ deploy. Neither is created by the evaluation itself.
 
 ## Gate a deployment in GitHub Actions
 
-The [WhiteBoxXAI Governance Action](https://github.com/AgentaFlow/whitebox-governance-action) runs the
+The [WhiteBox XAI Governance Action](https://github.com/AgentaFlow/whitebox-governance-action) runs the
 sync and the evaluation in one step, and fails the job on `block`:
 
 ```yaml
@@ -152,7 +152,7 @@ to `main`, it syncs the reviewed file first.
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `api_key` | (required) | A WhiteBoxXAI API key. Store it as a repository secret, never in the workflow file. |
+| `api_key` | (required) | A WhiteBox XAI API key. Store it as a repository secret, never in the workflow file. |
 | `policy_file` | `whitebox.yaml` | Path to the policy file. |
 | `sync` | `true` | Sync the policy file before evaluating. |
 | `model_id` | | The model to evaluate. Leave it empty to sync only. |
@@ -186,7 +186,7 @@ the two endpoints above directly and fail the job when `action` is `block`.
 - The policy is versioned in Git: who changed it, when, and through which reviewed pull request.
 - Each evaluation names the rule, the action and the evidence (the drift or bias result) behind a
   warning or block.
-- The drift reports and bias audits the evaluation relied on are stored in WhiteBoxXAI with ids you can
+- The drift reports and bias audits the evaluation relied on are stored in WhiteBox XAI with ids you can
   cite, and appear in the [Model Register](../user-guide/model-register.md) dossier.
 
 For approvals that need people rather than a pipeline, route the change through

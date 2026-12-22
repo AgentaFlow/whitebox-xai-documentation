@@ -1,12 +1,12 @@
 ---
-description: Answers to common questions about WhiteBoxXAI — what it does and doesn't do, plans and Governance Events, supported models and LLM providers, data handling, compliance frameworks, explanations, drift, fairness, alerts, reports, governance votes, the SDK, API and MCP server.
+description: Answers to common questions about WhiteBox XAI — what it does and doesn't do, plans and Governance Events, supported models and LLM providers, data handling, compliance frameworks, explanations, drift, fairness, alerts, reports, governance votes, the SDK, API and MCP server.
 ---
 
 # FAQ
 
-## About WhiteBoxXAI
+## About WhiteBox XAI
 
-### What does WhiteBoxXAI do?
+### What does WhiteBox XAI do?
 
 It turns how your AI systems actually behave into evidence a compliance team can use. It monitors
 models, LLM applications and agents; computes drift, explanations and fairness audits from real data;
@@ -30,7 +30,7 @@ present the same evidence for a compliance officer, a data scientist, an executi
 
 ### Is it cloud or on-premise?
 
-Both. **Free** runs on the shared WhiteBoxXAI cloud at [whiteboxxai.com](https://whiteboxxai.com).
+Both. **Free** runs on the shared WhiteBox XAI cloud at [whiteboxxai.com](https://whiteboxxai.com).
 **Business Cloud** is your own dedicated tenant in Microsoft Azure at `<your-org>.app.whiteboxxai.com`.
 **Enterprise Edition** runs on your own infrastructure, including air-gapped networks. See
 [Plans & Limits](../get-started/plans.md).
@@ -89,7 +89,7 @@ Choose **Forgot password** on the sign-in page and follow the emailed link.
 Yes. It protects the account that holds your compliance evidence, and you need it to vote on
 governance review requests. See [Two-Factor Authentication](../account/two-factor-authentication.md).
 
-### Does WhiteBoxXAI support single sign-on?
+### Does WhiteBox XAI support single sign-on?
 
 You can sign in with Google or Microsoft accounts. SAML single sign-on and SCIM user provisioning
 aren't available. Enterprise Edition runs inside your own identity boundary.
@@ -149,7 +149,7 @@ LangChain/LangGraph and CrewAI. See [Python SDK](../sdk/index.md).
 
 All of them. LLM calls are logged with a free-text `provider`, so OpenAI, Anthropic Claude, Google Gemini,
 xAI Grok, Mistral, AWS Bedrock, Azure OpenAI, Cohere, open models and local models all work. Cost is
-calculated for model names WhiteBoxXAI has prices for (current OpenAI, Anthropic, Gemini and Azure OpenAI
+calculated for model names WhiteBox XAI has prices for (current OpenAI, Anthropic, Gemini and Azure OpenAI
 models) and left blank otherwise. See [LLM monitoring](../sdk/llm-monitoring.md).
 
 ### Is there an SDK for languages other than Python?
@@ -157,7 +157,7 @@ models) and left blank otherwise. See [LLM monitoring](../sdk/llm-monitoring.md)
 No. Use the [REST API](../sdk/api-reference.md) from any language, or the [MCP server](../integrations/mcp.md)
 from AI assistants.
 
-### Can an AI agent use WhiteBoxXAI?
+### Can an AI agent use WhiteBox XAI?
 
 Yes, through the [MCP server](../integrations/mcp.md) (197 tools) or the SDK. Give it the
 [agent skills](../agent-resources/skill-libraries.md), which tell it to report results honestly and
@@ -168,7 +168,7 @@ never vote on a person's behalf.
 ### Which explanation methods are there?
 
 SHAP (kernel and tree), LIME (tabular) and DiCE counterfactuals. Explanations run the model itself, so
-the model file must be stored with WhiteBoxXAI:
+the model file must be stored with WhiteBox XAI:
 [upload it](../user-guide/assurance.md#give-explanations-the-model-file), or use
 [GitHub registration](../integrations/github.md#configuration-file) with `storage_mode: full`. If the file
 can't leave your environment,
@@ -185,7 +185,7 @@ concept-drift methods. Sensitivity presets set the thresholds. See
 ### What does a fairness audit need?
 
 True outcomes, predicted outcomes, and the group each record belongs to, which you supply.
-WhiteBoxXAI doesn't infer protected attributes. See [Assurance → Fairness](../user-guide/assurance.md#fairness).
+WhiteBox XAI doesn't infer protected attributes. See [Assurance → Fairness](../user-guide/assurance.md#fairness).
 
 ### Are LLM answers checked for safety?
 

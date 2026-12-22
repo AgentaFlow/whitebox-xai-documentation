@@ -1,12 +1,12 @@
 ---
-description: Monitor Hugging Face Transformers pipelines with WhiteBoxXAI — register the model, wrap a pipeline so predictions are logged, log batches and generation metrics.
+description: Monitor Hugging Face Transformers pipelines with WhiteBox XAI — register the model, wrap a pipeline so predictions are logged, log batches and generation metrics.
 ---
 
 # Hugging Face Transformers
 
 `TransformersMonitor` logs predictions from Hugging Face Transformers pipelines (text classification,
 sentiment analysis, token classification, question answering, text generation, summarization and
-translation) so WhiteBoxXAI can track drift and behaviour over time.
+translation) so WhiteBox XAI can track drift and behaviour over time.
 
 For generative models used as LLMs (chat, RAG, agents), log calls with
 [LLM monitoring](../sdk/llm-monitoring.md) instead, which records prompts, completions, tokens and
@@ -77,7 +77,7 @@ monitor.log_generation_metrics(
 
 - Log the input text the model actually received, and no more. Mask personal data first; see
   [Privacy helpers](../sdk/index.md#privacy-helpers).
-- Pin the model revision you load, and register a new WhiteBoxXAI version when you change it, so drift
+- Pin the model revision you load, and register a new WhiteBox XAI version when you change it, so drift
   and audits refer to the model that produced them.
 
 ## Next steps

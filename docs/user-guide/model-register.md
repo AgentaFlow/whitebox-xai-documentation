@@ -1,5 +1,5 @@
 ---
-description: The WhiteBoxXAI Model Register — every governed AI system with lens-specific columns, filters and CSV export, and the per-system dossier with verdicts and their thresholds, EU AI Act classification, signals, model card, control coverage, trust score history and audit trail.
+description: The WhiteBox XAI Model Register — every governed AI system with lens-specific columns, filters and CSV export, and the per-system dossier with verdicts and their thresholds, EU AI Act classification, signals, model card, control coverage, trust score history and audit trail.
 ---
 
 # Model Register
@@ -89,7 +89,7 @@ A model card marked **Stale — needs refresh** says why under **Why this model 
 stale**: a newer source commit was registered, or a newer fairness audit or drift report was
 recorded, after the card was last updated.
 
-**Refresh Model Card** updates the card from what WhiteBoxXAI already holds: the model's current
+**Refresh Model Card** updates the card from what WhiteBox XAI already holds: the model's current
 version and baseline metrics, its latest drift report, and its latest bias audit results. If the
 system has no card yet, it creates one. Nothing is re-typed by hand, and the card's freshness updates
 once the refresh completes. From the API: `POST /api/v1/compliance/model-cards/refresh/{model_id}`.

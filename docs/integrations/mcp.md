@@ -1,21 +1,21 @@
 ---
-description: The WhiteBoxXAI MCP server (MCP Governance Layer) — install whiteboxxai-mcp or use the hosted endpoint, configure Claude Desktop, Claude Code, Cursor or VS Code, render MCP Apps cards, understand governance voting, and browse all 197 tools.
+description: The WhiteBox XAI MCP server (MCP Governance Layer) — install whiteboxxai-mcp or use the hosted endpoint, configure Claude Desktop, Claude Code, Cursor or VS Code, render MCP Apps cards, understand governance voting, and browse all 197 tools.
 ---
 
 # MCP Server
 
-The WhiteBoxXAI MCP server is the **MCP Governance Layer** for AI assistants and agents. It gives any
+The WhiteBox XAI MCP server is the **MCP Governance Layer** for AI assistants and agents. It gives any
 [Model Context Protocol](https://modelcontextprotocol.io/) client (Claude Desktop, Claude Code,
 Cursor, VS Code, LangChain or Semantic Kernel agents, or your own harness) **197 tools** over your
-WhiteBoxXAI data. With them, an assistant can register models, log predictions and LLM calls, check
+WhiteBox XAI data. With them, an assistant can register models, log predictions and LLM calls, check
 drift, explain predictions, run bias audits, triage alerts, read ISO/IEC 42001 readiness and the risk
 register, summarise governance review requests, and manage prompt versions.
 
-Every tool calls the real WhiteBoxXAI API. None returns mocked or placeholder data. When something
+Every tool calls the real WhiteBox XAI API. None returns mocked or placeholder data. When something
 can't be computed, the tool says so.
 
 Writing Python application code? Use the [SDK](../sdk/index.md) instead. The MCP server is for
-assistants and agents that *use* WhiteBoxXAI as a tool.
+assistants and agents that *use* WhiteBox XAI as a tool.
 
 !!! tip "Let your coding agent set this up"
     The [`whitebox-mcp-server` skill](../agent-resources/skill-libraries.md) teaches an agent to
@@ -108,7 +108,7 @@ The local server authenticates **only** with an API key. If none is set, it exit
         {
           "type": "promptString",
           "id": "whitebox-key",
-          "description": "WhiteBoxXAI API key",
+          "description": "WhiteBox XAI API key",
           "password": true
         }
       ],
@@ -185,7 +185,7 @@ How the cards are built:
 
 - Each card is a sandboxed `ui://whitebox/...` resource with a strict content security policy: it
   can't load anything from the network and holds no credentials. Buttons on a card ask your client
-  to call a tool; they don't call WhiteBoxXAI directly.
+  to call a tool; they don't call WhiteBox XAI directly.
 - The card and the text result carry the same data and the same plain-language verdict. Clients
   without MCP Apps support get the full JSON result.
 - Explanation cards replace common personal data patterns, such as email addresses and phone
@@ -239,7 +239,7 @@ each tool's input schema in your client for optional ones.
 | `whitebox_models_latest` | Get the most recently created version of a model by name. | `model_name` |
 | `whitebox_models_list` | List registered models, optionally filtered by status/type/tags/search text. | — |
 | `whitebox_models_list_git_versions` | List Git-backed version sources for a model, newest first. | `model_id` |
-| `whitebox_models_register` | Register a new model in WhiteBoxXAI's model registry. | `name`, `model_type`, `features`, `baseline_metrics` |
+| `whitebox_models_register` | Register a new model in WhiteBox XAI's model registry. | `name`, `model_type`, `features`, `baseline_metrics` |
 | `whitebox_models_restore` | Restore a previously archived model to active status. | `model_id` |
 | `whitebox_models_update` | Partially update a model's metadata. | `model_id` |
 | `whitebox_models_update_baseline` | Refresh a model's baseline metrics and profile, for example after retraining. | `model_id`, `baseline_metrics` |
@@ -585,7 +585,7 @@ runs. Check the address and `WHITEBOXXAI_MCP_API_TIMEOUT`.
 
 - Use one API key per client or agent, so you can revoke one without breaking the others.
 - Credential values are never logged; verbose mode logs request metadata only.
-- The server doesn't write model weights or training data anywhere. It only calls the WhiteBoxXAI API.
+- The server doesn't write model weights or training data anywhere. It only calls the WhiteBox XAI API.
 - An API key can change only what its [scope](../account/api-keys.md#what-a-key-can-do) allows, within its
   creator's role. Give an assistant that only needs to look **Read only**.
 

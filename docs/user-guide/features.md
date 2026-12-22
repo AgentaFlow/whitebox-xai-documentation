@@ -1,10 +1,10 @@
 ---
-description: Technical reference for WhiteBoxXAI features — model registry, prediction logging, metrics, drift detection methods, SHAP/LIME/DiCE explainability, fairness metrics, LLM monitoring — with the SDK calls behind each and links to the dashboard pages.
+description: Technical reference for WhiteBox XAI features — model registry, prediction logging, metrics, drift detection methods, SHAP/LIME/DiCE explainability, fairness metrics, LLM monitoring — with the SDK calls behind each and links to the dashboard pages.
 ---
 
 # Feature reference
 
-How each WhiteBoxXAI capability works, and the SDK calls behind it.
+How each WhiteBox XAI capability works, and the SDK calls behind it.
 
 ---
 
@@ -294,7 +294,7 @@ features = {
 prediction = model.predict([list(features.values())])[0]
 probability = model.predict_proba([list(features.values())])[0][1]
 
-# Log to WhiteBoxXAI
+# Log to WhiteBox XAI
 response = client.predictions.log(
     model_id="model-uuid",
     input_data=features,
@@ -894,7 +894,7 @@ Understand why your models make specific predictions.
 - DiCE counterfactuals (what would have to change for a different outcome)
 
 !!! note "Explanations run your model"
-    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBoxXAI needs
+    SHAP, LIME and DiCE explanations are computed by running the model itself, so WhiteBox XAI needs
     the model file. [Upload it](assurance.md#give-explanations-the-model-file), or register the model through
     [GitHub](../integrations/github.md#configuration-file) with `storage_mode: full`. For a model
     registered with metadata only, the explanation is recorded as **failed**, with a message saying no
@@ -1219,7 +1219,7 @@ fail is still decided by the threshold.
 
 There is no form to fill in. On the Classic layout's **Bias & Fairness** page, **Run Fairness Audit** opens
 a short guide. An audit compares outcomes across groups, so it needs the true outcomes, the model's
-predictions and each record's group membership, and WhiteBoxXAI doesn't hold that data. Audits are
+predictions and each record's group membership, and WhiteBox XAI doesn't hold that data. Audits are
 submitted from where the data lives, with the SDK or `POST /api/v1/fairness/audit`. The results then
 appear in **Assurance → Fairness** (or the Classic page): **Fairness Metrics**, **Group Comparison**,
 **Audit Results** and **Recommendations**.
@@ -1356,7 +1356,7 @@ there's no separate endpoint that cross-tabulates attributes automatically.
 
 ### Bias Mitigation Strategies
 
-WhiteBoxXAI's job here is diagnosis — the audit above tells you *which* metric failed and by
+WhiteBox XAI's job here is diagnosis — the audit above tells you *which* metric failed and by
 how much. Fixing it is a modeling decision that happens in your own training pipeline, using
 whatever fairness-aware tooling you already use (or a library like
 [Fairlearn](https://fairlearn.org/) or [AIF360](https://ai-fairness-360.org/)):
@@ -1489,7 +1489,7 @@ auditor share links and schedules. Ids and data requirements are in the
 
 ## Compliance
 
-Covered in [Compliance frameworks](../account/ai-regulations.md) (what WhiteBoxXAI records for each
+Covered in [Compliance frameworks](../account/ai-regulations.md) (what WhiteBox XAI records for each
 of the five frameworks), [Compliance & Evidence](compliance-evidence.md) (controls, evidence and the
 audit trail) and [Reviews & Decisions](governance.md) (approval workflows and the decision archive).
 

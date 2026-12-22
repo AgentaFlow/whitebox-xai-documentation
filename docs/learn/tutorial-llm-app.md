@@ -1,5 +1,5 @@
 ---
-description: Hands-on tutorial — govern an LLM application with WhiteBoxXAI: log calls from any provider, scan answers for safety, version the prompt, score it against a golden dataset, and check a prompt change for regressions.
+description: Hands-on tutorial — govern an LLM application with WhiteBox XAI: log calls from any provider, scan answers for safety, version the prompt, score it against a golden dataset, and check a prompt change for regressions.
 ---
 
 # Tutorial: govern an LLM application
@@ -8,7 +8,7 @@ You'll take a small customer-support assistant and give it the governance a revi
 call logged, answers scanned for toxicity and personal data, the prompt under version control, and a
 regression check before a prompt change ships. It takes about 40 minutes.
 
-**You need:** Python 3.10 or later, a WhiteBoxXAI [API key](../account/api-keys.md) in
+**You need:** Python 3.10 or later, a WhiteBox XAI [API key](../account/api-keys.md) in
 `WHITEBOX_API_KEY` with the **Full** [scope](../account/api-keys.md#what-a-key-can-do) (creating datasets
 and prompt versions needs it), and an API key for any LLM provider. The examples use OpenAI; swap in any provider
 from [LLM monitoring](../sdk/llm-monitoring.md#provider-recipes).
@@ -97,7 +97,7 @@ and safety results. Each call is linked to prompt version `v1`.
 ## 4. Build a golden dataset
 
 A golden dataset records inputs, the answer you expect, and the answer the model actually gave.
-WhiteBoxXAI scores what's stored; it never calls your model itself.
+WhiteBox XAI scores what's stored; it never calls your model itself.
 
 In **Observability → Evaluations → Golden datasets**:
 

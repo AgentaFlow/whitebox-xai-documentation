@@ -1,12 +1,12 @@
 ---
-description: Send the WhiteBoxXAI audit trail to your SIEM — a cursor-paged NDJSON stream your SIEM polls, with the fields on each line, how to check the hash chain, and starting recipes for Microsoft Sentinel and Splunk.
+description: Send the WhiteBox XAI audit trail to your SIEM — a cursor-paged NDJSON stream your SIEM polls, with the fields on each line, how to check the hash chain, and starting recipes for Microsoft Sentinel and Splunk.
 ---
 
 # Send the audit trail to your SIEM
 
-Your security team wants governance events next to everything else it watches. WhiteBoxXAI serves your
+Your security team wants governance events next to everything else it watches. WhiteBox XAI serves your
 organization's audit trail as newline-delimited JSON (NDJSON) that your SIEM polls. Nothing is pushed, so
-all you need is outbound HTTPS to your WhiteBoxXAI address.
+all you need is outbound HTTPS to your WhiteBox XAI address.
 
 ## The stream
 
@@ -65,7 +65,7 @@ A Logic App polls the stream and writes to a custom table, and the table doubles
    columns you want (`id` as long, `details` and `compliance_tags` as dynamic, the rest as string), with
    the transform `source | extend TimeGenerated = todatetime(created_at)`.
 2. Create a Logic App with a managed identity. Give it **Monitoring Metrics Publisher** on the rule, and
-   keep the WhiteBoxXAI key in Key Vault.
+   keep the WhiteBox XAI key in Key Vault.
 3. Run it every 5 minutes. Read the cursor with
    `WhiteBoxAudit_CL | summarize cursor = coalesce(max(id), 0)`.
 4. Until `X-Has-More` is `false`: `GET` the stream from the cursor; turn the body into an array with

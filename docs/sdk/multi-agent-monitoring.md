@@ -1,14 +1,14 @@
 ---
-description: Monitor multi-agent AI workflows (CrewAI, LangChain/LangGraph, AutoGen, n8n or custom) with WhiteBoxXAI — agents, tasks, executions, interactions, cost breakdown, bottlenecks and timelines, via the SDK or REST API.
+description: Monitor multi-agent AI workflows (CrewAI, LangChain/LangGraph, AutoGen, n8n or custom) with WhiteBox XAI — agents, tasks, executions, interactions, cost breakdown, bottlenecks and timelines, via the SDK or REST API.
 ---
 
 # Multi-Agent Workflow Monitoring
 
-Comprehensive guide to monitoring multi-agent AI workflows with WhiteBoxXAI.
+Comprehensive guide to monitoring multi-agent AI workflows with WhiteBox XAI.
 
 ## Overview
 
-WhiteBoxXAI provides built-in observability for multi-agent AI systems including:
+WhiteBox XAI provides built-in observability for multi-agent AI systems including:
 
 - **CrewAI** - Agent crews with roles and tasks
 - **LangChain** - Multi-agent chains and graphs
@@ -595,7 +595,7 @@ See the [REST API Reference](api-reference.md#agent-workflows) for complete endp
 
 ## Analytics
 
-WhiteBoxXAI provides comprehensive analytics for multi-agent workflows.
+WhiteBox XAI provides comprehensive analytics for multi-agent workflows.
 
 ### Metrics
 

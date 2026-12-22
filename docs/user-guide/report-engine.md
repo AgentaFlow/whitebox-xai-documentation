@@ -1,5 +1,5 @@
 ---
-description: Reference for every WhiteBoxXAI report type — id, scope, the data each one needs before it can be generated, formats, and the SDK and REST calls to list, preview and generate them.
+description: Reference for every WhiteBox XAI report type — id, scope, the data each one needs before it can be generated, formats, and the SDK and REST calls to list, preview and generate them.
 ---
 
 # Report types reference

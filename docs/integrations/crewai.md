@@ -1,10 +1,10 @@
 ---
-description: Monitor CrewAI crews with WhiteBoxXAI — register agents and tasks automatically, log executions, delegations and task results, and get cost, bottleneck and timeline analytics, as one Governance Event per run.
+description: Monitor CrewAI crews with WhiteBox XAI — register agents and tasks automatically, log executions, delegations and task results, and get cost, bottleneck and timeline analytics, as one Governance Event per run.
 ---
 
 # CrewAI
 
-`CrewAIMonitor` records a CrewAI crew run as a WhiteBoxXAI multi-agent workflow: the crew's agents and
+`CrewAIMonitor` records a CrewAI crew run as a WhiteBox XAI multi-agent workflow: the crew's agents and
 tasks, each agent's executions, delegations between agents, task results, and the final outcome. After
 the run you get per-agent cost, bottlenecks and a timeline, under **Observability → Agents** in the
 dashboard.

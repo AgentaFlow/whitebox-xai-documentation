@@ -1,14 +1,14 @@
 ---
-description: Hands-on tutorial — connect Claude Desktop, Claude Code, Cursor or VS Code to WhiteBoxXAI over MCP, load the agent skills, ask compliance questions, and have the assistant prepare a governance review for a person to decide.
+description: Hands-on tutorial — connect Claude Desktop, Claude Code, Cursor or VS Code to WhiteBox XAI over MCP, load the agent skills, ask compliance questions, and have the assistant prepare a governance review for a person to decide.
 ---
 
 # Tutorial: connect an AI assistant over MCP
 
-You'll give an AI assistant read-and-act access to your WhiteBoxXAI data through the
+You'll give an AI assistant read-and-act access to your WhiteBox XAI data through the
 [MCP server](../integrations/mcp.md), and use it the way a risk officer would: *where do we stand on
 ISO 42001, what's firing, what's waiting for review?* It takes about 20 minutes and needs no code.
 
-**You need:** an MCP-capable client (Claude Desktop, Claude Code, Cursor or VS Code), a WhiteBoxXAI
+**You need:** an MCP-capable client (Claude Desktop, Claude Code, Cursor or VS Code), a WhiteBox XAI
 [API key](../account/api-keys.md) with the **Full** scope (the assistant records data), and Python 3.11 or later for the local server. Some data helps: load
 [sample data](interactive-demos.md) if your account is empty.
 
@@ -40,7 +40,7 @@ For Claude Code:
 claude mcp add whiteboxxai --env WHITEBOXXAI_MCP_API_KEY=wbx_live_... -- whiteboxxai-mcp
 ```
 
-Restart the client. It should list the WhiteBoxXAI tools (197 of them). Other clients are covered on
+Restart the client. It should list the WhiteBox XAI tools (197 of them). Other clients are covered on
 the [MCP Server](../integrations/mcp.md#connect-a-client) page.
 
 ## 2. Give the assistant its rules
@@ -98,7 +98,7 @@ Vote in the card from a personal session, or in **Reviews & Decisions** in the d
 
 ## What you've set up
 
-- An assistant that reads your WhiteBoxXAI data through the MCP Governance Layer
+- An assistant that reads your WhiteBox XAI data through the MCP Governance Layer
 - Guardrails from the skills: no invented numbers, verdicts with evidence, no automated votes
 - A drift report created on request and visible to everyone in the dashboard
 

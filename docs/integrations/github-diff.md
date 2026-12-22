@@ -1,5 +1,5 @@
 ---
-description: Model-diff architecture reviews in WhiteBoxXAI — compare two Git-backed model versions for parameter, layer, hyperparameter, shape and framework changes, generate a changelog, and use the results in CI and governance reviews. Business Cloud and Enterprise Edition.
+description: Model-diff architecture reviews in WhiteBox XAI — compare two Git-backed model versions for parameter, layer, hyperparameter, shape and framework changes, generate a changelog, and use the results in CI and governance reviews. Business Cloud and Enterprise Edition.
 ---
 
 # GitHub Diff Reviews
@@ -15,7 +15,7 @@ changes, with an impact level for each, so a review request can cite them.
 
 ## Where versions come from
 
-Diffs compare **Git-backed model versions**: model files WhiteBoxXAI has read from a repository you
+Diffs compare **Git-backed model versions**: model files WhiteBox XAI has read from a repository you
 connected and track. Connect GitHub and track the repository first; see [GitHub](github.md). Each tracked
 change to a model file becomes a version you can compare.
 

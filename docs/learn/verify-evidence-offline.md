@@ -1,11 +1,11 @@
 ---
-description: How an auditor verifies WhiteBoxXAI evidence offline — checking an evidence pack's ES256 signature and RFC 3161 timestamp from its .sig.json file with openssl, and checking an audit trail export against its signed chain head.
+description: How an auditor verifies WhiteBox XAI evidence offline — checking an evidence pack's ES256 signature and RFC 3161 timestamp from its .sig.json file with openssl, and checking an audit trail export against its signed chain head.
 ---
 
 # Verify evidence offline
 
 An auditor shouldn't have to take our word, or yours, that a document hasn't changed. This page checks a
-signed evidence pack and an audit trail export on your own machine, with no WhiteBoxXAI account.
+signed evidence pack and an audit trail export on your own machine, with no WhiteBox XAI account.
 
 ## What you need
 
@@ -92,7 +92,7 @@ A valid signature shows the file was signed by the holder of that key and hasn't
 valid timestamp it also shows the signature existed by that time. Neither shows that what the document says
 is true; for that, follow its findings back to the records they cite.
 
-PDF packs also carry an embedded signature, in a field named `WhiteBoxXAI-Evidence`, which a PDF viewer
+PDF packs also carry an embedded signature, in a field named `WhiteBox XAI-Evidence`, which a PDF viewer
 shows in its signature panel. The certificate is self-signed, so a viewer reports the signer as unknown
 unless you choose to trust it.
 

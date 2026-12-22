@@ -1,5 +1,5 @@
 ---
-description: WhiteBoxXAI plans — Free, Business Cloud and Enterprise Edition — priced in Governed AI Systems and Governance Events, with the same governance features on every tier.
+description: WhiteBox XAI plans — Free, Business Cloud and Enterprise Edition — priced in Governed AI Systems and Governance Events, with the same governance features on every tier.
 ---
 
 # Plans & Limits
@@ -22,11 +22,11 @@ Plans are sold in two units:
 | | **Free** | **Business Cloud** | **Enterprise Edition** |
 | --- | --- | --- | --- |
 | **Price** | $0, no credit card | $599/month, or $5,990/year (2 months free) | Lifetime license plus yearly maintenance & support |
-| **Who it's for** | Developers, ML engineers and risk leads evaluating WhiteBoxXAI | Teams governing AI systems in production | Organizations that need full data sovereignty |
+| **Who it's for** | Developers, ML engineers and risk leads evaluating WhiteBox XAI | Teams governing AI systems in production | Organizations that need full data sovereignty |
 | **Governed AI Systems** | 1 | Up to 10 (contact us for more) | Unlimited |
 | **Governance Events included** | 2,500 / month | 100,000 / month | Negotiated |
 | **Beyond the allowance** | Recording pauses until next month | $5 per 10,000 events, billed monthly | Volume pricing |
-| **Where it runs** | Shared WhiteBoxXAI cloud | Your own dedicated tenant at `<your-org>.app.whiteboxxai.com` | Your VPC, cloud, data center or air-gapped network |
+| **Where it runs** | Shared WhiteBox XAI cloud | Your own dedicated tenant at `<your-org>.app.whiteboxxai.com` | Your VPC, cloud, data center or air-gapped network |
 | **Compliance frameworks** | All five | All five | All five |
 | **Explainability, drift & bias** | ✓ | ✓ | ✓ |
 | **LLM, RAG, agent & prompt governance** | ✓ | ✓ | ✓ |
@@ -53,7 +53,7 @@ password are needed, or you can sign in with Google or Microsoft.
 
 ## Business Cloud
 
-**$599/month, or $5,990/year.** Your organization gets its **own dedicated WhiteBoxXAI tenant**,
+**$599/month, or $5,990/year.** Your organization gets its **own dedicated WhiteBox XAI tenant**,
 hosted in Microsoft Azure, at its own subdomain (`<your-org>.app.whiteboxxai.com`). Your data is
 stored and processed separately from every other customer's.
 
@@ -72,7 +72,7 @@ and we'll set up your dedicated tenant with you.
 
 ## Enterprise Edition
 
-WhiteBoxXAI deployed on **your own infrastructure**: your VPC, cloud account, data center or an
+WhiteBox XAI deployed on **your own infrastructure**: your VPC, cloud account, data center or an
 air-gapped network. Your data, keys and network controls never leave your boundary. It's priced as
 a lifetime license, plus yearly maintenance and support where you need it.
 
